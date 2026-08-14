@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070a09" />
+    <meta name="description" content="A curated archive of software, experiments, and useful tools built by Ham." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="icon" href="https://xhmrnz.me/assets/img/favicon-ham.png?v=1" type="image/png" />
+    <title>Projects — Ham</title>
+    <style>
+      :root {
+        --surface: #070a09;
+        --surface-soft: #0c100e;
+        --ink: #f4f4ef;
+        --muted: #9da49f;
+        --line: rgba(244, 244, 239, 0.14);
+        --accent: #c7ff5e;
+        --accent-soft: rgba(199, 255, 94, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        background:
+          radial-gradient(circle at 80% 8%, rgba(104, 132, 126, 0.16), transparent 34rem),
+          radial-gradient(circle at 18% 70%, rgba(199, 255, 94, 0.045), transparent 28rem),
+          var(--surface);
+        color: var(--ink);
+        font-family: "Manrope", Arial, sans-serif;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: linear-gradient(to bottom, black, transparent 88%);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .site-shell {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 86px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand,
+      .nav-link {
+        text-decoration: none;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-family: "Syne", Arial, sans-serif;
+        font-weight: 600;
+      }
+
+      .brand-mark {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 18px rgba(199, 255, 94, 0.58);
+      }
+
+      .site-nav {
+        display: flex;
+        gap: 8px;
+      }
+
+      .nav-link {
+        padding: 9px 12px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+      }
+
+      .nav-link:hover,
+      .nav-link:focus-visible {
+        border-color: var(--line);
+        background: rgba(255, 255, 255, 0.025);
+        color: var(--ink);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.55fr);
+        gap: 52px;
+        align-items: end;
+        padding: 104px 0 78px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        color: var(--muted);
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 34px;
+        height: 1px;
+        background: var(--accent);
+      }
+
+      h1 {
+        max-width: 830px;
+        font-family: "Syne", Arial, sans-serif;
+        font-size: clamp(3.3rem, 8.4vw, 7.6rem);
+        font-weight: 500;
+        letter-spacing: -0.055em;
+        line-height: 0.88;
+      }
+
+      h1 span {
+        display: block;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(244, 244, 239, 0.58);
+      }
+
+      .hero-copy {
+        max-width: 360px;
+        padding: 18px 0 3px 20px;
+        border-left: 1px solid var(--accent);
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.75;
+      }
+
+      .project-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 20px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .filter-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-button {
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.75rem;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+
+      .filter-button:hover,
+      .filter-button:focus-visible,
+      .filter-button.is-active {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .project-count {
+        color: var(--muted);
+        font-size: 0.78rem;
+        white-space: nowrap;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        margin: 1px 0 96px;
+        background: var(--line);
+      }
+
+      .project-card {
+        position: relative;
+        display: flex;
+        min-height: 310px;
+        flex-direction: column;
+        padding: 30px;
+        overflow: hidden;
+        background: var(--surface);
+        transition: background 0.25s ease;
+      }
+
+      .project-card::after {
+        content: "";
+        position: absolute;
+        right: -70px;
+        bottom: -90px;
+        width: 180px;
+        height: 180px;
+        border: 1px solid rgba(199, 255, 94, 0.18);
+        border-radius: 50%;
+        opacity: 0;
+        transform: scale(0.75);
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+
+      .project-card:hover {
+        background: var(--surface-soft);
+      }
+
+      .project-card:hover::after {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .project-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 46px;
+        color: var(--muted);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+      }
+
+      .project-language {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .project-language::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 10px rgba(199, 255, 94, 0.45);
+      }
+
+      .project-title {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 14px;
+        font-family: "Syne", Arial, sans-serif;
+        font-size: clamp(1.65rem, 3vw, 2.45rem);
+        font-weight: 500;
+        line-height: 1.06;
+      }
+
+      .project-description {
+        position: relative;
+        z-index: 1;
+        max-width: 500px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        line-height: 1.7;
+      }
+
+      .project-actions {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 32px;
+      }
+
+      .project-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--ink);
+        font-size: 0.75rem;
+        text-decoration: none;
+      }
+
+      .project-link::after {
+        content: "↗";
+        color: var(--accent);
+        transition: transform 0.2s ease;
+      }
+
+      .project-link:hover::after {
+        transform: translate(2px, -2px);
+      }
+
+      .status-message {
+        grid-column: 1 / -1;
+        padding: 76px 24px;
+        background: var(--surface);
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .site-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 26px 0 42px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 760px) {
+        .site-shell {
+          width: min(100% - 28px, 1180px);
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 34px;
+          padding: 74px 0 56px;
+        }
+
+        .project-toolbar,
+        .site-footer {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .project-card {
+          min-height: 290px;
+          padding: 24px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="https://xhmrnz.me" aria-label="Back to Ham's home page">
+          <span class="brand-mark" aria-hidden="true"></span>
+          Ham / Projects
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="https://xhmrnz.me">About</a>
+          <a class="nav-link" href="https://github.com/xhmrnz">GitHub</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Selected work / ongoing archive</p>
+            <h1 id="page-title">Things I build<span>and keep learning.</span></h1>
+          </div>
+          <p class="hero-copy">
+            A living collection of web experiments, mobile applications, developer tools,
+            and systems shaped by curiosity and practical problems.
+          </p>
+        </section>
+
+        <section aria-labelledby="projects-heading">
+          <div class="project-toolbar">
+            <div class="filter-list" role="group" aria-label="Filter projects">
+              <button class="filter-button is-active" type="button" data-filter="all">All</button>
+              <button class="filter-button" type="button" data-filter="web">Web</button>
+              <button class="filter-button" type="button" data-filter="mobile">Mobile</button>
+              <button class="filter-button" type="button" data-filter="tools">Tools</button>
+            </div>
+            <p class="project-count" id="project-count" aria-live="polite">Loading projects…</p>
+          </div>
+          <h2 id="projects-heading" hidden>Projects</h2>
+          <div class="project-grid" id="project-grid">
+            <p class="status-message">Retrieving the latest work from GitHub…</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Built by Ham in Indonesia.</span>
+        <span id="footer-year"></span>
+      </footer>
+    </div>
+
+    <script>
+      (function loadProjects() {
+        var githubUser = "xhmrnz";
+        var excludedRepositories = ["xhmrnz", "xhmrnz.github.io", "projects"];
+        var projectGrid = document.getElementById("project-grid");
+        var projectCount = document.getElementById("project-count");
+        var activeFilter = "all";
+        var projects = [];
+        var cacheKey = "ham-public-projects-v1";
+        var cacheLifetime = 15 * 60 * 1000;
+        var fallbackProjects = [
+          {
+            name: "fcm-algorithm",
+            description: "A scholarship clustering project using the Fuzzy C-Means algorithm.",
+            html_url: "https://github.com/xhmrnz/fcm-algorithm",
+            homepage: "",
+            language: "PHP",
+            updated_at: "2026-04-24T04:20:04Z",
+            topics: ["php", "fuzzy-cmeans-clustering"]
+          },
+          {
+            name: "Simple_elearning",
+            description: "A simple CodeIgniter e-learning application built around practical CRUD workflows.",
+            html_url: "https://github.com/xhmrnz/Simple_elearning",
+            homepage: "",
+            language: "HTML",
+            updated_at: "2025-11-06T15:26:45Z",
+            topics: ["php", "mysql", "codeigniter"]
+          },
+          {
+            name: "Android-KanbanScanner",
+            description: "An Android project exploring barcode scanning for operational Kanban workflows.",
+            html_url: "https://github.com/xhmrnz/Android-KanbanScanner",
+            homepage: "",
+            language: "Java",
+            updated_at: "2023-09-08T14:10:20Z",
+            topics: ["android"]
+          },
+          {
+            name: "MyFoodDeliveryApp",
+            description: "A Flutter food delivery application experiment.",
+            html_url: "https://github.com/xhmrnz/MyFoodDeliveryApp",
+            homepage: "",
+            language: "Dart",
+            updated_at: "2022-05-06T07:57:39Z",
+            topics: ["flutter"]
+          }
+        ];
+
+        function escapeHtml(value) {
+          return String(value || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+        }
+
+        function classifyProject(project) {
+          var searchable = [project.name, project.language]
+            .concat(project.topics || [])
+            .join(" ")
+            .toLowerCase();
+
+          if (/android|flutter|dart|kotlin|mobile|java/.test(searchable)) return "mobile";
+          if (/python|tool|bot|cli|automation|scanner/.test(searchable)) return "tools";
+          return "web";
+        }
+
+        function formatName(name) {
+          return name.replace(/[-_]+/g, " ").replace(/\b\w/g, function(letter) {
+            return letter.toUpperCase();
+          });
+        }
+
+        function renderProjects() {
+          var filteredProjects = projects.filter(function(project) {
+            return activeFilter === "all" || classifyProject(project) === activeFilter;
+          });
+
+          projectCount.textContent = filteredProjects.length + (filteredProjects.length === 1 ? " project" : " projects");
+
+          if (!filteredProjects.length) {
+            projectGrid.innerHTML = '<p class="status-message">No projects in this category yet.</p>';
+            return;
+          }
+
+          projectGrid.innerHTML = filteredProjects.map(function(project) {
+            var description = project.description || "An experiment from Ham's evolving software archive.";
+            var language = project.language || "Mixed stack";
+            var updatedYear = new Date(project.updated_at).getFullYear();
+            var liveLink = project.homepage
+              ? '<a class="project-link" href="' + escapeHtml(project.homepage) + '" target="_blank" rel="noopener noreferrer">Live</a>'
+              : "";
+
+            return [
+              '<article class="project-card">',
+              '  <div class="project-meta">',
+              '    <span class="project-language">' + escapeHtml(language) + '</span>',
+              '    <span>' + updatedYear + '</span>',
+              '  </div>',
+              '  <h3 class="project-title">' + escapeHtml(formatName(project.name)) + '</h3>',
+              '  <p class="project-description">' + escapeHtml(description) + '</p>',
+              '  <div class="project-actions">',
+              '    <a class="project-link" href="' + escapeHtml(project.html_url) + '" target="_blank" rel="noopener noreferrer">Repository</a>',
+                   liveLink,
+              '  </div>',
+              '</article>'
+            ].join("");
+          }).join("");
+        }
+
+        function normalizeProjects(repositoryList) {
+          return repositoryList
+            .filter(function(repository) {
+              return !repository.fork && !repository.archived && excludedRepositories.indexOf(repository.name) === -1;
+            })
+            .sort(function(firstProject, secondProject) {
+              return new Date(secondProject.updated_at) - new Date(firstProject.updated_at);
+            });
+        }
+
+        function useProjectData(repositoryList) {
+          projects = normalizeProjects(repositoryList);
+          if (!projects.length) projects = fallbackProjects;
+          renderProjects();
+        }
+
+        document.querySelectorAll("[data-filter]").forEach(function(filterButton) {
+          filterButton.addEventListener("click", function() {
+            activeFilter = filterButton.getAttribute("data-filter");
+            document.querySelectorAll("[data-filter]").forEach(function(button) {
+              button.classList.toggle("is-active", button === filterButton);
+            });
+            renderProjects();
+          });
+        });
+
+        document.getElementById("footer-year").textContent = "Archive / " + new Date().getFullYear();
+
+        try {
+          var cachedProjects = JSON.parse(sessionStorage.getItem(cacheKey));
+          if (cachedProjects && Date.now() - cachedProjects.savedAt < cacheLifetime) {
+            useProjectData(cachedProjects.repositories);
+            return;
+          }
+        } catch (cacheError) {
+          sessionStorage.removeItem(cacheKey);
+        }
+
+        fetch("https://api.github.com/users/" + githubUser + "/repos?per_page=100&sort=updated")
+          .then(function(response) {
+            if (!response.ok) throw new Error("GitHub request failed");
+            return response.json();
+          })
+          .then(function(repositoryList) {
+            try {
+              sessionStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), repositories: repositoryList }));
+            } catch (cacheError) {
+            }
+            useProjectData(repositoryList);
+          })
+          .catch(function() {
+            projects = fallbackProjects;
+            renderProjects();
+          });
+      })();
+    </script>
+
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"485eceb930ad48f38e8af3e453898d35"}'></script>
+  </body>
+</html>
