@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070a09" />
-    <meta name="description" content="A curated archive of software, experiments, and useful tools built by Ham." />
+    <meta name="description" content="Selected projects and a separate archive of Ham's public GitHub repositories." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@500;600&display=swap" rel="stylesheet" />
     <link rel="icon" href="https://xhmrnz.me/assets/img/favicon-ham.png?v=1" type="image/png" />
-    <title>Projects — Ham</title>
+    <title>Projects &amp; Repositories &mdash; Ham</title>
     <style>
       :root {
         --surface: #070a09;
@@ -165,7 +165,7 @@
         line-height: 1.75;
       }
 
-      .project-toolbar {
+      .repository-toolbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -175,39 +175,34 @@
         border-bottom: 1px solid var(--line);
       }
 
-      .filter-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .filter-button {
+      .repository-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
         padding: 8px 12px;
-        border: 1px solid var(--line);
+        border: 1px solid var(--accent);
         border-radius: 999px;
-        background: transparent;
-        color: var(--muted);
-        cursor: pointer;
-        font: inherit;
-        font-size: 0.75rem;
-        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-      }
-
-      .filter-button:hover,
-      .filter-button:focus-visible,
-      .filter-button.is-active {
-        border-color: var(--accent);
         background: var(--accent-soft);
         color: var(--accent);
+        font-size: 0.75rem;
       }
 
-      .project-count {
+      .repository-label::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 10px rgba(199, 255, 94, 0.45);
+      }
+
+      .repository-count {
         color: var(--muted);
         font-size: 0.78rem;
         white-space: nowrap;
       }
 
-      .project-grid {
+      .repository-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1px;
@@ -215,7 +210,7 @@
         background: var(--line);
       }
 
-      .project-card {
+      .repository-card {
         position: relative;
         display: flex;
         min-height: 310px;
@@ -226,7 +221,7 @@
         transition: background 0.25s ease;
       }
 
-      .project-card::after {
+      .repository-card::after {
         content: "";
         position: absolute;
         right: -70px;
@@ -240,16 +235,16 @@
         transition: opacity 0.35s ease, transform 0.35s ease;
       }
 
-      .project-card:hover {
+      .repository-card:hover {
         background: var(--surface-soft);
       }
 
-      .project-card:hover::after {
+      .repository-card:hover::after {
         opacity: 1;
         transform: scale(1);
       }
 
-      .project-meta {
+      .repository-meta {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -260,13 +255,13 @@
         text-transform: uppercase;
       }
 
-      .project-language {
+      .repository-language {
         display: inline-flex;
         align-items: center;
         gap: 8px;
       }
 
-      .project-language::before {
+      .repository-language::before {
         content: "";
         width: 6px;
         height: 6px;
@@ -275,7 +270,7 @@
         box-shadow: 0 0 10px rgba(199, 255, 94, 0.45);
       }
 
-      .project-title {
+      .repository-title {
         position: relative;
         z-index: 1;
         margin-bottom: 14px;
@@ -285,7 +280,7 @@
         line-height: 1.06;
       }
 
-      .project-description {
+      .repository-description {
         position: relative;
         z-index: 1;
         max-width: 500px;
@@ -294,7 +289,7 @@
         line-height: 1.7;
       }
 
-      .project-actions {
+      .repository-actions {
         position: relative;
         z-index: 1;
         display: flex;
@@ -303,7 +298,7 @@
         padding-top: 32px;
       }
 
-      .project-link {
+      .repository-link {
         display: inline-flex;
         align-items: center;
         gap: 7px;
@@ -312,13 +307,13 @@
         text-decoration: none;
       }
 
-      .project-link::after {
+      .repository-link::after {
         content: "↗";
         color: var(--accent);
         transition: transform 0.2s ease;
       }
 
-      .project-link:hover::after {
+      .repository-link:hover::after {
         transform: translate(2px, -2px);
       }
 
@@ -356,17 +351,17 @@
           padding: 74px 0 56px;
         }
 
-        .project-toolbar,
+        .repository-toolbar,
         .site-footer {
           align-items: flex-start;
           flex-direction: column;
         }
 
-        .project-grid {
+        .repository-grid {
           grid-template-columns: 1fr;
         }
 
-        .project-card {
+        .repository-card {
           min-height: 290px;
           padding: 24px;
         }
@@ -402,28 +397,23 @@
       <main>
         <section class="hero" aria-labelledby="page-title">
           <div>
-            <p class="eyebrow">Selected work / ongoing archive</p>
+            <p class="eyebrow">Curated projects / repository archive</p>
             <h1 id="page-title">Things I build<span>and keep learning.</span></h1>
           </div>
           <p class="hero-copy">
-            A living collection of web experiments, mobile applications, developer tools,
-            and systems shaped by curiosity and practical problems.
+            Selected projects are curated by platform. Public source code stays in a
+            separate GitHub repository archive below.
           </p>
         </section>
 
-        <section aria-labelledby="projects-heading">
-          <div class="project-toolbar">
-            <div class="filter-list" role="group" aria-label="Filter projects">
-              <button class="filter-button is-active" type="button" data-filter="all">All</button>
-              <button class="filter-button" type="button" data-filter="web">Web</button>
-              <button class="filter-button" type="button" data-filter="mobile">Mobile</button>
-              <button class="filter-button" type="button" data-filter="tools">Tools</button>
-            </div>
-            <p class="project-count" id="project-count" aria-live="polite">Loading projects…</p>
+        <section aria-labelledby="repositories-heading">
+          <div class="repository-toolbar">
+            <span class="repository-label">GitHub repositories</span>
+            <p class="repository-count" id="repository-count" aria-live="polite">Loading repositories&hellip;</p>
           </div>
-          <h2 id="projects-heading" hidden>Projects</h2>
-          <div class="project-grid" id="project-grid">
-            <p class="status-message">Retrieving the latest work from GitHub…</p>
+          <h2 id="repositories-heading" hidden>GitHub repositories</h2>
+          <div class="repository-grid" id="repository-grid">
+            <p class="status-message">Retrieving public repositories from GitHub&hellip;</p>
           </div>
         </section>
       </main>
@@ -435,16 +425,15 @@
     </div>
 
     <script>
-      (function loadProjects() {
+      (function loadRepositories() {
         var githubUser = "xhmrnz";
         var excludedRepositories = ["xhmrnz", "xhmrnz.github.io", "projects"];
-        var projectGrid = document.getElementById("project-grid");
-        var projectCount = document.getElementById("project-count");
-        var activeFilter = "all";
-        var projects = [];
-        var cacheKey = "ham-public-projects-v1";
+        var repositoryGrid = document.getElementById("repository-grid");
+        var repositoryCount = document.getElementById("repository-count");
+        var repositories = [];
+        var cacheKey = "ham-public-repositories-v2";
         var cacheLifetime = 15 * 60 * 1000;
-        var fallbackProjects = [
+        var fallbackRepositories = [
           {
             name: "fcm-algorithm",
             description: "A scholarship clustering project using the Fuzzy C-Means algorithm.",
@@ -492,53 +481,38 @@
             .replace(/'/g, "&#039;");
         }
 
-        function classifyProject(project) {
-          var searchable = [project.name, project.language]
-            .concat(project.topics || [])
-            .join(" ")
-            .toLowerCase();
-
-          if (/android|flutter|dart|kotlin|mobile|java/.test(searchable)) return "mobile";
-          if (/python|tool|bot|cli|automation|scanner/.test(searchable)) return "tools";
-          return "web";
-        }
-
         function formatName(name) {
           return name.replace(/[-_]+/g, " ").replace(/\b\w/g, function(letter) {
             return letter.toUpperCase();
           });
         }
 
-        function renderProjects() {
-          var filteredProjects = projects.filter(function(project) {
-            return activeFilter === "all" || classifyProject(project) === activeFilter;
-          });
+        function renderRepositories() {
+          repositoryCount.textContent = repositories.length + (repositories.length === 1 ? " repository" : " repositories");
 
-          projectCount.textContent = filteredProjects.length + (filteredProjects.length === 1 ? " project" : " projects");
-
-          if (!filteredProjects.length) {
-            projectGrid.innerHTML = '<p class="status-message">No projects in this category yet.</p>';
+          if (!repositories.length) {
+            repositoryGrid.innerHTML = '<p class="status-message">No public repositories are available right now.</p>';
             return;
           }
 
-          projectGrid.innerHTML = filteredProjects.map(function(project) {
-            var description = project.description || "An experiment from Ham's evolving software archive.";
-            var language = project.language || "Mixed stack";
-            var updatedYear = new Date(project.updated_at).getFullYear();
-            var liveLink = project.homepage
-              ? '<a class="project-link" href="' + escapeHtml(project.homepage) + '" target="_blank" rel="noopener noreferrer">Live</a>'
+          repositoryGrid.innerHTML = repositories.map(function(repository) {
+            var description = repository.description || "A public repository from Ham's evolving software archive.";
+            var language = repository.language || "Mixed stack";
+            var updatedYear = new Date(repository.updated_at).getFullYear();
+            var liveLink = repository.homepage
+              ? '<a class="repository-link" href="' + escapeHtml(repository.homepage) + '" target="_blank" rel="noopener noreferrer">Live</a>'
               : "";
 
             return [
-              '<article class="project-card">',
-              '  <div class="project-meta">',
-              '    <span class="project-language">' + escapeHtml(language) + '</span>',
+              '<article class="repository-card">',
+              '  <div class="repository-meta">',
+              '    <span class="repository-language">' + escapeHtml(language) + '</span>',
               '    <span>' + updatedYear + '</span>',
               '  </div>',
-              '  <h3 class="project-title">' + escapeHtml(formatName(project.name)) + '</h3>',
-              '  <p class="project-description">' + escapeHtml(description) + '</p>',
-              '  <div class="project-actions">',
-              '    <a class="project-link" href="' + escapeHtml(project.html_url) + '" target="_blank" rel="noopener noreferrer">Repository</a>',
+              '  <h3 class="repository-title">' + escapeHtml(formatName(repository.name)) + '</h3>',
+              '  <p class="repository-description">' + escapeHtml(description) + '</p>',
+              '  <div class="repository-actions">',
+              '    <a class="repository-link" href="' + escapeHtml(repository.html_url) + '" target="_blank" rel="noopener noreferrer">View on GitHub</a>',
                    liveLink,
               '  </div>',
               '</article>'
@@ -546,38 +520,28 @@
           }).join("");
         }
 
-        function normalizeProjects(repositoryList) {
+        function normalizeRepositories(repositoryList) {
           return repositoryList
             .filter(function(repository) {
               return !repository.fork && !repository.archived && excludedRepositories.indexOf(repository.name) === -1;
             })
-            .sort(function(firstProject, secondProject) {
-              return new Date(secondProject.updated_at) - new Date(firstProject.updated_at);
+            .sort(function(firstRepository, secondRepository) {
+              return new Date(secondRepository.updated_at) - new Date(firstRepository.updated_at);
             });
         }
 
-        function useProjectData(repositoryList) {
-          projects = normalizeProjects(repositoryList);
-          if (!projects.length) projects = fallbackProjects;
-          renderProjects();
+        function useRepositoryData(repositoryList) {
+          repositories = normalizeRepositories(repositoryList);
+          if (!repositories.length) repositories = fallbackRepositories;
+          renderRepositories();
         }
-
-        document.querySelectorAll("[data-filter]").forEach(function(filterButton) {
-          filterButton.addEventListener("click", function() {
-            activeFilter = filterButton.getAttribute("data-filter");
-            document.querySelectorAll("[data-filter]").forEach(function(button) {
-              button.classList.toggle("is-active", button === filterButton);
-            });
-            renderProjects();
-          });
-        });
 
         document.getElementById("footer-year").textContent = "Archive / " + new Date().getFullYear();
 
         try {
-          var cachedProjects = JSON.parse(sessionStorage.getItem(cacheKey));
-          if (cachedProjects && Date.now() - cachedProjects.savedAt < cacheLifetime) {
-            useProjectData(cachedProjects.repositories);
+          var cachedRepositories = JSON.parse(sessionStorage.getItem(cacheKey));
+          if (cachedRepositories && Date.now() - cachedRepositories.savedAt < cacheLifetime) {
+            useRepositoryData(cachedRepositories.repositories);
             return;
           }
         } catch (cacheError) {
@@ -594,11 +558,11 @@
               sessionStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), repositories: repositoryList }));
             } catch (cacheError) {
             }
-            useProjectData(repositoryList);
+            useRepositoryData(repositoryList);
           })
           .catch(function() {
-            projects = fallbackProjects;
-            renderProjects();
+            repositories = fallbackRepositories;
+            renderRepositories();
           });
       })();
     </script>
