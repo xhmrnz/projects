@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="icon" href="https://xhmrnz.me/assets/img/favicon-ham.png?v=1" type="image/png">
+    <link rel="icon" href="http://xhmrnz.me/assets/img/favicon-ham.png?v=1" type="image/png">
     <title>GitHub Repositories &mdash; Ham</title>
     <style>
       :root {
@@ -396,14 +396,14 @@
   <body>
     <div class="site-shell">
       <header class="site-header">
-        <a class="brand" href="https://xhmrnz.me" aria-label="Back to Ham's home page">
+        <a class="brand" href="http://xhmrnz.me" aria-label="Back to Ham's home page">
           <span class="brand-mark" aria-hidden="true"></span>
           Ham / Repositories
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
-          <a class="nav-link" href="https://xhmrnz.me">About</a>
-          <a class="nav-link" href="https://projects.xhmrnz.me/">Projects</a>
-          <a class="nav-link" href="https://projects.xhmrnz.me/repositories.html" aria-current="page">Repositories</a>
+          <a class="nav-link" href="http://xhmrnz.me">About</a>
+          <a class="nav-link" href="http://projects.xhmrnz.me/">Projects</a>
+          <a class="nav-link" href="http://projects.xhmrnz.me/repositories.html" aria-current="page">Repositories</a>
           <a class="nav-link" href="https://github.com/xhmrnz" target="_blank" rel="noopener noreferrer">GitHub profile</a>
         </nav>
       </header>
@@ -501,6 +501,10 @@
           });
         }
 
+        function availablePublicUrl(url) {
+          return String(url || "").replace(/^https:\/\/(projects\.)?xhmrnz\.me/i, "http://$1xhmrnz.me");
+        }
+
         function renderRepositories() {
           repositoryCount.textContent = repositories.length + (repositories.length === 1 ? " repository" : " repositories");
 
@@ -514,7 +518,7 @@
             var language = repository.language || "Mixed stack";
             var updatedYear = new Date(repository.updated_at).getFullYear();
             var liveLink = repository.homepage
-              ? '<a class="repository-link" href="' + escapeHtml(repository.homepage) + '" target="_blank" rel="noopener noreferrer">Live</a>'
+              ? '<a class="repository-link" href="' + escapeHtml(availablePublicUrl(repository.homepage)) + '" target="_blank" rel="noopener noreferrer">Live</a>'
               : "";
 
             return [
