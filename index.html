@@ -1,59 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#070a09" />
-    <meta name="description" content="Selected projects and a separate archive of Ham's public GitHub repositories." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@500;600&display=swap" rel="stylesheet" />
-    <link rel="icon" href="https://xhmrnz.me/assets/img/favicon-ham.png?v=1" type="image/png" />
-    <title>Projects &amp; Repositories &mdash; Ham</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A curated collection of software projects built and published by Ham.">
+    <meta name="theme-color" content="#080b09">
+    <title>Projects — Ham</title>
     <style>
       :root {
-        --surface: #070a09;
-        --surface-soft: #0c100e;
-        --ink: #f4f4ef;
-        --muted: #9da49f;
-        --line: rgba(244, 244, 239, 0.14);
-        --accent: #c7ff5e;
-        --accent-soft: rgba(199, 255, 94, 0.1);
+        color-scheme: dark;
+        --background: #080b09;
+        --panel: #0e1411;
+        --text: #f3f7f2;
+        --muted: #92a098;
+        --line: rgba(211, 235, 219, 0.13);
+        --accent: #b7ee73;
+        --accent-soft: rgba(183, 238, 115, 0.1);
+        --shell: min(1180px, calc(100% - 48px));
       }
 
       * {
         box-sizing: border-box;
-        margin: 0;
-        padding: 0;
       }
 
       html {
-        color-scheme: dark;
         scroll-behavior: smooth;
       }
 
       body {
         min-height: 100vh;
-        overflow-x: hidden;
+        margin: 0;
         background:
-          radial-gradient(circle at 80% 8%, rgba(104, 132, 126, 0.16), transparent 34rem),
-          radial-gradient(circle at 18% 70%, rgba(199, 255, 94, 0.045), transparent 28rem),
-          var(--surface);
-        color: var(--ink);
-        font-family: "Manrope", Arial, sans-serif;
+          radial-gradient(circle at 78% 12%, rgba(79, 122, 83, 0.14), transparent 30%),
+          linear-gradient(145deg, #070a08, #0b100d 55%, #080b09);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
 
       body::before {
-        content: "";
         position: fixed;
         inset: 0;
         z-index: -1;
+        background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 88px 88px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.42), transparent 80%);
+        content: "";
+        opacity: 0.18;
         pointer-events: none;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
-        background-size: 64px 64px;
-        mask-image: linear-gradient(to bottom, black, transparent 88%);
       }
 
       a {
@@ -61,15 +54,15 @@
       }
 
       .site-shell {
-        width: min(1180px, calc(100% - 40px));
-        margin: 0 auto;
+        width: var(--shell);
+        margin-inline: auto;
       }
 
       .site-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        min-height: 86px;
+        min-height: 92px;
         border-bottom: 1px solid var(--line);
       }
 
@@ -82,288 +75,295 @@
         display: inline-flex;
         align-items: center;
         gap: 11px;
-        font-family: "Syne", Arial, sans-serif;
-        font-weight: 600;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
 
       .brand-mark {
-        width: 11px;
-        height: 11px;
+        width: 9px;
+        height: 9px;
         border-radius: 50%;
         background: var(--accent);
-        box-shadow: 0 0 18px rgba(199, 255, 94, 0.58);
+        box-shadow: 0 0 22px rgba(183, 238, 115, 0.7);
       }
 
       .site-nav {
         display: flex;
-        gap: 8px;
+        gap: 7px;
       }
 
       .nav-link {
-        padding: 9px 12px;
+        padding: 10px 14px;
         border: 1px solid transparent;
-        border-radius: 4px;
+        border-radius: 999px;
         color: var(--muted);
-        font-size: 0.78rem;
+        font-size: 0.73rem;
         transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
       }
 
       .nav-link:hover,
-      .nav-link:focus-visible {
+      .nav-link[aria-current="page"] {
         border-color: var(--line);
         background: rgba(255, 255, 255, 0.025);
-        color: var(--ink);
+        color: var(--text);
       }
 
       .hero {
         display: grid;
-        grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.55fr);
+        grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
         gap: 52px;
         align-items: end;
-        padding: 104px 0 78px;
+        padding: 104px 0 76px;
       }
 
       .eyebrow {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 20px;
-        color: var(--muted);
-        font-size: 0.72rem;
-        font-weight: 600;
+        color: var(--accent);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
       }
 
-      .eyebrow::before {
-        content: "";
-        width: 34px;
-        height: 1px;
-        background: var(--accent);
-      }
-
       h1 {
-        max-width: 830px;
-        font-family: "Syne", Arial, sans-serif;
-        font-size: clamp(3.3rem, 8.4vw, 7.6rem);
-        font-weight: 500;
-        letter-spacing: -0.055em;
-        line-height: 0.88;
+        max-width: 760px;
+        margin: 17px 0 0;
+        font-size: clamp(3.2rem, 8vw, 7.4rem);
+        font-weight: 650;
+        letter-spacing: -0.075em;
+        line-height: 0.86;
       }
 
       h1 span {
         display: block;
         color: transparent;
-        -webkit-text-stroke: 1px rgba(244, 244, 239, 0.58);
+        -webkit-text-stroke: 1px rgba(243, 247, 242, 0.34);
       }
 
       .hero-copy {
-        max-width: 360px;
-        padding: 18px 0 3px 20px;
-        border-left: 1px solid var(--accent);
+        margin: 0;
         color: var(--muted);
         font-size: 0.9rem;
-        line-height: 1.75;
+        line-height: 1.8;
       }
 
-      .repository-toolbar {
+      .project-toolbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
-        padding: 20px 0;
+        gap: 20px;
+        padding: 18px 0;
         border-top: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
       }
 
-      .repository-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        padding: 8px 12px;
-        border: 1px solid var(--accent);
-        border-radius: 999px;
-        background: var(--accent-soft);
-        color: var(--accent);
-        font-size: 0.75rem;
-      }
-
-      .repository-label::before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 10px rgba(199, 255, 94, 0.45);
-      }
-
-      .repository-count {
-        color: var(--muted);
-        font-size: 0.78rem;
-        white-space: nowrap;
-      }
-
-      .repository-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1px;
-        margin: 1px 0 96px;
-        background: var(--line);
-      }
-
-      .repository-card {
-        position: relative;
+      .filters {
         display: flex;
-        min-height: 310px;
-        flex-direction: column;
-        padding: 30px;
-        overflow: hidden;
-        background: var(--surface);
-        transition: background 0.25s ease;
-      }
-
-      .repository-card::after {
-        content: "";
-        position: absolute;
-        right: -70px;
-        bottom: -90px;
-        width: 180px;
-        height: 180px;
-        border: 1px solid rgba(199, 255, 94, 0.18);
-        border-radius: 50%;
-        opacity: 0;
-        transform: scale(0.75);
-        transition: opacity 0.35s ease, transform 0.35s ease;
-      }
-
-      .repository-card:hover {
-        background: var(--surface-soft);
-      }
-
-      .repository-card:hover::after {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      .repository-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 46px;
-        color: var(--muted);
-        font-size: 0.7rem;
-        text-transform: uppercase;
-      }
-
-      .repository-language {
-        display: inline-flex;
-        align-items: center;
+        flex-wrap: wrap;
         gap: 8px;
       }
 
-      .repository-language::before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 10px rgba(199, 255, 94, 0.45);
-      }
-
-      .repository-title {
-        position: relative;
-        z-index: 1;
-        margin-bottom: 14px;
-        font-family: "Syne", Arial, sans-serif;
-        font-size: clamp(1.65rem, 3vw, 2.45rem);
-        font-weight: 500;
-        line-height: 1.06;
-      }
-
-      .repository-description {
-        position: relative;
-        z-index: 1;
-        max-width: 500px;
+      .filter-button {
+        padding: 9px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
         color: var(--muted);
-        font-size: 0.86rem;
-        line-height: 1.7;
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.7rem;
       }
 
-      .repository-actions {
+      .filter-button:hover,
+      .filter-button.is-active {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .project-count {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.7rem;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        padding: 32px 0 86px;
+      }
+
+      .project-card {
         position: relative;
-        z-index: 1;
-        display: flex;
-        gap: 10px;
-        margin-top: auto;
-        padding-top: 32px;
+        display: grid;
+        min-height: 390px;
+        align-content: space-between;
+        overflow: hidden;
+        padding: 32px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: linear-gradient(145deg, rgba(20, 30, 24, 0.96), rgba(10, 15, 12, 0.96));
+        transition: border-color 0.25s ease, transform 0.25s ease;
       }
 
-      .repository-link {
+      .project-card::before {
+        position: absolute;
+        top: -90px;
+        right: -80px;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(183, 238, 115, 0.18), transparent 66%);
+        content: "";
+      }
+
+      .project-card:hover {
+        border-color: rgba(183, 238, 115, 0.42);
+        transform: translateY(-4px);
+      }
+
+      .project-meta {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 0.67rem;
+      }
+
+      .project-platform {
+        padding: 7px 10px;
+        border: 1px solid rgba(183, 238, 115, 0.25);
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .project-body {
+        position: relative;
+        max-width: 510px;
+      }
+
+      .project-title {
+        margin: 0 0 13px;
+        font-size: clamp(2.1rem, 5vw, 4.2rem);
+        letter-spacing: -0.055em;
+        line-height: 0.95;
+      }
+
+      .project-description {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.75;
+      }
+
+      .project-actions {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .project-link {
         display: inline-flex;
         align-items: center;
-        gap: 7px;
-        color: var(--ink);
-        font-size: 0.75rem;
+        min-height: 42px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
         text-decoration: none;
+        font-size: 0.7rem;
+        font-weight: 700;
       }
 
-      .repository-link::after {
-        content: "↗";
-        color: var(--accent);
-        transition: transform 0.2s ease;
+      .project-link.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #10160f;
       }
 
-      .repository-link:hover::after {
-        transform: translate(2px, -2px);
-      }
-
-      .status-message {
-        grid-column: 1 / -1;
-        padding: 76px 24px;
-        background: var(--surface);
+      .empty-note {
+        display: grid;
+        min-height: 390px;
+        place-items: center;
+        padding: 40px;
+        border: 1px dashed var(--line);
+        border-radius: 24px;
         color: var(--muted);
         text-align: center;
+      }
+
+      .empty-note p {
+        max-width: 340px;
+        margin: 0;
+        font-size: 0.78rem;
+        line-height: 1.7;
       }
 
       .site-footer {
         display: flex;
         justify-content: space-between;
-        gap: 24px;
-        padding: 26px 0 42px;
+        gap: 20px;
+        padding: 26px 0 34px;
         border-top: 1px solid var(--line);
         color: var(--muted);
-        font-size: 0.75rem;
+        font-size: 0.67rem;
       }
 
-      :focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
+      [hidden] {
+        display: none !important;
       }
 
-      @media (max-width: 760px) {
-        .site-shell {
-          width: min(100% - 28px, 1180px);
+      @media (max-width: 780px) {
+        :root {
+          --shell: min(100% - 30px, 1180px);
         }
 
-        .hero {
-          grid-template-columns: 1fr;
-          gap: 34px;
-          padding: 74px 0 56px;
-        }
-
-        .repository-toolbar,
+        .site-header,
+        .project-toolbar,
         .site-footer {
           align-items: flex-start;
           flex-direction: column;
         }
 
-        .repository-grid {
+        .site-header {
+          justify-content: center;
+          gap: 16px;
+          padding: 22px 0;
+        }
+
+        .site-nav {
+          flex-wrap: wrap;
+        }
+
+        .hero {
+          display: flex;
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 72px 0 54px;
+        }
+
+        h1 {
+          font-size: clamp(3.25rem, 17vw, 5.6rem);
+        }
+
+        .project-toolbar {
+          padding: 20px 0;
+        }
+
+        .project-grid {
           grid-template-columns: 1fr;
         }
 
-        .repository-card {
-          min-height: 290px;
-          padding: 24px;
+        .project-card,
+        .empty-note {
+          min-height: 340px;
         }
       }
 
@@ -372,10 +372,7 @@
           scroll-behavior: auto;
         }
 
-        *,
-        *::before,
-        *::after {
-          scroll-behavior: auto !important;
+        * {
           transition: none !important;
         }
       }
@@ -390,183 +387,99 @@
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
           <a class="nav-link" href="https://xhmrnz.me">About</a>
-          <a class="nav-link" href="https://github.com/xhmrnz">GitHub</a>
+          <a class="nav-link" href="https://projects.xhmrnz.me/" aria-current="page">Projects</a>
+          <a class="nav-link" href="https://projects.xhmrnz.me/repositories.html">Repositories</a>
         </nav>
       </header>
 
       <main>
         <section class="hero" aria-labelledby="page-title">
           <div>
-            <p class="eyebrow">Curated projects / repository archive</p>
-            <h1 id="page-title">Things I build<span>and keep learning.</span></h1>
+            <p class="eyebrow">Selected and published work</p>
+            <h1 id="page-title">Projects I chose<span>to put out there.</span></h1>
           </div>
           <p class="hero-copy">
-            Selected projects are curated by platform. Public source code stays in a
-            separate GitHub repository archive below.
+            A deliberately small collection of products I have built and published.
+            This page is curated manually, so a GitHub repository does not automatically become a featured project.
           </p>
         </section>
 
-        <section aria-labelledby="repositories-heading">
-          <div class="repository-toolbar">
-            <span class="repository-label">GitHub repositories</span>
-            <p class="repository-count" id="repository-count" aria-live="polite">Loading repositories&hellip;</p>
+        <section aria-labelledby="projects-heading">
+          <div class="project-toolbar">
+            <div class="filters" role="group" aria-label="Filter projects by platform">
+              <button class="filter-button is-active" type="button" data-filter="all">All</button>
+              <button class="filter-button" type="button" data-filter="web">Web</button>
+              <button class="filter-button" type="button" data-filter="mobile">Mobile</button>
+              <button class="filter-button" type="button" data-filter="tools">Tools</button>
+            </div>
+            <p class="project-count" id="project-count" aria-live="polite">1 published project</p>
           </div>
-          <h2 id="repositories-heading" hidden>GitHub repositories</h2>
-          <div class="repository-grid" id="repository-grid">
-            <p class="status-message">Retrieving public repositories from GitHub&hellip;</p>
+          <h2 id="projects-heading" hidden>Published projects</h2>
+
+          <div class="project-grid" id="project-grid">
+            <article class="project-card" data-platform="web">
+              <div class="project-meta">
+                <span class="project-platform">Web</span>
+                <span>Published / 2026</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">Crowbux</h3>
+                <p class="project-description">
+                  A Robux top-up storefront built for transparent stock, flexible pricing,
+                  Roblox account verification, daily order queues, and managed payment workflows.
+                </p>
+                <div class="project-actions">
+                  <a class="project-link primary" href="https://xhmrnz.me/crowbux/" target="_blank" rel="noopener noreferrer">View live project</a>
+                  <a class="project-link" href="https://github.com/xhmrnz/crowbux" target="_blank" rel="noopener noreferrer">Source repository</a>
+                </div>
+              </div>
+            </article>
+
+            <div class="empty-note" id="empty-note">
+              <p>More work will appear here only after I choose to publish and feature it.</p>
+            </div>
           </div>
         </section>
       </main>
 
       <footer class="site-footer">
-        <span>Built by Ham in Indonesia.</span>
+        <span>Curated by Ham in Indonesia.</span>
         <span id="footer-year"></span>
       </footer>
     </div>
 
     <script>
-      (function loadRepositories() {
-        var githubUser = "xhmrnz";
-        var excludedRepositories = ["xhmrnz", "xhmrnz.github.io", "projects"];
-        var repositoryGrid = document.getElementById("repository-grid");
-        var repositoryCount = document.getElementById("repository-count");
-        var repositories = [];
-        var cacheKey = "ham-public-repositories-v2";
-        var cacheLifetime = 15 * 60 * 1000;
-        var fallbackRepositories = [
-          {
-            name: "fcm-algorithm",
-            description: "A scholarship clustering project using the Fuzzy C-Means algorithm.",
-            html_url: "https://github.com/xhmrnz/fcm-algorithm",
-            homepage: "",
-            language: "PHP",
-            updated_at: "2026-04-24T04:20:04Z",
-            topics: ["php", "fuzzy-cmeans-clustering"]
-          },
-          {
-            name: "Simple_elearning",
-            description: "A simple CodeIgniter e-learning application built around practical CRUD workflows.",
-            html_url: "https://github.com/xhmrnz/Simple_elearning",
-            homepage: "",
-            language: "HTML",
-            updated_at: "2025-11-06T15:26:45Z",
-            topics: ["php", "mysql", "codeigniter"]
-          },
-          {
-            name: "Android-KanbanScanner",
-            description: "An Android project exploring barcode scanning for operational Kanban workflows.",
-            html_url: "https://github.com/xhmrnz/Android-KanbanScanner",
-            homepage: "",
-            language: "Java",
-            updated_at: "2023-09-08T14:10:20Z",
-            topics: ["android"]
-          },
-          {
-            name: "MyFoodDeliveryApp",
-            description: "A Flutter food delivery application experiment.",
-            html_url: "https://github.com/xhmrnz/MyFoodDeliveryApp",
-            homepage: "",
-            language: "Dart",
-            updated_at: "2022-05-06T07:57:39Z",
-            topics: ["flutter"]
-          }
-        ];
+      (function initProjects() {
+        var filterButtons = document.querySelectorAll("[data-filter]");
+        var projectCards = document.querySelectorAll("[data-platform]");
+        var projectCount = document.getElementById("project-count");
+        var emptyNote = document.getElementById("empty-note");
 
-        function escapeHtml(value) {
-          return String(value || "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#039;");
-        }
-
-        function formatName(name) {
-          return name.replace(/[-_]+/g, " ").replace(/\b\w/g, function(letter) {
-            return letter.toUpperCase();
+        function applyFilter(filter) {
+          var visibleCount = 0;
+          projectCards.forEach(function(card) {
+            var visible = filter === "all" || card.dataset.platform === filter;
+            card.hidden = !visible;
+            if (visible) visibleCount += 1;
           });
+
+          emptyNote.hidden = visibleCount > 0 && filter !== "all";
+          projectCount.textContent = visibleCount + (visibleCount === 1 ? " published project" : " published projects");
         }
 
-        function renderRepositories() {
-          repositoryCount.textContent = repositories.length + (repositories.length === 1 ? " repository" : " repositories");
-
-          if (!repositories.length) {
-            repositoryGrid.innerHTML = '<p class="status-message">No public repositories are available right now.</p>';
-            return;
-          }
-
-          repositoryGrid.innerHTML = repositories.map(function(repository) {
-            var description = repository.description || "A public repository from Ham's evolving software archive.";
-            var language = repository.language || "Mixed stack";
-            var updatedYear = new Date(repository.updated_at).getFullYear();
-            var liveLink = repository.homepage
-              ? '<a class="repository-link" href="' + escapeHtml(repository.homepage) + '" target="_blank" rel="noopener noreferrer">Live</a>'
-              : "";
-
-            return [
-              '<article class="repository-card">',
-              '  <div class="repository-meta">',
-              '    <span class="repository-language">' + escapeHtml(language) + '</span>',
-              '    <span>' + updatedYear + '</span>',
-              '  </div>',
-              '  <h3 class="repository-title">' + escapeHtml(formatName(repository.name)) + '</h3>',
-              '  <p class="repository-description">' + escapeHtml(description) + '</p>',
-              '  <div class="repository-actions">',
-              '    <a class="repository-link" href="' + escapeHtml(repository.html_url) + '" target="_blank" rel="noopener noreferrer">View on GitHub</a>',
-                   liveLink,
-              '  </div>',
-              '</article>'
-            ].join("");
-          }).join("");
-        }
-
-        function normalizeRepositories(repositoryList) {
-          return repositoryList
-            .filter(function(repository) {
-              return !repository.fork && !repository.archived && excludedRepositories.indexOf(repository.name) === -1;
-            })
-            .sort(function(firstRepository, secondRepository) {
-              return new Date(secondRepository.updated_at) - new Date(firstRepository.updated_at);
+        filterButtons.forEach(function(button) {
+          button.addEventListener("click", function() {
+            filterButtons.forEach(function(item) {
+              item.classList.toggle("is-active", item === button);
             });
-        }
-
-        function useRepositoryData(repositoryList) {
-          repositories = normalizeRepositories(repositoryList);
-          if (!repositories.length) repositories = fallbackRepositories;
-          renderRepositories();
-        }
-
-        document.getElementById("footer-year").textContent = "Archive / " + new Date().getFullYear();
-
-        try {
-          var cachedRepositories = JSON.parse(sessionStorage.getItem(cacheKey));
-          if (cachedRepositories && Date.now() - cachedRepositories.savedAt < cacheLifetime) {
-            useRepositoryData(cachedRepositories.repositories);
-            return;
-          }
-        } catch (cacheError) {
-          sessionStorage.removeItem(cacheKey);
-        }
-
-        fetch("https://api.github.com/users/" + githubUser + "/repos?per_page=100&sort=updated")
-          .then(function(response) {
-            if (!response.ok) throw new Error("GitHub request failed");
-            return response.json();
-          })
-          .then(function(repositoryList) {
-            try {
-              sessionStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), repositories: repositoryList }));
-            } catch (cacheError) {
-            }
-            useRepositoryData(repositoryList);
-          })
-          .catch(function() {
-            repositories = fallbackRepositories;
-            renderRepositories();
+            applyFilter(button.dataset.filter);
           });
+        });
+
+        document.getElementById("footer-year").textContent = "Projects / " + new Date().getFullYear();
+        applyFilter("all");
       })();
     </script>
-
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"485eceb930ad48f38e8af3e453898d35"}'></script>
   </body>
 </html>
