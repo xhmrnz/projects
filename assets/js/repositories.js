@@ -32,6 +32,40 @@ const make = (name, props = {}, ...children) => {
   return el;
 };
 
+/* Real screens only. A repository without an entry simply opens without a picture.
+   File: assets/img/previews/<repository name>.webp, value: width, height, description. */
+const PREVIEWS = {
+  netlens: [1100, 739, "NetLens showing latency, the route, and where packets get lost"],
+  crowbux: [1100, 739, "Crowbux storefront"],
+  "Flutter-class-intro": [1100, 626, "Three wireframe screens from the Flutter class"],
+  "ADS-RecyclerView": [261, 434, "Card grid running on an Android phone"],
+  flutter_login_app: [600, 682, "Login screen of the Flutter demo"],
+};
+
+function makePreview(repo) {
+  const entry = PREVIEWS[repo.name];
+  if (!entry) return null;
+  const [width, height, alt] = entry;
+  const image = make("img", { width, height, alt, decoding: "async" });
+  image.dataset.src = `assets/img/previews/${repo.name}.webp`; // fetched when the row first opens
+  const screen = make("a", { className: "screen", href: repo.homepage || repo.url, target: "_blank", rel: "noopener", tabIndex: -1 },
+    image, make("span", { className: "glare" }));
+  const stage = make("div", { className: height > width ? "preview is-tall" : "preview" }, screen);
+  if (!still) {
+    stage.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const box = stage.getBoundingClientRect();
+      const x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+      screen.style.setProperty("--tilt-x", `${((0.5 - y) * 12).toFixed(1)}deg`);
+      screen.style.setProperty("--tilt-y", `${((x - 0.5) * 16).toFixed(1)}deg`);
+      screen.style.setProperty("--glare-x", `${(x * 100).toFixed()}%`);
+      screen.style.setProperty("--glare-y", `${(y * 100).toFixed()}%`);
+    });
+    stage.addEventListener("pointerleave", () => screen.removeAttribute("style"));
+  }
+  return stage;
+}
+
 /* ---------- List ---------- */
 
 const items = repositories.map((repo, index) => {
@@ -47,9 +81,13 @@ const items = repositories.map((repo, index) => {
   const actions = make("div", { className: "actions" },
     make("a", { className: "button", href: repo.url, target: "_blank", rel: "noopener", textContent: "Open on GitHub" }));
   if (repo.homepage) actions.append(make("a", { className: "link", href: repo.homepage, target: "_blank", rel: "noopener", textContent: "Live site" }));
-  const inner = make("div", { className: "row-inner" });
-  if (repo.description) inner.append(make("p", { textContent: repo.description }));
-  inner.append(make("p", { className: "facts", textContent: facts.join(", ") }), actions);
+  const text = make("div", { className: "row-text" });
+  if (repo.description) text.append(make("p", { textContent: repo.description }));
+  text.append(make("p", { className: "facts", textContent: facts.join(", ") }), actions);
+  const inner = make("div", { className: "row-inner" }, text);
+  const preview = makePreview(repo);
+  if (preview) inner.append(preview);
+  inner.classList.toggle("has-preview", Boolean(preview));
   const detail = make("div", { className: "row-detail", id: detailId, inert: true }, inner);
   const item = make("li", { className: "row" }, toggle, detail);
   item.style.setProperty("--dot", repo.color);
@@ -76,6 +114,11 @@ function select(index, { scroll = false } = {}) {
   history.replaceState(null, "", index >= 0 ? `#${encodeURIComponent(items[index].repo.name)}` : location.pathname + location.search);
   if (index < 0) return;
   const { item, toggle, detail } = items[index];
+  const image = item.querySelector("img[data-src]");
+  if (image) {
+    image.src = image.dataset.src;
+    delete image.dataset.src;
+  }
   item.classList.add("is-open");
   toggle.setAttribute("aria-expanded", "true");
   detail.inert = false;

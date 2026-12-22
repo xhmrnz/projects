@@ -259,8 +259,29 @@ h1, h2 { font-stretch: 125%; font-weight: 620; letter-spacing: -0.035em; line-he
 .row-date { color: var(--soft); font-size: 0.9rem; font-variant-numeric: tabular-nums; text-align: right; }
 .row.is-lit .row-name, .row.is-open .row-name { font-stretch: 122%; color: var(--dot); }
 .row-detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.row-inner { display: grid; gap: 10px; min-height: 0; overflow: hidden; }
-.row-inner > :last-child { margin: 8px 0 24px; }
+.row-inner { display: grid; gap: 22px; min-height: 0; overflow: hidden; }
+.row-text { display: grid; gap: 10px; align-content: start; }
+.row-text > :last-child { margin: 8px 0 24px; }
+.row-inner.has-preview { grid-template-columns: minmax(0, 1fr) 54%; }
+
+.preview { align-self: start; padding: 10px 16px 34px 10px; perspective: 900px; }
+.screen {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #151514;
+  box-shadow: 0 0 0 1px rgb(242 240 235 / 0.2), 0 20px 26px -16px #000, 0 0 30px -17px var(--dot);
+  transform: rotateX(var(--tilt-x, 5deg)) rotateY(var(--tilt-y, -13deg));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.row:not(.is-open) .screen { opacity: 0; transform: rotateX(12deg) rotateY(-42deg) translateX(30px); }
+.row.is-open .screen { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s; }
+.row.is-open .preview:hover .screen { transition-duration: 0.2s; }
+.screen img { display: block; width: 100%; height: auto; }
+.preview.is-tall .screen { width: min(100%, 210px); margin-left: auto; }
+.preview.is-tall img { max-height: 270px; object-fit: cover; object-position: top; }
+.glare { position: absolute; inset: 0; background: radial-gradient(circle at var(--glare-x, 85%) var(--glare-y, 0%), rgb(255 255 255 / 0.14), transparent 52%); }
 .row.is-open .row-detail { grid-template-rows: 1fr; }
 .empty { padding: 28px 0; border-top: 1px solid var(--line); color: var(--soft); }
 .page-repositories .foot { margin-top: 56px; }
@@ -294,6 +315,9 @@ h1, h2 { font-stretch: 125%; font-weight: 620; letter-spacing: -0.035em; line-he
   .readout .note { display: none; }
   .row-toggle { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; }
   .row-name { grid-column: 1 / -1; }
+  .row-inner.has-preview { grid-template-columns: 1fr; gap: 0; }
+  .row-inner.has-preview .row-text > :last-child { margin-bottom: 14px; }
+  .preview.is-tall .screen { margin-left: 0; }
   .row-date { font-size: 0.86rem; }
   .motion { bottom: 10px; }
 }
