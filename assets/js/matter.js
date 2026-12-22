@@ -568,10 +568,13 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     ring.quaternion.copy(camera.quaternion);
     ring.material.uniforms.uStrength.value = size;
     lens.uHole.value.set(0, 0, 0).applyMatrix4(camera.matrixWorldInverse);
-    lens.uLens.value = 0.86 * SHADOW * size;
+    // The lens only makes sense with the hole ahead. Up close to a body on the far side it sits behind the camera.
+    const ahead = clamp((-lens.uHole.value.z - 0.5) / 5.5, 0, 1);
+    lens.uLens.value = 0.86 * SHADOW * size * ahead * ahead * (3 - 2 * ahead);
 
     const centre = project(look.set(0, 0, 0), {});
-    final.uniforms.uShadow.value.set(centre.x / width, 1 - centre.y / height, (SHADOW * size * centre.scale) / height);
+    if (centre.depth > 0.1) final.uniforms.uShadow.value.set(centre.x / width, 1 - centre.y / height, (SHADOW * size * centre.scale) / height);
+    else final.uniforms.uShadow.value.set(-9, -9, 0.001);
 
     updateBodies(paused ? 0 : dt);
 
