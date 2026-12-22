@@ -40,7 +40,6 @@ if (matter) {
   document.documentElement.classList.add("has-matter");
   $("readout").hidden = false;
 
-  let peek = 0;
   const readScroll = () => {
     const vh = innerHeight;
     let stage = 0;
@@ -48,21 +47,20 @@ if (matter) {
       const top = acts[i].getBoundingClientRect().top;
       stage += Math.min(1, Math.max(0, 1 - (top - vh * 0.08) / (vh * 0.92)));
     }
-    matter.setStage(Math.min(acts.length - 1, stage + (stage < 0.05 ? peek : 0)));
+    matter.setStage(Math.min(acts.length - 1, stage));
   };
   addEventListener("scroll", readScroll, { passive: true });
   addEventListener("resize", readScroll);
 
-  // Hovering an entry in the contents starts pulling the disk apart.
-  if (!still) {
-    document.querySelectorAll("[data-peek]").forEach((link) => {
-      const set = (value) => () => { peek = value; readScroll(); };
-      link.addEventListener("pointerenter", set(0.42));
-      link.addEventListener("pointerleave", set(0));
-      link.addEventListener("focus", set(0.42));
-      link.addEventListener("blur", set(0));
-    });
-  }
+  // Hovering an entry in the contents washes the disk in that project's colour.
+  document.querySelectorAll("[data-accent]").forEach((link) => {
+    const on = () => matter.setAccent(link.dataset.accent);
+    const off = () => matter.setAccent(null);
+    link.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") on(); });
+    link.addEventListener("pointerleave", off);
+    link.addEventListener("focus", () => { if (link.matches(":focus-visible")) on(); });
+    link.addEventListener("blur", off);
+  });
 
   const jam = (hop) => matter.route.jam(hop, 170, 1.8);
   $("jam").addEventListener("click", () => jam(2 + Math.floor(Math.random() * 8)));

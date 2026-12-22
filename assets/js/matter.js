@@ -286,6 +286,9 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     uOrbitScale: { value: ORBIT_SCALE },
     uPointer: { value: new T.Vector3(0, -99, 0) },
     uPower: { value: 0 },
+    uSpin: { value: 0 },
+    uAccent: { value: new T.Vector4(1, 0.3, 0.05, 0) },
+    uPalette: { value: 0 },
     uEye: { value: new T.Vector3() },
     uDensity: { value: Math.sqrt(41472 / count) },
     uSeeds: { value: table(seeds) },
@@ -384,6 +387,7 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
   let stage = startAt, wanted = startAt;
   let clock = 0, fade = still ? 1 : 0;
   let running = false, paused = still, raf = 0, last = 0;
+  let accent = null, rush = 0;
   let lite = false;
   let slowFrames = 0, fastFrames = 0, average = 16;
   const pointer = { x: 0, y: 0, sx: 0, sy: 0, inside: false, energy: 0 };
@@ -522,6 +526,17 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     const a = stages[index], b = stages[next];
 
     if (!paused) clock += dt;
+    rush = lerp(rush, accent ? 1 : 0, 1 - Math.exp(-dt * 3));
+    if (!paused) uniforms.uSpin.value += dt * (1 + rush * 1.6);
+    const tone = uniforms.uAccent.value;
+    if (accent) {
+      const k = still || tone.w < 0.02 ? 1 : 1 - Math.exp(-dt * 7);
+      tone.x = lerp(tone.x, accent.color.r, k);
+      tone.y = lerp(tone.y, accent.color.g, k);
+      tone.z = lerp(tone.z, accent.color.b, k);
+      uniforms.uPalette.value = lerp(uniforms.uPalette.value, accent.palette ? 1 : 0, k);
+    }
+    tone.w = still ? (accent ? 1 : 0) : lerp(tone.w, accent ? 1 : 0, 1 - Math.exp(-dt * 4.5));
     pointer.sx = lerp(pointer.sx, pointer.x, 1 - Math.exp(-dt * 3));
     pointer.sy = lerp(pointer.sy, pointer.y, 1 - Math.exp(-dt * 3));
     pointer.energy *= Math.exp(-dt * 1.6);
@@ -678,6 +693,11 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
       if (currentForm() !== FORM.ROUTE || !castPointer()) return -1;
       if (Math.abs(hit.x) > ROUTE_W / 2 || Math.abs(hit.z) > ROUTE_D / 2) return -1;
       return clamp(Math.floor(((ROUTE_D / 2 - hit.z) / ROUTE_D) * HOPS), 0, HOPS - 1);
+    },
+    /* Recolour the disk without breaking its shape. Pass a colour, "palette", or null. */
+    setAccent(value) {
+      accent = value ? { color: new T.Color(value === "palette" ? "#ffffff" : value), palette: value === "palette" } : null;
+      invalidate();
     },
     setHover(index) { listExternal = index >= 0; hovered = index; invalidate(); },
     get hovered() { return hovered; },

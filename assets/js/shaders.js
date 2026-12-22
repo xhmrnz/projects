@@ -18,6 +18,9 @@ float aId;
 vec4 aSeed, aToken, aBody;
 
 uniform float uTime, uMix, uPower, uDensity;
+uniform float uSpin;     // clock of the disk, runs faster while a project is highlighted
+uniform vec4 uAccent;    // rgb, how far the colour has spread from the inner rail outwards
+uniform float uPalette;  // 1: every rail takes the language colour of a repository
 uniform int uFrom, uTo;
 uniform vec2 uGrid, uRouteSize;
 uniform sampler2D uRoute, uBodies;
@@ -41,7 +44,7 @@ float hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }
 Piece diskForm(float k) {
   float rail = floor(pow(aSeed.x, 1.35) * 76.) / 76.;
   float r = 2.05 + rail * 6.4;
-  float a = aSeed.y * 2. * PI + uTime * 1.5 * pow(r, -1.5) + rail * 40.;
+  float a = aSeed.y * 2. * PI + uSpin * 1.5 * pow(r, -1.5) + rail * 40.;
   vec3 radial = vec3(cos(a), 0., sin(a));
   vec3 along = vec3(-radial.z, 0., radial.x);
   float lift = (aSeed.z - .5) * (.03 + .05 * rail) + (hash(rail * 76.) - .5) * .05;
@@ -55,6 +58,12 @@ Piece diskForm(float k) {
   float beam = pow(1. + .46 * dot(along, toEye), 3.);
   vec3 ember = mix(vec3(.9, .1, .01), vec3(1., .25, .03), smoothstep(.05, .35, heat));
   ember = mix(ember, vec3(1., .6, .27), smoothstep(.45, 1., heat));
+  if (k > .99 && uAccent.w > .001) {
+    int pick = int(hash(rail * 76. + 9.) * float(textureSize(uBodies, 0).x));
+    vec3 accent = mix(uAccent.rgb, texelFetch(uBodies, ivec2(pick, 1), 0).rgb, uPalette);
+    accent = mix(accent, vec3(1.), .55 * smoothstep(.4, 1., heat));
+    ember = mix(ember, accent, smoothstep(rail - .12, rail + .12, uAccent.w * 1.24 - .12));
+  }
   float streak = .3 + 1.4 * pow(hash(rail * 76. + 3.), 2.);
   o.c = ember;
   o.glow = (heat * 3.4 + .035) * beam * streak * (.5 + aSeed.w);
