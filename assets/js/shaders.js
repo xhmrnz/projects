@@ -1,0 +1,412 @@
+/* GLSL for matter.js. three.js supplies the version header, matrices and attributes. */
+
+export const SOLVE_FRAG = /* glsl */ `
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+
+layout(location = 0) out vec4 outPlace; // position, glow
+layout(location = 1) out vec4 outSize;  // size, how much the glow gathers at the top
+layout(location = 2) out vec4 outTurn;  // rotation
+layout(location = 3) out vec4 outColor;
+
+uniform sampler2D uSeeds;  // four independent random numbers
+uniform sampler2D uTokens; // xyz in token space, w: 0 shell, 1 mark, 3 dust
+uniform sampler2D uParts;  // xyz direction, w: body index, -1 disk, <= -2 tail of body (-2 - w)
+
+float aId;
+vec4 aSeed, aToken, aBody;
+
+uniform float uTime, uMix, uPower, uDensity;
+uniform int uFrom, uTo;
+uniform vec2 uGrid, uRouteSize;
+uniform sampler2D uRoute, uBodies;
+uniform float uRouteHead, uRouteFrac;
+uniform vec4 uToken;
+uniform float uTokenCell, uBodyCell, uOrbitScale;
+uniform vec3 uPointer, uEye;
+
+
+const float PI = 3.14159265;
+
+// Everything below runs once per block, not once per vertex.
+struct Piece { vec3 p; vec3 s; vec4 q; vec3 c; float glow; float top; float lit; };
+
+vec4 turn(vec3 axis, float a) { return vec4(axis * sin(a * .5), cos(a * .5)); }
+vec4 qmul(vec4 a, vec4 b) { return vec4(a.w * b.xyz + b.w * a.xyz + cross(a.xyz, b.xyz), a.w * b.w - dot(a.xyz, b.xyz)); }
+vec3 qrot(vec4 q, vec3 v) { return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+float hash(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+
+/* Black hole: pieces ride concentric rails, inner rails run faster and hotter. */
+Piece diskForm(float k) {
+  float rail = floor(pow(aSeed.x, 1.35) * 76.) / 76.;
+  float r = 2.05 + rail * 6.4;
+  float a = aSeed.y * 2. * PI + uTime * 1.5 * pow(r, -1.5) + rail * 40.;
+  vec3 radial = vec3(cos(a), 0., sin(a));
+  vec3 along = vec3(-radial.z, 0., radial.x);
+  float lift = (aSeed.z - .5) * (.03 + .05 * rail) + (hash(rail * 76.) - .5) * .05;
+  Piece o;
+  o.p = radial * r + vec3(0., lift, 0.);
+  float len = mix(.1, .34, aSeed.w * aSeed.w) * (.7 + rail * .7);
+  o.s = vec3(len, .02 + .05 * hash(aSeed.w * 91.) * rail, .052) * vec3(1., uDensity, uDensity);
+  o.q = turn(vec3(0., 1., 0.), -(a + PI * .5));
+  float heat = pow(2.05 / r, 2.1);
+  vec3 toEye = normalize(uEye - o.p * k);
+  float beam = pow(1. + .46 * dot(along, toEye), 3.);
+  vec3 ember = mix(vec3(.9, .1, .01), vec3(1., .25, .03), smoothstep(.05, .35, heat));
+  ember = mix(ember, vec3(1., .6, .27), smoothstep(.45, 1., heat));
+  float streak = .3 + 1.4 * pow(hash(rail * 76. + 3.), 2.);
+  o.c = ember;
+  o.glow = (heat * 3.4 + .035) * beam * streak * (.5 + aSeed.w);
+  o.top = 0.;
+  o.lit = .2;
+  // The rim frays instead of ending in a clean edge.
+  o.s *= step(aSeed.z, 1.25 - smoothstep(.45, 1., rail)) * (1. - .45 * rail * aSeed.w);
+  o.p.y += rail * rail * (aSeed.w - .5) * .3;
+  o.p *= k;
+  o.s *= k;
+  return o;
+}
+
+/* NetLens: columns are time, rows belong to one of 12 hops, height is latency. */
+Piece routeForm() {
+  float col = mod(aId, uGrid.x);
+  float row = floor(aId / uGrid.x);
+  float perHop = uGrid.y / 12.;
+  float hop = floor(row / perHop);
+  float v = (row - hop * perHop + .5) / perHop;
+  vec2 cell = uRouteSize / uGrid;
+  float ms = texelFetch(uRoute, ivec2(int(mod(col + uRouteHead, uGrid.x)), int(hop)), 0).r;
+  float profile = exp(-pow(abs(v - .5) * 2.9, 2.4));
+  float h = .03 + (1. - exp(-ms / 105.)) * 2.7 * profile;
+  float x = (col + .5 - uRouteFrac) / uGrid.x;
+  float edge = smoothstep(0., .1, x) * smoothstep(1., .985, x);
+  vec3 at = vec3((x - .5) * uRouteSize.x, 0., uRouteSize.y * .5 - (row + .5) * cell.y);
+  vec2 d = at.xz - uPointer.xz;
+  h += .42 * exp(-dot(d, d) * 2.2) * min(uPower, 1.) * profile;
+  h *= edge;
+  Piece o;
+  o.p = at + vec3(0., h * .5, 0.);
+  o.s = vec3(cell.x * .8 * edge, max(h, .001), cell.y * .74);
+  o.q = vec4(0., 0., 0., 1.);
+  float warm = ms / 200.;
+  vec3 c = mix(vec3(.006, .035, .16), vec3(.018, .2, .75), smoothstep(0., .16, warm));
+  c = mix(c, vec3(.42, .72, 1.), smoothstep(.16, .34, warm));
+  c = mix(c, vec3(1., .2, .02), smoothstep(.36, .62, warm));
+  o.c = c;
+  o.glow = (.12 + 1.35 * profile * profile * smoothstep(0., .5, warm + .16)) * mix(1., .8, smoothstep(.3, .7, warm));
+  o.glow += 1.6 * smoothstep(.95, .985, x) * profile * edge;
+  o.top = 1.;
+  o.lit = 1.;
+  return o;
+}
+
+/* Crowbux: the app mark as a slab of cubes, with loose change drifting around it. */
+Piece tokenForm() {
+  Piece o;
+  o.lit = 1.;
+  float kind = aToken.w;
+  vec3 p = aToken.xyz;
+  float d = uTokenCell;
+  if (kind > 2.5) {
+    float a = uTime * .5 * pow(length(p.xz), -1.);
+    p.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * p.xz;
+    p.y += sin(uTime * .6 + aSeed.x * 6.3) * .12;
+    vec4 lean = turn(normalize(vec3(1., 0., .5)), .42);
+    o.p = qrot(lean, p);
+    o.s = vec3(d * mix(.35, 1.15, aSeed.y * aSeed.y));
+    o.q = qmul(lean, turn(normalize(aSeed.xyz - .5), uTime * (.3 + aSeed.w)));
+    o.c = vec3(.42, .27, .9);
+    o.glow = .5 + 1.4 * step(.93, aSeed.z);
+    o.top = 0.;
+    return o;
+  }
+  bool mark = kind > .5;
+  float wave = sin(p.x * 1.7 + p.y * 1.3 - uTime * 1.5);
+  vec3 n = abs(p.z) > .15 ? vec3(0., 0., sign(p.z)) : vec3(0.);
+  p += n * (mark ? 0. : .03 * wave + .05 * aSeed.x * aSeed.x);
+  o.p = qrot(uToken, p);
+  vec3 away = o.p - uPointer;
+  float near = exp(-dot(away, away) * 2.6) * uPower;
+  o.p += (qrot(uToken, n) * .9 + normalize(away + .001) * .5) * near * (.35 + aSeed.y * 1.5);
+  o.s = vec3(d * .96) * (1. - .25 * near);
+  o.q = qmul(turn(normalize(aSeed.xyz - .5), near * 4. * aSeed.w), uToken);
+  float g = clamp((p.x - p.y) / 9.4 + .5, 0., 1.);
+  o.c = mark ? vec3(.012, .008, .022) : mix(vec3(.66, .54, 1.), vec3(.17, .085, .6), g);
+  o.glow = mark ? 0. : .1 + .12 * smoothstep(.7, 1., wave) + near * .8;
+  o.top = 0.;
+  return o;
+}
+
+/* Repositories: spheres of blocks plus the debris trailing along their orbits. */
+Piece orbitForm() {
+  if (aBody.w > -1.5 && aBody.w < -.5) return diskForm(uOrbitScale);
+  Piece o;
+  o.lit = 1.;
+  bool tail = aBody.w < -1.5;
+  int id = int(tail ? -2. - aBody.w + .5 : aBody.w + .5);
+  vec4 A = texelFetch(uBodies, ivec2(id, 0), 0);
+  vec4 B = texelFetch(uBodies, ivec2(id, 1), 0);
+  float level = B.w;
+  float lit = min(level, 1.), over = clamp(level - 1., 0., 1.);
+  o.c = B.rgb;
+  o.top = 0.;
+  if (tail) {
+    vec4 C = texelFetch(uBodies, ivec2(id, 2), 0);
+    float back = pow(aBody.x, 1.5);
+    float a = C.w - back * (1.5 + over * 3.) - A.w / C.x;
+    float r = C.x + (aBody.y - .5) * A.w * (.25 + back * .8);
+    o.p = vec3(cos(a) * r, sin(a - C.z) * C.y * C.x + (aBody.z - .5) * A.w * .5, sin(a) * r);
+    o.s = vec3(.07, .016, .022) * (1. - back * .75) * (.5 + aSeed.w) * uDensity;
+    o.q = turn(vec3(0., 1., 0.), -(a + PI * .5));
+    o.glow = (1. - back) * (.26 + over * 1.1) * lit;
+    return o;
+  }
+  vec3 n = aBody.xyz;
+  float spin = uTime * .25 + float(id);
+  n.xz = mat2(cos(spin), sin(spin), -sin(spin), cos(spin)) * n.xz;
+  float open = over * (.06 + .5 * pow(aSeed.x, 3.) * (.7 + .3 * sin(uTime * 2. + aSeed.y * 6.3)));
+  o.p = A.xyz + n * A.w * (1. + open + .05 * aSeed.x);
+  o.s = vec3(uBodyCell, uBodyCell * (.8 + aSeed.x), uBodyCell) * (1. - .12 * over);
+  o.q = normalize(vec4(n.z, 0., -n.x, 1.0001 + n.y));
+  o.glow = (.1 + .08 * over + (.35 + .9 * over) * step(.9, aSeed.y)) * lit;
+  o.c *= mix(.1, 1., lit);
+  return o;
+}
+
+Piece form(int id) {
+  if (id == 0) return diskForm(1.);
+  if (id == 1) return routeForm();
+  if (id == 2) return tokenForm();
+  return orbitForm();
+}
+
+void main() {
+  ivec2 cell = ivec2(gl_FragCoord.xy);
+  aId = float(cell.y) * uGrid.x + float(cell.x);
+  aSeed = texelFetch(uSeeds, cell, 0);
+  aToken = texelFetch(uTokens, cell, 0);
+  aBody = texelFetch(uParts, cell, 0);
+  Piece o = form(uFrom);
+  if (uMix > .0001 && uFrom != uTo) {
+    Piece b = form(uTo);
+    // Each block leaves on its own cue: a front sweeps through, seeds roughen it.
+    float cue = clamp(.5 + o.p.x * .045, 0., 1.) * .3 + aSeed.w * .22;
+    float t = clamp((uMix - cue) / .48, 0., 1.);
+    t = t * t * t * (t * (t * 6. - 15.) + 10.);
+    float air = sin(t * PI);
+    vec3 m = mix(o.p, b.p, t);
+    vec3 f = m * .55 + aSeed.xyz * .7;
+    m += air * vec3(sin(f.y * 1.9 + 1.3) + cos(f.z * 1.3), 1.1 * sin(f.x * 1.1 + f.z) + .5, sin(f.x * 1.6) + cos(f.y * 1.7 + .4)) * .85;
+    vec4 bq = dot(o.q, b.q) < 0. ? -b.q : b.q;
+    vec4 q = normalize(mix(o.q, bq, t) + vec4(0., 0., 0., 1e-4));
+    o.q = qmul(turn(normalize(aSeed.xyz - .4999), air * (2. + 4. * aSeed.w)), q);
+    vec3 cube = vec3(.055 * uDensity);
+    o.p = m;
+    o.s = mix(mix(o.s, b.s, t), cube, air * .8);
+    o.c = mix(o.c, b.c, t);
+    o.glow = mix(o.glow, b.glow, t) + air * .22;
+    o.top = mix(o.top, b.top, t);
+    o.lit = mix(o.lit, b.lit, t);
+  }
+
+  // Pointer wake: loose pieces lift off the disk around the cursor.
+  if (uFrom == 0 || uFrom == 3) {
+    vec3 away = o.p - uPointer;
+    float near = exp(-dot(away, away) * 1.5) * uPower * (1. - uMix);
+    if (uFrom == 3) near *= .3;
+    o.p.y += near * (.1 + 1.3 * aSeed.z * aSeed.z);
+    o.q = qmul(turn(normalize(aSeed.xyz - .4999), near * 3. * aSeed.w), o.q);
+    o.glow *= 1. + near * .8;
+  }
+
+  outPlace = vec4(o.p, o.glow);
+  outSize = vec4(o.s, o.top);
+  outTurn = o.q;
+  outColor = vec4(o.c, o.lit);
+}
+`;
+
+export const VERT = /* glsl */ `
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+
+uniform sampler2D tPlace, tSize, tTurn, tColor;
+uniform int uColumns;
+uniform float uLens, uImage;
+uniform vec3 uHole;
+
+varying vec3 vWorld, vLocal, vFace;
+flat varying vec4 vTurn;
+flat varying vec3 vSize;
+flat varying vec4 vColor; // rgb, share of the studio light it takes
+flat varying vec2 vGlow;
+
+vec3 qrot(vec4 q, vec3 v) { return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+
+void main() {
+  ivec2 cell = ivec2(gl_InstanceID % uColumns, gl_InstanceID / uColumns);
+  vec4 place = texelFetch(tPlace, cell, 0);
+  vec4 size = texelFetch(tSize, cell, 0);
+  vec4 q = texelFetch(tTurn, cell, 0);
+
+  // Only three faces of a box can face the eye, so the mesh has three and mirrors them into view.
+  vec3 eye = qrot(vec4(-q.xyz, q.w), cameraPosition - place.xyz);
+  vec3 side = vec3(eye.x < 0. ? -1. : 1., eye.y < 0. ? -1. : 1., eye.z < 0. ? -1. : 1.);
+  vec3 local = position * side;
+  vec3 world = place.xyz + qrot(q, local * size.xyz);
+  vec4 view = viewMatrix * vec4(world, 1.);
+
+  /* Gravitational lens. For a point mass the image of a source at impact b lands at
+     (b +- sqrt(b^2 + 4E)) / 2, where E grows with the distance behind the lens. */
+  float behind = uHole.z - view.z;
+  if (uLens > 0. && behind > 0.) {
+    float s = uHole.z / view.z;
+    vec2 off = view.xy * s - uHole.xy;
+    float beta = max(length(off), 1e-4);
+    float E = uLens * behind / (1. + behind / 7.);
+    float root = sqrt(beta * beta + 4. * E);
+    float m = (uImage < .5 ? beta + root : beta - root) / (2. * beta);
+    view.xy = (uHole.xy + off * m) / s;
+  }
+  gl_Position = projectionMatrix * view;
+  if (uImage > .5 && (behind < .4 || uLens <= 0.)) gl_Position = vec4(2., 2., 2., 1.);
+
+  vWorld = world;
+  vLocal = local;
+  vFace = normal * side;
+  vTurn = q;
+  vSize = size.xyz;
+  vColor = texelFetch(tColor, cell, 0);
+  vGlow = vec2(place.w * (uImage > .5 ? .55 : 1.), size.w);
+}
+`;
+
+export const FRAG = /* glsl */ `
+precision highp float;
+uniform float uLens;
+varying vec3 vWorld, vLocal, vFace;
+flat varying vec4 vTurn;
+flat varying vec3 vSize;
+flat varying vec4 vColor; // rgb, share of the studio light it takes
+flat varying vec2 vGlow; // strength, gather at top
+
+vec3 qrot(vec4 q, vec3 v) { return v + 2. * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+
+void main() {
+  // Round the edges in the normal instead of the mesh: 12 triangles, bevelled highlights.
+  // Multisampling can extrapolate past the face, hence the clamp.
+  vec3 at = clamp(vLocal, -.5, .5);
+  vec3 size = abs(vSize);
+  float w = .22 * min(size.x, min(size.y, size.z)) + 1e-5;
+  vec3 rim = 1. - clamp((.5 - abs(at)) * size / w, 0., 1.);
+  vec3 n = normalize(vFace + sign(at) * rim * rim * .9 * (1. - abs(vFace)));
+  n = normalize(qrot(vTurn, n));
+
+  vec3 v = normalize(cameraPosition - vWorld);
+  vec3 key = normalize(vec3(-.45, .85, .5));
+  float lit = max(dot(n, key), 0.);
+  float spec = pow(max(dot(n, normalize(key + v)), 0.), 46.);
+  float fres = pow(1. - clamp(dot(n, v), 0., 1.), 4.);
+  float fill = .5 + .5 * n.y;
+
+  vec3 albedo = mix(vec3(.045), vColor.rgb, .8);
+  float shade = mix(1., .14 + .86 * smoothstep(-.5, .5, at.y), vGlow.y);
+  vec3 c = albedo * (lit * 1.05 + fill * .12) * shade;
+  c += (spec * .5 + fres * .16) * mix(vec3(1.), vColor.rgb, .35) * shade;
+
+  // The disk itself is the lamp near the hole.
+  vec3 toHole = -vWorld;
+  float d2 = dot(toHole, toHole);
+  c += vec3(1., .33, .07) * max(dot(n, toHole / sqrt(d2 + .001)), 0.) * albedo * uLens * 5. / (1. + d2 * .35);
+
+  c *= vColor.a;
+  c += vColor.rgb * vGlow.x * mix(1., pow(at.y + .5, 2.5), vGlow.y);
+  gl_FragColor = vec4(min(c, 24.), 1.);
+}
+`;
+
+export const RING_FRAG = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+uniform float uStrength;
+void main() {
+  float r = length(vUv - .5) * 8.; // 1 = edge of the shadow
+  float line = exp(-pow((r - 1.035) * 60., 2.)) * 1.5;
+  float halo = exp(-max(r - 1.02, 0.) * 3.2) * .12 * smoothstep(.98, 1.06, r);
+  gl_FragColor = vec4(vec3(1., .55, .24) * line + vec3(1., .26, .05) * halo, 1.) * min(1., uStrength * 1.6);
+}
+`;
+
+export const QUAD_VERT = /* glsl */ `
+varying vec2 vUv;
+void main() { vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }
+`;
+
+export const DOWN_FRAG = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D tMap;
+uniform vec2 uTexel;
+uniform float uFirst;
+vec3 tap(vec2 o) {
+  vec3 c = texture2D(tMap, vUv + o * uTexel).rgb;
+  if (uFirst > .5) {
+    float l = max(c.r, max(c.g, c.b));
+    c *= max(l - .55, 0.) / (l + .001);
+    c /= 1. + l * .12; // keep single hot pixels from flickering
+  }
+  return c;
+}
+void main() {
+  vec3 c = tap(vec2(0.)) * .2;
+  c += (tap(vec2(1., 1.)) + tap(vec2(-1., 1.)) + tap(vec2(1., -1.)) + tap(vec2(-1., -1.))) * .2;
+  gl_FragColor = vec4(c, 1.);
+}
+`;
+
+export const UP_FRAG = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D tMap;
+uniform vec2 uTexel;
+void main() {
+  vec3 c = texture2D(tMap, vUv).rgb * .25;
+  vec2 t = uTexel;
+  c += (texture2D(tMap, vUv + vec2(t.x, 0.)).rgb + texture2D(tMap, vUv - vec2(t.x, 0.)).rgb
+     + texture2D(tMap, vUv + vec2(0., t.y)).rgb + texture2D(tMap, vUv - vec2(0., t.y)).rgb) * .125;
+  c += (texture2D(tMap, vUv + t).rgb + texture2D(tMap, vUv - t).rgb
+     + texture2D(tMap, vUv + vec2(t.x, -t.y)).rgb + texture2D(tMap, vUv + vec2(-t.x, t.y)).rgb) * .0625;
+  gl_FragColor = vec4(c * .82, 1.);
+}
+`;
+
+export const FINAL_FRAG = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D tMap, tBloom;
+uniform float uTime, uShift, uAspect, uFade;
+uniform vec3 uTint;
+uniform vec2 uCenter;
+uniform vec3 uShadow; // centre and radius of the hole on screen
+float noise(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233)) + uTime * 7.13) * 43758.5453); }
+void main() {
+  vec2 d = vUv - .5;
+  vec2 split = d * dot(d, d) * (.004 + .02 * uShift);
+  vec3 c = vec3(texture2D(tMap, vUv + split).r, texture2D(tMap, vUv).g, texture2D(tMap, vUv - split).b);
+  // Glow scatters in the lens of the camera, but the hole itself has to stay black.
+  float dark = 1. - .86 * smoothstep(uShadow.z * 1.02, uShadow.z * .8, length((vUv - uShadow.xy) * vec2(uAspect, 1.)));
+  c += texture2D(tBloom, vUv).rgb * .32 * dark;
+  vec2 e = (vUv - uCenter) * vec2(uAspect, 1.);
+  c += uTint * exp(-dot(e, e) * 3.2) * dark;
+  c = 1. - exp(-c * 1.25);
+  c = mix(c, c * c * (3. - 2. * c), .3);
+  c *= 1. - dot(d, d) * .55;
+  c = mix(12.92 * c, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c));
+  vec3 paper = vec3(.031, .031, .033);
+  c = paper + c * (1. - paper);
+  c += (noise(gl_FragCoord.xy) - .5) * .022;
+  gl_FragColor = vec4(mix(paper, c, uFade), 1.);
+}
+`;

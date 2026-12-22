@@ -2,484 +2,110 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A curated collection of software projects built and published by Ham.">
-    <meta name="theme-color" content="#080b09">
-    <title>Projects — Ham</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        --background: #080b09;
-        --panel: #0e1411;
-        --text: #f3f7f2;
-        --muted: #92a098;
-        --line: rgba(211, 235, 219, 0.13);
-        --accent: #b7ee73;
-        --accent-soft: rgba(183, 238, 115, 0.1);
-        --shell: min(1180px, calc(100% - 48px));
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        min-height: 100vh;
-        margin: 0;
-        background:
-          radial-gradient(circle at 78% 12%, rgba(79, 122, 83, 0.14), transparent 30%),
-          linear-gradient(145deg, #070a08, #0b100d 55%, #080b09);
-        color: var(--text);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      }
-
-      body::before {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-        background-size: 88px 88px;
-        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.42), transparent 80%);
-        content: "";
-        opacity: 0.18;
-        pointer-events: none;
-      }
-
-      a {
-        color: inherit;
-      }
-
-      .site-shell {
-        width: var(--shell);
-        margin-inline: auto;
-      }
-
-      .site-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 92px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .brand,
-      .nav-link {
-        text-decoration: none;
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 11px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .brand-mark {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 22px rgba(183, 238, 115, 0.7);
-      }
-
-      .site-nav {
-        display: flex;
-        gap: 7px;
-      }
-
-      .nav-link {
-        padding: 10px 14px;
-        border: 1px solid transparent;
-        border-radius: 999px;
-        color: var(--muted);
-        font-size: 0.73rem;
-        transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-      }
-
-      .nav-link:hover,
-      .nav-link[aria-current="page"] {
-        border-color: var(--line);
-        background: rgba(255, 255, 255, 0.025);
-        color: var(--text);
-      }
-
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
-        gap: 52px;
-        align-items: end;
-        padding: 104px 0 76px;
-      }
-
-      .eyebrow {
-        color: var(--accent);
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        max-width: 760px;
-        margin: 17px 0 0;
-        font-size: clamp(3.2rem, 8vw, 7.4rem);
-        font-weight: 650;
-        letter-spacing: -0.075em;
-        line-height: 0.86;
-      }
-
-      h1 span {
-        display: block;
-        color: transparent;
-        -webkit-text-stroke: 1px rgba(243, 247, 242, 0.34);
-      }
-
-      .hero-copy {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.9rem;
-        line-height: 1.8;
-      }
-
-      .project-toolbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        padding: 18px 0;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-      }
-
-      .filters {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .filter-button {
-        padding: 9px 14px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: transparent;
-        color: var(--muted);
-        cursor: pointer;
-        font: inherit;
-        font-size: 0.7rem;
-      }
-
-      .filter-button:hover,
-      .filter-button.is-active {
-        border-color: var(--accent);
-        background: var(--accent-soft);
-        color: var(--accent);
-      }
-
-      .project-count {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.7rem;
-      }
-
-      .project-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-        padding: 32px 0 86px;
-      }
-
-      .project-card {
-        position: relative;
-        display: grid;
-        min-height: 390px;
-        align-content: space-between;
-        overflow: hidden;
-        padding: 32px;
-        border: 1px solid var(--line);
-        border-radius: 24px;
-        background: linear-gradient(145deg, rgba(20, 30, 24, 0.96), rgba(10, 15, 12, 0.96));
-        transition: border-color 0.25s ease, transform 0.25s ease;
-      }
-
-      .project-card::before {
-        position: absolute;
-        top: -90px;
-        right: -80px;
-        width: 280px;
-        height: 280px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(183, 238, 115, 0.18), transparent 66%);
-        content: "";
-      }
-
-      .project-card:hover {
-        border-color: rgba(183, 238, 115, 0.42);
-        transform: translateY(-4px);
-      }
-
-      .project-meta {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        color: var(--muted);
-        font-size: 0.67rem;
-      }
-
-      .project-platform {
-        padding: 7px 10px;
-        border: 1px solid rgba(183, 238, 115, 0.25);
-        border-radius: 999px;
-        background: var(--accent-soft);
-        color: var(--accent);
-        font-weight: 700;
-        text-transform: uppercase;
-      }
-
-      .project-body {
-        position: relative;
-        max-width: 510px;
-      }
-
-      .project-title {
-        margin: 0 0 13px;
-        font-size: clamp(2.1rem, 5vw, 4.2rem);
-        letter-spacing: -0.055em;
-        line-height: 0.95;
-      }
-
-      .project-description {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.82rem;
-        line-height: 1.75;
-      }
-
-      .project-actions {
-        position: relative;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 28px;
-      }
-
-      .project-link {
-        display: inline-flex;
-        align-items: center;
-        min-height: 42px;
-        padding: 0 16px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        text-decoration: none;
-        font-size: 0.7rem;
-        font-weight: 700;
-      }
-
-      .project-link.primary {
-        border-color: var(--accent);
-        background: var(--accent);
-        color: #10160f;
-      }
-
-      .empty-note {
-        display: grid;
-        min-height: 390px;
-        place-items: center;
-        padding: 40px;
-        border: 1px dashed var(--line);
-        border-radius: 24px;
-        color: var(--muted);
-        text-align: center;
-      }
-
-      .empty-note p {
-        max-width: 340px;
-        margin: 0;
-        font-size: 0.78rem;
-        line-height: 1.7;
-      }
-
-      .site-footer {
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-        padding: 26px 0 34px;
-        border-top: 1px solid var(--line);
-        color: var(--muted);
-        font-size: 0.67rem;
-      }
-
-      [hidden] {
-        display: none !important;
-      }
-
-      @media (max-width: 780px) {
-        :root {
-          --shell: min(100% - 30px, 1180px);
-        }
-
-        .site-header,
-        .project-toolbar,
-        .site-footer {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-
-        .site-header {
-          justify-content: center;
-          gap: 16px;
-          padding: 22px 0;
-        }
-
-        .site-nav {
-          flex-wrap: wrap;
-        }
-
-        .hero {
-          display: flex;
-          align-items: flex-start;
-          flex-direction: column;
-          padding: 72px 0 54px;
-        }
-
-        h1 {
-          font-size: clamp(3.25rem, 17vw, 5.6rem);
-        }
-
-        .project-toolbar {
-          padding: 20px 0;
-        }
-
-        .project-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .project-card,
-        .empty-note {
-          min-height: 340px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        * {
-          transition: none !important;
-        }
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Projects by Ham</title>
+    <meta name="description" content="A curated collection of software projects built and published by Ham, shown in real-time 3D.">
+    <meta name="theme-color" content="#080808">
+    <meta property="og:title" content="Projects by Ham">
+    <meta property="og:description" content="A small collection of products I have built and published.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="http://projects.xhmrnz.me/assets/img/preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/img/favicon-ham.png" type="image/png">
+    <link rel="preload" href="assets/fonts/hubot-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="modulepreload" href="assets/js/projects.js">
+    <link rel="modulepreload" href="assets/js/matter.js">
+    <link rel="modulepreload" href="assets/js/shaders.js">
+    <link rel="modulepreload" href="assets/js/shared.js">
+    <link rel="modulepreload" href="assets/vendor/three.min.js">
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script type="module" src="assets/js/projects.js"></script>
   </head>
-  <body>
-    <div class="site-shell">
-      <header class="site-header">
-        <a class="brand" href="http://xhmrnz.me" aria-label="Back to Ham's home page">
-          <span class="brand-mark" aria-hidden="true"></span>
-          Ham / Projects
-        </a>
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a class="nav-link" href="http://xhmrnz.me">About</a>
-          <a class="nav-link" href="http://projects.xhmrnz.me/" aria-current="page">Projects</a>
-          <a class="nav-link" href="http://projects.xhmrnz.me/repositories.html">Repositories</a>
-        </nav>
-      </header>
+  <body class="page-projects" data-section="0">
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas id="matter" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
 
-      <main>
-        <section class="hero" aria-labelledby="page-title">
-          <div>
-            <p class="eyebrow">Selected and published work</p>
-            <h1 id="page-title">Projects I chose<span>to put out there.</span></h1>
+    <header class="top">
+      <a class="wordmark" href="https://xhmrnz.me/" aria-label="Ham, home page">ham<sup>©</sup></a>
+      <nav aria-label="Main">
+        <a href="./" aria-current="page">Projects</a>
+        <a href="repositories.html">Repositories</a>
+        <a class="wide-only" href="https://github.com/xhmrnz" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="act hero" data-act>
+        <div class="stage-inner">
+          <h1>Projects I chose to put out there.</h1>
+          <div class="hero-foot">
+            <p class="lead">A deliberately small collection of products I have built and published.</p>
+            <ol class="contents">
+              <li><a href="#netlens" data-peek="1"><b>NetLens</b><span>Network monitor for Windows</span></a></li>
+              <li><a href="#crowbux" data-peek="2"><b>Crowbux</b><span>Robux top-up storefront</span></a></li>
+              <li><a href="#archive" data-peek="3"><b>Repositories</b><span>The open archive</span></a></li>
+            </ol>
           </div>
-          <p class="hero-copy">
-            A deliberately small collection of products I have built and published.
-            This page is curated manually, so a GitHub repository does not automatically become a featured project.
-          </p>
-        </section>
+        </div>
+      </section>
 
-        <section aria-labelledby="projects-heading">
-          <div class="project-toolbar">
-            <div class="filters" role="group" aria-label="Filter projects by platform">
-              <button class="filter-button is-active" type="button" data-filter="all">All</button>
-              <button class="filter-button" type="button" data-filter="web">Web</button>
-              <button class="filter-button" type="button" data-filter="mobile">Mobile</button>
-              <button class="filter-button" type="button" data-filter="tools">Tools</button>
-            </div>
-            <p class="project-count" id="project-count" aria-live="polite">1 published project</p>
-          </div>
-          <h2 id="projects-heading" hidden>Published projects</h2>
-
-          <div class="project-grid" id="project-grid">
-            <article class="project-card" data-platform="web">
-              <div class="project-meta">
-                <span class="project-platform">Web</span>
-                <span>Published / 2026</span>
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Crowbux</h3>
-                <p class="project-description">
-                  A Robux top-up storefront built for transparent stock, flexible pricing,
-                  Roblox account verification, daily order queues, and managed payment workflows.
-                </p>
-                <div class="project-actions">
-                  <a class="project-link primary" href="http://xhmrnz.me/crowbux/" target="_blank" rel="noopener noreferrer">View live project</a>
-                  <a class="project-link" href="https://github.com/xhmrnz/crowbux" target="_blank" rel="noopener noreferrer">Source repository</a>
-                </div>
-              </div>
-            </article>
-
-            <div class="empty-note" id="empty-note">
-              <p>More work will appear here only after I choose to publish and feature it.</p>
+      <section class="act netlens" id="netlens" data-act aria-labelledby="netlens-title">
+        <div class="stage-inner">
+          <div class="work panel">
+            <h2 id="netlens-title" data-stretch>NetLens</h2>
+            <p class="lead">See beyond the ping, and know exactly where your connection falters.</p>
+            <p>Measures every router between you and a target once per second, then names the part of the path that is failing.</p>
+            <p class="facts">Windows 10 and 11, Rust, MIT licence</p>
+            <div class="actions">
+              <a class="button" href="https://github.com/xhmrnz/netlens/releases/latest" target="_blank" rel="noopener">Download</a>
+              <a class="link" href="https://github.com/xhmrnz/netlens" target="_blank" rel="noopener">Source code</a>
             </div>
           </div>
-        </section>
-      </main>
+          <div class="readout panel" id="readout" hidden>
+            <p class="readout-value"><output id="ping-value">47</output> ms</p>
+            <p class="readout-state" id="ping-state">All 12 hops clear</p>
+            <button class="button ghost" type="button" id="jam">Jam a hop</button>
+            <p class="note">Simulated route. Click any ridge to slow that hop and watch every hop behind it suffer.</p>
+          </div>
+        </div>
+      </section>
 
-      <footer class="site-footer">
-        <span>Curated by Ham in Indonesia.</span>
-        <span id="footer-year"></span>
-      </footer>
-    </div>
+      <section class="act crowbux" id="crowbux" data-act aria-labelledby="crowbux-title">
+        <div class="stage-inner">
+          <div class="work panel">
+            <h2 id="crowbux-title" data-stretch>Crowbux</h2>
+            <p class="lead">A Robux top-up storefront that shows its stock before you pay.</p>
+            <p>Flexible pricing, Roblox account verification, daily order queues, and managed payment workflows.</p>
+            <p class="facts">Web, JavaScript, Cloudflare Workers</p>
+            <div class="actions">
+              <a class="button" href="https://xhmrnz.me/crowbux/" target="_blank" rel="noopener">Open store</a>
+              <a class="link" href="https://github.com/xhmrnz/crowbux" target="_blank" rel="noopener">Source code</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <script>
-      (function initProjects() {
-        var filterButtons = document.querySelectorAll("[data-filter]");
-        var projectCards = document.querySelectorAll("[data-platform]");
-        var projectCount = document.getElementById("project-count");
-        var emptyNote = document.getElementById("empty-note");
+      <section class="act archive" id="archive" data-act aria-labelledby="archive-title">
+        <div class="stage-inner">
+          <div class="work panel">
+            <h2 id="archive-title">Everything else is still in orbit.</h2>
+            <p><span id="repo-count">28</span> public repositories. The latest push sits closest to the centre.</p>
+            <div class="actions">
+              <a class="button" href="repositories.html" id="open-archive">Browse repositories</a>
+            </div>
+          </div>
+          <footer class="foot">
+            <span>Curated by Ham in Indonesia.</span>
+            <span><a href="https://xhmrnz.me/">About</a><a href="https://instagram.com/xhmrnz" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/xhmrnz" target="_blank" rel="noopener">GitHub</a></span>
+          </footer>
+        </div>
+      </section>
+    </main>
 
-        function applyFilter(filter) {
-          var visibleCount = 0;
-          projectCards.forEach(function(card) {
-            var visible = filter === "all" || card.dataset.platform === filter;
-            card.hidden = !visible;
-            if (visible) visibleCount += 1;
-          });
-
-          emptyNote.hidden = visibleCount > 0 && filter !== "all";
-          projectCount.textContent = visibleCount + (visibleCount === 1 ? " published project" : " published projects");
-        }
-
-        filterButtons.forEach(function(button) {
-          button.addEventListener("click", function() {
-            filterButtons.forEach(function(item) {
-              item.classList.toggle("is-active", item === button);
-            });
-            applyFilter(button.dataset.filter);
-          });
-        });
-
-        document.getElementById("footer-year").textContent = "Projects / " + new Date().getFullYear();
-        applyFilter("all");
-      })();
-    </script>
+    <div class="tag" id="tag" aria-hidden="true" hidden></div>
+    <button class="motion" id="motion" type="button" aria-pressed="false" hidden>Pause motion</button>
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"485eceb930ad48f38e8af3e453898d35"}'></script>
   </body>
 </html>

@@ -1,0 +1,119 @@
+import { createMatter, layoutBodies, FORM, HOPS } from "./matter.js";
+import { loadRepositories, prefersStill, wirePointer, wireMotion, showTag } from "./shared.js";
+
+const $ = (id) => document.getElementById(id);
+const still = prefersStill();
+const acts = [...document.querySelectorAll("[data-act]")];
+const stretch = [...document.querySelectorAll("[data-stretch]")].map((el) => ({ el, act: acts.indexOf(el.closest("[data-act]")), last: -1 }));
+const tag = $("tag");
+
+const STAGES = [
+  {
+    form: FORM.DISK, tint: [0.011, 0.003, 0.0006],
+    frame: { distance: 24, pitch: 0.125, yaw: -0.35, roll: 0.16, shiftX: 0.36, shiftY: 0.2, fit: 0.25 },
+    portrait: { distance: 34, shiftX: 0.12, shiftY: 0.3, fit: 0 },
+  },
+  {
+    form: FORM.ROUTE, tint: [0.001, 0.007, 0.026],
+    frame: { distance: 22, pitch: 0.34, yaw: 0.42, y: 0.4, shiftX: 0.2, shiftY: -0.36, fit: 0.2, reach: 0.4 },
+    portrait: { distance: 27, pitch: 0.5, yaw: -0.5, shiftX: 0.1, shiftY: -0.42, fit: 0 },
+  },
+  {
+    form: FORM.TOKEN, tint: [0.012, 0.006, 0.03],
+    frame: { distance: 15.5, pitch: 0.06, yaw: 0, shiftX: -0.42, shiftY: 0, fit: 0.35 },
+    portrait: { distance: 22, shiftX: 0, shiftY: 0.42, fit: 0 },
+  },
+  {
+    form: FORM.ORBITS, tint: [0.016, 0.005, 0.001],
+    frame: { distance: 34, pitch: 0.42, yaw: 0.4, roll: -0.08, shiftX: 0.44, shiftY: 0.04, fit: 0.2 },
+    portrait: { distance: 58, pitch: 0.6, shiftX: 0, shiftY: 0.24, fit: 0 },
+  },
+];
+
+const repositories = await loadRepositories().catch(() => []);
+if (repositories.length) $("repo-count").textContent = repositories.length;
+
+const matter = createMatter({ canvas: $("matter"), stages: STAGES, bodies: layoutBodies(repositories), still });
+
+if (matter) {
+  window.matter = matter;
+  document.documentElement.classList.add("has-matter");
+  $("readout").hidden = false;
+
+  let peek = 0;
+  const readScroll = () => {
+    const vh = innerHeight;
+    let stage = 0;
+    for (let i = 1; i < acts.length; i++) {
+      const top = acts[i].getBoundingClientRect().top;
+      stage += Math.min(1, Math.max(0, 1 - (top - vh * 0.08) / (vh * 0.92)));
+    }
+    matter.setStage(Math.min(acts.length - 1, stage + (stage < 0.05 ? peek : 0)));
+  };
+  addEventListener("scroll", readScroll, { passive: true });
+  addEventListener("resize", readScroll);
+
+  // Hovering an entry in the contents starts pulling the disk apart.
+  if (!still) {
+    document.querySelectorAll("[data-peek]").forEach((link) => {
+      const set = (value) => () => { peek = value; readScroll(); };
+      link.addEventListener("pointerenter", set(0.42));
+      link.addEventListener("pointerleave", set(0));
+      link.addEventListener("focus", set(0.42));
+      link.addEventListener("blur", set(0));
+    });
+  }
+
+  const jam = (hop) => matter.route.jam(hop, 170, 1.8);
+  $("jam").addEventListener("click", () => jam(2 + Math.floor(Math.random() * 8)));
+
+  let mouse = null;
+  wirePointer(matter, {
+    onMove: (e, free) => { mouse = free && e.pointerType === "mouse" ? { x: e.clientX, y: e.clientY } : null; },
+    onClick: () => {
+      const hop = matter.hopAtPointer();
+      if (hop >= 0) jam(hop);
+      else if (matter.form === FORM.ORBITS && matter.hovered >= 0) location.href = `repositories.html#${encodeURIComponent(repositories[matter.hovered].name)}`;
+    },
+  });
+  wireMotion(matter, still);
+
+  let tick = 0, section = -1;
+  const place = {};
+  matter.on("frame", ({ stage, dt }) => {
+    const now = Math.round(stage);
+    if (now !== section) { section = now; document.body.dataset.section = now; }
+
+    // Titles open from condensed to expanded as their project assembles.
+    for (const item of stretch) {
+      const near = still ? 1 : Math.max(0, 1 - Math.abs(stage - item.act) * 1.25);
+      const value = Math.round(75 + 50 * near * near * (3 - 2 * near));
+      if (value !== item.last) { item.last = value; item.el.style.fontStretch = `${value}%`; }
+    }
+
+    const { route } = matter;
+    let over = "";
+    if (now === FORM.ROUTE) {
+      tick += dt;
+      if (tick > 0.2 || still) {
+        tick = 0;
+        const slow = route.slowFrom();
+        $("ping-value").textContent = Math.round(route.now[HOPS - 1]);
+        $("ping-state").textContent = slow < 0 ? `All ${HOPS} hops clear` : `Slows down at hop ${slow + 1}`;
+        $("readout").classList.toggle("is-slow", slow >= 0);
+      }
+      const hop = mouse ? matter.hopAtPointer() : -1;
+      if (hop >= 0) { showTag(tag, mouse.x, mouse.y, `Hop ${hop + 1}`, `${Math.round(route.now[hop])} ms`); over = "hop"; }
+    } else if (now === FORM.ORBITS && matter.hovered >= 0) {
+      const repo = repositories[matter.hovered];
+      matter.project(matter.bodies[matter.hovered].position, place);
+      showTag(tag, place.x, place.y, repo.name, repo.language, Math.round(matter.bodies[matter.hovered].radius * place.scale * 1.35 + 14));
+      over = "repo";
+    }
+    if (!over) tag.hidden = true;
+    document.documentElement.classList.toggle("can-click", Boolean(over));
+  });
+
+  readScroll();
+  matter.start();
+}
