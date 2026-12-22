@@ -32,7 +32,7 @@ const make = (name, props = {}, ...children) => {
   return el;
 };
 
-/* Real screens only. A repository without an entry simply opens without a picture.
+/* Real screens only. A repository without an entry gets the GitHub repository icon instead.
    File: assets/img/previews/<repository name>.webp, value: width, height, description. */
 const PREVIEWS = {
   netlens: [1100, 739, "NetLens showing latency, the route, and where packets get lost"],
@@ -42,15 +42,25 @@ const PREVIEWS = {
   flutter_login_app: [600, 682, "Login screen of the Flutter demo"],
 };
 
+/* "repo" from GitHub Octicons, MIT licence. */
+const REPO_ICON = "M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z";
+
 function makePreview(repo) {
   const entry = PREVIEWS[repo.name];
-  if (!entry) return null;
-  const [width, height, alt] = entry;
-  const image = make("img", { width, height, alt, decoding: "async" });
-  image.dataset.src = `assets/img/previews/${repo.name}.webp`; // fetched when the row first opens
+  let picture, tall = false;
+  if (entry) {
+    const [width, height, alt] = entry;
+    tall = height > width;
+    picture = make("img", { width, height, alt, decoding: "async" });
+    picture.dataset.src = `assets/img/previews/${repo.name}.webp`; // fetched when the row first opens
+  } else {
+    picture = make("span", { className: "repo-icon" });
+    picture.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${REPO_ICON}"/></svg>`;
+  }
   const screen = make("a", { className: "screen", href: repo.homepage || repo.url, target: "_blank", rel: "noopener", tabIndex: -1 },
-    image, make("span", { className: "glare" }));
-  const stage = make("div", { className: height > width ? "preview is-tall" : "preview" }, screen);
+    make("span", { className: "film" }, picture), make("span", { className: "scan" }), make("span", { className: "glare" }));
+  if (!entry) screen.setAttribute("aria-hidden", "true");
+  const stage = make("div", { className: `preview${tall ? " is-tall" : ""}` }, screen);
   if (!still) {
     stage.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
@@ -84,10 +94,7 @@ const items = repositories.map((repo, index) => {
   const text = make("div", { className: "row-text" });
   if (repo.description) text.append(make("p", { textContent: repo.description }));
   text.append(make("p", { className: "facts", textContent: facts.join(", ") }), actions);
-  const inner = make("div", { className: "row-inner" }, text);
-  const preview = makePreview(repo);
-  if (preview) inner.append(preview);
-  inner.classList.toggle("has-preview", Boolean(preview));
+  const inner = make("div", { className: "row-inner" }, text, makePreview(repo));
   const detail = make("div", { className: "row-detail", id: detailId, inert: true }, inner);
   const item = make("li", { className: "row" }, toggle, detail);
   item.style.setProperty("--dot", repo.color);
@@ -95,6 +102,10 @@ const items = repositories.map((repo, index) => {
   item.addEventListener("pointerleave", () => matter?.setHover(-1));
   toggle.addEventListener("focus", () => { if (toggle.matches(":focus-visible")) matter?.setHover(index); });
   toggle.addEventListener("blur", () => matter?.setHover(-1));
+  // Once unfolded, make sure the whole row is on screen.
+  detail.addEventListener("transitionend", (e) => {
+    if (e.target === detail && selected === index) item.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+  });
   toggle.addEventListener("click", () => select(selected === index ? -1 : index));
   return { repo, index, item, toggle, detail };
 });

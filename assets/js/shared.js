@@ -98,6 +98,7 @@ export function wireMotion(matter, still) {
     const next = !matter.paused;
     matter.setPaused(next);
     button.setAttribute("aria-pressed", String(next));
+    document.documentElement.classList.toggle("is-paused", next);
     button.textContent = next ? "Resume motion" : "Pause motion";
   });
 }
