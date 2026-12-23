@@ -1,22 +1,27 @@
 /*
- * matter.js: one body of roughly 40,000 solid blocks that takes four forms.
+ * matter.js: one body of roughly 40,000 solid blocks that takes five forms.
  *
  *   DISK    accretion disk around a black hole, lensed per vertex
  *   ROUTE   a live latency landscape, 12 network hops deep
  *   TOKEN   the Crowbux mark, built from cubes
+ *   TABLE   the periodic table of Atomipedia, melting and boiling with a slider
  *   ORBITS  one body per public repository, circling the same black hole
  *
  * Every form is computed in the vertex shader, so any two can be blended at any
  * point and scrolling backwards retraces the exact same path.
  */
 import * as T from "../vendor/three.min.js";
+import { ELEMENTS, CATEGORIES, LETTERS, stateAt } from "./elements.js";
 import { SOLVE_FRAG, VERT, FRAG, QUAD_VERT, RING_FRAG, DOWN_FRAG, UP_FRAG, FINAL_FRAG } from "./shaders.js";
 
-export const FORM = { DISK: 0, ROUTE: 1, TOKEN: 2, ORBITS: 3 };
+export const FORM = { DISK: 0, ROUTE: 1, TOKEN: 2, TABLE: 3, ORBITS: 4 };
 export const HOPS = 12;
 
 const ROUTE_W = 17;
 const ROUTE_D = 8.4;
+const PITCH = 0.86; // from one element to the next
+const TILE_W = 0.7;
+const TILE_H = 0.58;
 const SHADOW = 1.35;
 const ORBIT_SCALE = 0.38;
 const TICK = 1 / 12;
@@ -104,7 +109,85 @@ class Route {
   }
 }
 
+/* ---------- Elements under heat (Atomipedia) ---------- */
+
+class Elements {
+  constructor() {
+    this.count = ELEMENTS.length;
+    this.data = new Float32Array(this.count * 3 * 4);
+    this.texture = new T.DataTexture(this.data, this.count, 3, T.RGBAFormat, T.FloatType);
+    this.texture.minFilter = this.texture.magFilter = T.NearestFilter;
+    this.hovered = -1;
+    this.places = ELEMENTS.map(([, , col, row]) => [(col - 9.5) * PITCH, (row - 5.25) * PITCH]);
+    const color = new T.Color();
+    ELEMENTS.forEach((element, i) => {
+      color.set(CATEGORIES[element[4]]);
+      this.data.set([...this.places[i], 0, 1], i * 4);
+      this.data.set([color.r, color.g, color.b, 0], (this.count + i) * 4);
+    });
+    this.heat(25);
+    this.update(1, true);
+  }
+
+  heat(temperature) {
+    this.temperature = temperature;
+    this.states = ELEMENTS.map((element) => stateAt(element, temperature));
+  }
+
+  tally() {
+    const sum = { solid: 0, liquid: 0, gas: 0, unknown: 0 };
+    for (const state of this.states) sum[state]++;
+    return sum;
+  }
+
+  update(dt, instant) {
+    const move = (at, to, speed) => {
+      this.data[at] = instant ? to : lerp(this.data[at], to, 1 - Math.exp(-dt * speed));
+    };
+    this.states.forEach((state, i) => {
+      move(i * 4 + 2, i === this.hovered ? 1 : 0, 11);
+      move(i * 4 + 3, state === "unknown" ? 0 : 1, 4);
+      move((this.count + i) * 4 + 3, state === "liquid" || state === "gas" ? 1 : 0, 3.4);
+      move((this.count * 2 + i) * 4, state === "gas" ? 1 : 0, 2.2);
+    });
+    this.texture.needsUpdate = true;
+  }
+
+  at(x, z) {
+    return this.places.findIndex(([px, pz]) => Math.abs(px - x) < PITCH / 2 && Math.abs(pz - z) < PITCH / 2);
+  }
+}
+
 /* ---------- Per-block targets ---------- */
+
+/* Every element gets the same cube of cubes. With seven a side there is room for its symbol on top. */
+function tableTargets(count, cols, rows, places) {
+  const side = Math.floor(Math.cbrt(count / places.length));
+  const list = [];
+  places.forEach(([px], index) => {
+    const symbol = ELEMENTS[index][0];
+    const ink = (x, z) => {
+      if (side < 7 || z < 1 || z > 5) return false;
+      const local = symbol.length === 1 ? x - 2 : x % 4;
+      const letter = symbol[symbol.length === 1 ? 0 : x >> 2];
+      return local >= 0 && local < 3 && Boolean((LETTERS[letter][z - 1] >> (2 - local)) & 1);
+    };
+    for (let x = 0; x < side; x++) {
+      for (let y = 0; y < side; y++) {
+        for (let z = 0; z < side; z++) {
+          const top = y === side - 1 && ink(x, z);
+          list.push([(x + 0.5) / side - 0.5, (y + 0.5) / side, (z + 0.5) / side - 0.5, index + (top ? 0.5 : 0), px]);
+        }
+      }
+    }
+  });
+  while (list.length < count) list.push([0, 0, 0, -1, (list.length % 18 - 8.5) * PITCH]);
+  // Column by column again, so neighbouring forms fold into the table from the side.
+  list.sort((a, b) => a[4] + a[0] * TILE_W - b[4] - b[0] * TILE_W);
+  const out = new Float32Array(count * 4);
+  list.forEach((item, k) => out.set(item.slice(0, 4), ((k % rows) * cols + Math.floor(k / rows)) * 4));
+  return { out, cell: TILE_W / side };
+}
 
 const MARK = "M47 19c-4-4-9-6-15-6-11 0-20 8-20 19s9 19 20 19c7 0 13-3 17-8l-8-7c-2 3-5 5-9 5-5 0-9-4-9-9s4-9 9-9c3 0 6 1 8 4l7-8Z";
 
@@ -264,6 +347,8 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
   };
 
   const route = new Route(cols);
+  const elements = new Elements();
+  const tiles = tableTargets(count, cols, rows, elements.places);
   const bodyCount = Math.max(1, bodies.length);
   const bodyData = new Float32Array(bodyCount * 3 * 4);
   const bodyTexture = new T.DataTexture(bodyData, bodyCount, 3, T.RGBAFormat, T.FloatType);
@@ -294,6 +379,9 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     uSeeds: { value: table(seeds) },
     uTokens: { value: table(token.out) },
     uParts: { value: table(orbits.out) },
+    uTiles: { value: table(tiles.out) },
+    uElements: { value: elements.texture },
+    uTile: { value: new T.Vector3(TILE_W, TILE_H, tiles.cell) },
   };
   // One texel per block: solved once a frame, then read by every vertex and by both lens images.
   const solved = new T.WebGLRenderTarget(cols, rows, {
@@ -484,7 +572,7 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     ray.setFromCamera({ x: pointer.x, y: pointer.y }, camera);
     const form = currentForm();
     if (form === FORM.TOKEN) plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(tmp).negate(), look.set(0, 0, 0));
-    else plane.set(tmp.set(0, 1, 0), form === FORM.ROUTE ? -0.35 : 0);
+    else plane.set(tmp.set(0, 1, 0), form === FORM.ROUTE ? -0.35 : form === FORM.TABLE ? -TILE_H : 0);
     return ray.ray.intersectPlane(plane, hit);
   }
 
@@ -558,6 +646,7 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     const usesRoute = a.form === FORM.ROUTE || b.form === FORM.ROUTE;
     if (usesRoute && !paused) uniforms.uRouteFrac.value = route.update(dt);
     uniforms.uRouteHead.value = route.head;
+    if (a.form === FORM.TABLE || b.form === FORM.TABLE) elements.update(dt, still);
 
     const holeSize = (s) => (s.form === FORM.DISK ? 1 : s.form === FORM.ORBITS ? ORBIT_SCALE : 0);
     const size = lerp(holeSize(a), holeSize(b), ease(clamp(holeSize(b) > holeSize(a) ? t * 1.6 - 0.6 : t * 1.8, 0, 1)));
@@ -655,6 +744,7 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
 
   const api = {
     route,
+    elements,
     bodies,
     on(name, fn) { listeners[name].push(fn); return api; },
     start() {
@@ -697,6 +787,10 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
       if (Math.abs(hit.x) > ROUTE_W / 2 || Math.abs(hit.z) > ROUTE_D / 2) return -1;
       return clamp(Math.floor(((ROUTE_D / 2 - hit.z) / ROUTE_D) * HOPS), 0, HOPS - 1);
     },
+    elementAtPointer() {
+      return currentForm() === FORM.TABLE && castPointer() ? elements.at(hit.x, hit.z) : -1;
+    },
+    heat(temperature) { elements.heat(temperature); invalidate(); },
     /* Recolour the disk without breaking its shape. Pass a colour, "palette", or null. */
     setAccent(value) {
       accent = value ? { color: new T.Color(value === "palette" ? "#ffffff" : value), palette: value === "palette" } : null;

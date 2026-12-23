@@ -1,4 +1,5 @@
 import { createMatter, layoutBodies, FORM, HOPS } from "./matter.js";
+import { ELEMENTS } from "./elements.js";
 import { loadRepositories, prefersStill, wirePointer, wireMotion, showTag } from "./shared.js";
 
 const $ = (id) => document.getElementById(id);
@@ -24,6 +25,11 @@ const STAGES = [
     portrait: { distance: 22, shiftX: 0, shiftY: 0.42, fit: 0 },
   },
   {
+    form: FORM.TABLE, tint: [0.001, 0.016, 0.014],
+    frame: { distance: 26, pitch: 0.74, yaw: 0.1, shiftX: 0.1, shiftY: -0.4, fit: 0.45, reach: 0.4 },
+    portrait: { distance: 66, pitch: 0.95, yaw: -0.1, shiftX: 0, shiftY: -0.3, fit: 0 },
+  },
+  {
     form: FORM.ORBITS, tint: [0.016, 0.005, 0.001],
     frame: { distance: 34, pitch: 0.42, yaw: 0.4, roll: -0.08, shiftX: 0.44, shiftY: 0.04, fit: 0.2 },
     portrait: { distance: 58, pitch: 0.6, shiftX: 0, shiftY: 0.24, fit: 0 },
@@ -38,7 +44,7 @@ const matter = createMatter({ canvas: $("matter"), stages: STAGES, bodies: layou
 if (matter) {
   window.matter = matter;
   document.documentElement.classList.add("has-matter");
-  $("readout").hidden = false;
+  $("readout").hidden = $("heat").hidden = false;
 
   const readScroll = () => {
     const vh = innerHeight;
@@ -64,6 +70,27 @@ if (matter) {
 
   const jam = (hop) => matter.route.jam(hop, 170, 1.8);
   $("jam").addEventListener("click", () => jam(2 + Math.floor(Math.random() * 8)));
+
+  // The table warms up and cools down on its own until someone takes the slider.
+  const slider = $("temperature");
+  let warmth = 0, untouched = !still;
+  const setHeat = (value) => {
+    matter.heat(value);
+    const { solid, liquid, gas } = matter.elements.tally();
+    $("heat-value").textContent = value.toLocaleString("en").replace("-", "\u2212");
+    $("heat-state").textContent = `${solid} solid, ${liquid} liquid, ${gas} gas`;
+  };
+  const takeOver = () => { untouched = false; };
+  slider.addEventListener("pointerdown", takeOver);
+  slider.addEventListener("input", () => { takeOver(); setHeat(Number(slider.value)); });
+  setHeat(Number(slider.value));
+  const drift = (dt) => {
+    if (matter.paused || document.activeElement === slider) return;
+    warmth = (warmth + dt) % 40;
+    const up = Math.min(1, Math.max(0, (warmth - 2.5) / 20)), back = Math.min(1, Math.max(0, (warmth - 26) / 12));
+    slider.value = 25 + 3475 * (up * up - back * (2 - back));
+    setHeat(Number(slider.value));
+  };
 
   let mouse = null;
   wirePointer(matter, {
@@ -102,6 +129,11 @@ if (matter) {
       }
       const hop = mouse ? matter.hopAtPointer() : -1;
       if (hop >= 0) { showTag(tag, mouse.x, mouse.y, `Hop ${hop + 1}`, `${Math.round(route.now[hop])} ms`); over = "hop"; }
+    } else if (now === FORM.TABLE) {
+      if (untouched) drift(dt);
+      const index = mouse ? matter.elementAtPointer() : -1;
+      matter.elements.hovered = index;
+      if (index >= 0) { showTag(tag, mouse.x, mouse.y, ELEMENTS[index][1], matter.elements.states[index]); over = "element"; }
     } else if (now === FORM.ORBITS && matter.hovered >= 0) {
       const repo = repositories[matter.hovered];
       matter.project(matter.bodies[matter.hovered].position, place);
@@ -109,7 +141,7 @@ if (matter) {
       over = "repo";
     }
     if (!over) tag.hidden = true;
-    document.documentElement.classList.toggle("can-click", Boolean(over));
+    document.documentElement.classList.toggle("can-click", Boolean(over) && over !== "element");
   });
 
   readScroll();

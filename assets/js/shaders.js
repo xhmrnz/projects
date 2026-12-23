@@ -13,9 +13,10 @@ layout(location = 3) out vec4 outColor;
 uniform sampler2D uSeeds;  // four independent random numbers
 uniform sampler2D uTokens; // xyz in token space, w: 0 shell, 1 mark, 3 dust
 uniform sampler2D uParts;  // xyz direction, w: body index, -1 disk, <= -2 tail of body (-2 - w)
+uniform sampler2D uTiles;  // xyz place inside a tile, w: element index, + .5 on its symbol, -1 dust
 
 float aId;
-vec4 aSeed, aToken, aBody;
+vec4 aSeed, aToken, aBody, aTile;
 
 uniform float uTime, uMix, uPower, uDensity;
 uniform float uSpin;     // clock of the disk, runs faster while a project is highlighted
@@ -27,6 +28,8 @@ uniform sampler2D uRoute, uBodies;
 uniform float uRouteHead, uRouteFrac;
 uniform vec4 uToken;
 uniform float uTokenCell, uBodyCell, uOrbitScale;
+uniform sampler2D uElements;
+uniform vec3 uTile; // width and height of a tile, size of its cubes
 uniform vec3 uPointer, uEye;
 
 
@@ -147,6 +150,58 @@ Piece tokenForm() {
   return o;
 }
 
+/* Atomipedia: 118 tiles of cubes. Each one slumps when its element melts and drifts off when it boils. */
+Piece tableForm() {
+  Piece o;
+  o.lit = 1.;
+  o.top = 0.;
+  o.q = vec4(0., 0., 0., 1.);
+  if (aTile.w < -.5) {
+    o.p = vec3((aSeed.x - .5) * 18., .3 + aSeed.y * 3.4 + sin(uTime * .4 + aSeed.z * 6.3) * .2, (aSeed.z - .5) * 11.);
+    o.s = vec3(.022);
+    o.c = vec3(.1, .75, .6);
+    o.glow = .5 * aSeed.w;
+    return o;
+  }
+  int id = int(aTile.w);
+  vec4 A = texelFetch(uElements, ivec2(id, 0), 0); // place, how far it is lifted, how certain its state is
+  vec4 B = texelFetch(uElements, ivec2(id, 1), 0); // colour, share that has melted
+  float molten = B.w, gas = texelFetch(uElements, ivec2(id, 2), 0).x;
+  bool symbol = fract(aTile.w) > .25;
+  vec3 l = aTile.xyz;
+  vec3 at = vec3(A.x, 0., A.y);
+
+  vec3 solid = vec3(l.x * uTile.x, l.y * uTile.y, l.z * uTile.x);
+  vec2 disc = l.xz * max(abs(l.x), abs(l.z)) / max(length(l.xz), .001); // square to disc
+  float wave = sin(uTime * 2.3 + A.x * 2.1 + A.y * 1.7 + l.x * 5.) * .035;
+  vec3 pool = vec3(disc.x * uTile.x * 1.3, l.y * (uTile.y * .62 * (1. - 1.7 * dot(disc, disc)) + wave), disc.y * uTile.x * 1.3);
+  float m = smoothstep(aSeed.x * .35, .65 + aSeed.x * .35, molten);
+  o.p = mix(solid, pool, m);
+  o.s = vec3(uTile.z * .95) * mix(vec3(1.), vec3(1.16, .72, 1.16), m);
+
+  float g = smoothstep(aSeed.w * .6, .4 + aSeed.w * .6, gas);
+  if (g > 0.) {
+    float rise = fract(aSeed.x + uTime * (.045 + .06 * aSeed.y));
+    float swirl = aSeed.z * 6.3 + uTime * .5 + rise * 3.;
+    float wide = uTile.x * (.3 + rise * .75) * sqrt(aSeed.w);
+    vec3 cloud = vec3(cos(swirl) * wide, .05 + rise * (1.1 + aSeed.y * .6), sin(swirl) * wide);
+    o.p = mix(o.p, cloud, g);
+    o.s = mix(o.s, vec3(uTile.z * (.3 + .6 * aSeed.z) * smoothstep(0., .12, rise) * smoothstep(1., .55, rise)), g);
+    o.q = turn(normalize(aSeed.xyz - .4999), g * (uTime * (.4 + aSeed.w) + aSeed.x * 6.));
+  }
+  o.p += at;
+  o.p.y += A.z * .42 * (1. - g);
+  o.c = mix(B.rgb * mix(.22, .5, l.y * l.y), B.rgb, max(g, m * .5));
+  o.c = mix(vec3(dot(o.c, vec3(.3))) + .02, o.c, A.w);
+  o.glow = .05 + .3 * m * (1. - g) + .75 * g + 2.2 * molten * (1. - molten) + A.z * .28;
+  if (symbol) {
+    float ink = 1. - max(m, g);
+    o.c = mix(o.c, mix(B.rgb, vec3(1.), .55), ink);
+    o.glow += ink * mix(.3, .8, A.w);
+  }
+  return o;
+}
+
 /* Repositories: spheres of blocks plus the debris trailing along their orbits. */
 Piece orbitForm() {
   if (aBody.w > -1.5 && aBody.w < -.5) return diskForm(uOrbitScale);
@@ -187,6 +242,7 @@ Piece form(int id) {
   if (id == 0) return diskForm(1.);
   if (id == 1) return routeForm();
   if (id == 2) return tokenForm();
+  if (id == 3) return tableForm();
   return orbitForm();
 }
 
@@ -196,6 +252,7 @@ void main() {
   aSeed = texelFetch(uSeeds, cell, 0);
   aToken = texelFetch(uTokens, cell, 0);
   aBody = texelFetch(uParts, cell, 0);
+  aTile = texelFetch(uTiles, cell, 0);
   Piece o = form(uFrom);
   if (uMix > .0001 && uFrom != uTo) {
     Piece b = form(uTo);
@@ -220,10 +277,10 @@ void main() {
   }
 
   // Pointer wake: loose pieces lift off the disk around the cursor.
-  if (uFrom == 0 || uFrom == 3) {
+  if (uFrom == 0 || uFrom == 4) {
     vec3 away = o.p - uPointer;
     float near = exp(-dot(away, away) * 1.5) * uPower * (1. - uMix);
-    if (uFrom == 3) near *= .3;
+    if (uFrom == 4) near *= .3;
     o.p.y += near * (.1 + 1.3 * aSeed.z * aSeed.z);
     o.q = qmul(turn(normalize(aSeed.xyz - .4999), near * 3. * aSeed.w), o.q);
     o.glow *= 1. + near * .8;

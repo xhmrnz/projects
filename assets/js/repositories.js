@@ -37,6 +37,7 @@ const make = (name, props = {}, ...children) => {
 const PREVIEWS = {
   pingcardia: [1100, 739, "Pingcardia showing latency, the route, and where packets get lost"],
   crowbux: [1100, 739, "Crowbux storefront"],
+  atomipedia: [1100, 739, "Atomipedia showing the periodic table with all 118 elements"],
   "Flutter-class-intro": [1100, 626, "Three wireframe screens from the Flutter class"],
   "ADS-RecyclerView": [261, 434, "Card grid running on an Android phone"],
   flutter_login_app: [600, 682, "Login screen of the Flutter demo"],
