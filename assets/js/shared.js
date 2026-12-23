@@ -2,7 +2,7 @@
 
 const USER = "xhmrnz";
 const HIDDEN = ["xhmrnz", "xhmrnz.github.io", "projects"];
-const CACHE_KEY = "ham-repositories-v3";
+const CACHE_KEY = "ham-repositories-v4";
 const CACHE_MS = 15 * 60 * 1000;
 
 export const LANGUAGES = {
@@ -14,7 +14,7 @@ export const colorOf = (language) => LANGUAGES[language] || "#b5b0a6";
 
 function tidy(list) {
   return list
-    .filter((r) => !r.fork && !r.archived && !HIDDEN.includes(r.name))
+    .filter((r) => !r.fork && !HIDDEN.includes(r.name))
     .map((r) => ({
       name: r.name,
       description: r.description || "",
