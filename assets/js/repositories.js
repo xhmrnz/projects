@@ -35,7 +35,7 @@ const make = (name, props = {}, ...children) => {
 /* Real screens only. A repository without an entry gets the GitHub repository icon instead.
    File: assets/img/previews/<repository name>.webp, value: width, height, description. */
 const PREVIEWS = {
-  netlens: [1100, 739, "NetLens showing latency, the route, and where packets get lost"],
+  pingcardia: [1100, 739, "Pingcardia showing latency, the route, and where packets get lost"],
   crowbux: [1100, 739, "Crowbux storefront"],
   "Flutter-class-intro": [1100, 626, "Three wireframe screens from the Flutter class"],
   "ADS-RecyclerView": [261, 434, "Card grid running on an Android phone"],

@@ -36,7 +36,7 @@ function makeRandom(seed) {
   };
 }
 
-/* ---------- Simulated route (NetLens) ---------- */
+/* ---------- Simulated route (Pingcardia) ---------- */
 
 class Route {
   constructor(cols) {

@@ -77,7 +77,7 @@ Piece diskForm(float k) {
   return o;
 }
 
-/* NetLens: columns are time, rows belong to one of 12 hops, height is latency. */
+/* Pingcardia: columns are time, rows belong to one of 12 hops, height is latency. */
 Piece routeForm() {
   float col = mod(aId, uGrid.x);
   float row = floor(aId / uGrid.x);

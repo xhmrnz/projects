@@ -192,9 +192,9 @@ h1, h2 { font-stretch: 125%; font-weight: 620; letter-spacing: -0.035em; line-he
 .work h2[data-stretch] { white-space: nowrap; }
 .work .actions { margin-top: 10px; }
 
-.netlens { --glow: #58a6ff; }
+.pingcardia { --glow: #58a6ff; }
 .crowbux { --glow: #b99cff; }
-.netlens .stage-inner { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 40px; }
+.pingcardia .stage-inner { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 40px; }
 .readout { width: 17.5rem; padding-top: 14px; }
 .readout-value { font-size: 1.1rem; color: var(--soft); }
 .readout-value output { color: var(--ink); font-size: 3.6rem; font-weight: 560; font-stretch: 125%; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; line-height: 1; }
@@ -341,7 +341,7 @@ h1, h2 { font-stretch: 125%; font-weight: 620; letter-spacing: -0.035em; line-he
   .stage-inner { padding: 92px var(--pad) 72px; }
   .contents { grid-template-columns: 1fr; }
   .contents a { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 11px 0; }
-  .netlens .stage-inner { grid-template-columns: 1fr; align-content: space-between; gap: 20px; }
+  .pingcardia .stage-inner { grid-template-columns: 1fr; align-content: space-between; gap: 20px; }
   .readout { display: grid; grid-template-columns: 1fr auto; align-items: center; width: auto; }
   .readout-value output { font-size: 2.6rem; }
   .readout-state { grid-column: 1; margin: 0; }
