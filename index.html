@@ -17,10 +17,12 @@
     <link rel="modulepreload" href="assets/js/matter.js">
     <link rel="modulepreload" href="assets/js/shaders.js">
     <link rel="modulepreload" href="assets/js/elements.js">
+    <link rel="modulepreload" href="assets/js/plant.js">
+    <link rel="modulepreload" href="assets/js/neck.js">
     <link rel="modulepreload" href="assets/js/shared.js">
     <link rel="modulepreload" href="assets/vendor/three.min.js">
     <style>@view-transition { navigation: auto; }</style>
-    <link rel="stylesheet" href="assets/css/site.css?v=3">
+    <link rel="stylesheet" href="assets/css/site.css?v=4">
     <script type="module" src="assets/js/projects.js"></script>
   </head>
   <body class="page-projects" data-section="0">
@@ -45,8 +47,9 @@
             <p class="lead">A deliberately small collection of products I have built and published.</p>
             <ol class="contents">
               <li><a href="#pingcardia" data-accent="#2f8cff"><b>Pingcardia</b><span>Network monitor for Windows</span></a></li>
-              <li><a href="#crowbux" data-accent="#8a5cff"><b>Crowbux</b><span>Robux top-up storefront</span></a></li>
+              <li><a href="#tiliktunas" data-accent="#7fd32c"><b>TilikTunas</b><span>Plant growth journal</span></a></li>
               <li><a href="#atomipedia" data-accent="#2fe0bd"><b>Atomipedia</b><span>Interactive periodic table</span></a></li>
+              <li><a href="#strumdante" data-accent="#ffb02e"><b>Strumdante</b><span>Karaoke for guitar chords</span></a></li>
             </ol>
           </div>
         </div>
@@ -73,17 +76,23 @@
         </div>
       </section>
 
-      <section class="act crowbux" id="crowbux" data-act aria-labelledby="crowbux-title">
+      <section class="act tiliktunas" id="tiliktunas" data-act aria-labelledby="tiliktunas-title">
         <div class="stage-inner">
           <div class="work panel">
-            <h2 id="crowbux-title" data-stretch>Crowbux</h2>
-            <p class="lead">A Robux top-up storefront that shows its stock before you pay.</p>
-            <p>Flexible pricing, Roblox account verification, daily order queues, and managed payment workflows.</p>
-            <p class="facts">Web, JavaScript, Cloudflare Workers</p>
+            <h2 id="tiliktunas-title" data-stretch>TilikTunas</h2>
+            <p class="lead">Watch it grow, one leaf at a time.</p>
+            <p>Measures a plant from a photo with a printed marker, follows its growth, and projects when it reaches the size you want.</p>
+            <p class="facts">Web, JavaScript, OpenCV, English and Indonesian</p>
             <div class="actions">
-              <a class="button" href="https://xhmrnz.me/crowbux/" target="_blank" rel="noopener">Open store</a>
-              <a class="link" href="https://github.com/xhmrnz/crowbux" target="_blank" rel="noopener">Source code</a>
+              <a class="button" href="https://xhmrnz.me/tiliktunas/" target="_blank" rel="noopener">Open TilikTunas</a>
+              <a class="link" href="https://github.com/xhmrnz/tiliktunas" target="_blank" rel="noopener">Source code</a>
             </div>
+          </div>
+          <div class="readout panel" id="growth" hidden>
+            <p class="readout-value"><output id="growth-value" for="day">24</output> days</p>
+            <p class="readout-state" id="growth-state"></p>
+            <input class="slider" type="range" id="day" min="4" max="42" value="24" aria-label="Age of the plant in days">
+            <p class="note">Simulated lettuce. Its canopy is measured from above, scaled by the 5 cm marker.</p>
           </div>
         </div>
       </section>
@@ -109,11 +118,32 @@
         </div>
       </section>
 
+      <section class="act strumdante" id="strumdante" data-act aria-labelledby="strumdante-title">
+        <div class="stage-inner">
+          <div class="work panel">
+            <h2 id="strumdante-title" data-stretch>Strumdante</h2>
+            <p class="lead">Karaoke for guitar chords that waits for your fingers.</p>
+            <p>It shows a chord, listens through the microphone, and moves on once you have played it. The sound never leaves your browser.</p>
+            <p class="facts">Web prototype, JavaScript, interface in Indonesian, MIT licence</p>
+            <div class="actions">
+              <a class="button" href="https://xhmrnz.me/strumdante/" target="_blank" rel="noopener">Open Strumdante</a>
+              <a class="link" href="https://github.com/xhmrnz/strumdante" target="_blank" rel="noopener">Source code</a>
+            </div>
+          </div>
+          <div class="readout panel" id="chords" hidden>
+            <p class="readout-value"><output id="chord-value">Am</output> then <span id="chord-next">F</span></p>
+            <p class="readout-state" id="chord-state"></p>
+            <button class="button ghost" type="button" id="strum">Strum</button>
+            <p class="note">Four strums and the fingers move. Stop, and the neck waits. The app listens to a real guitar instead.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="act archive" id="archive" data-act aria-labelledby="archive-title">
         <div class="stage-inner">
           <div class="work panel">
             <h2 id="archive-title">Everything else is still in orbit.</h2>
-            <p><span id="repo-count">28</span> public repositories. The latest push sits closest to the centre.</p>
+            <p><span id="repo-count">32</span> public repositories. The latest push sits closest to the centre.</p>
             <div class="actions">
               <a class="button" href="repositories.html" id="open-archive">Browse repositories</a>
             </div>

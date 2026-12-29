@@ -1,4 +1,8 @@
 /* GLSL for matter.js. three.js supplies the version header, matrices and attributes. */
+import { SOIL as soil } from "./plant.js";
+import { NUT as nut } from "./neck.js";
+
+const SOIL = soil.toFixed(3), NUT = `(${nut.toFixed(3)})`;
 
 export const SOLVE_FRAG = /* glsl */ `
 precision highp float;
@@ -11,12 +15,13 @@ layout(location = 2) out vec4 outTurn;  // rotation
 layout(location = 3) out vec4 outColor;
 
 uniform sampler2D uSeeds;  // four independent random numbers
-uniform sampler2D uTokens; // xyz in token space, w: 0 shell, 1 mark, 3 dust
+uniform sampler2D uPlants; // see plantTargets
+uniform sampler2D uNecks;  // see neckTargets
 uniform sampler2D uParts;  // xyz direction, w: body index, -1 disk, <= -2 tail of body (-2 - w)
 uniform sampler2D uTiles;  // xyz place inside a tile, w: element index, + .5 on its symbol, -1 dust
 
 float aId;
-vec4 aSeed, aToken, aBody, aTile;
+vec4 aSeed, aPlant, aNeck, aBody, aTile;
 
 uniform float uTime, uMix, uPower, uDensity;
 uniform float uSpin;     // clock of the disk, runs faster while a project is highlighted
@@ -26,8 +31,12 @@ uniform int uFrom, uTo;
 uniform vec2 uGrid, uRouteSize;
 uniform sampler2D uRoute, uBodies;
 uniform float uRouteHead, uRouteFrac;
-uniform vec4 uToken;
-uniform float uTokenCell, uBodyCell, uOrbitScale;
+uniform float uBodyCell, uOrbitScale;
+uniform sampler2D uLeaves; // per leaf: azimuth, lean, length, how far it has opened
+uniform vec2 uPlantCell;   // blocks of the pot, blocks of the marker
+uniform vec4 uFingers[3];  // place, press, half its reach
+uniform vec4 uStrings[6];  // swing, where it is held, muted
+uniform vec2 uNeck;        // size of its blocks, light of the last strum
 uniform sampler2D uElements;
 uniform vec3 uTile; // width and height of a tile, size of its cubes
 uniform vec3 uPointer, uEye;
@@ -113,40 +122,127 @@ Piece routeForm() {
   return o;
 }
 
-/* Crowbux: the app mark as a slab of cubes, with loose change drifting around it. */
-Piece tokenForm() {
+/* TilikTunas: leaves are curved sheets of blocks. A scan line climbs the plant, as in the app. */
+Piece plantForm() {
   Piece o;
   o.lit = 1.;
-  float kind = aToken.w;
-  vec3 p = aToken.xyz;
-  float d = uTokenCell;
-  if (kind > 2.5) {
-    float a = uTime * .5 * pow(length(p.xz), -1.);
-    p.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * p.xz;
-    p.y += sin(uTime * .6 + aSeed.x * 6.3) * .12;
-    vec4 lean = turn(normalize(vec3(1., 0., .5)), .42);
-    o.p = qrot(lean, p);
-    o.s = vec3(d * mix(.35, 1.15, aSeed.y * aSeed.y));
-    o.q = qmul(lean, turn(normalize(aSeed.xyz - .5), uTime * (.3 + aSeed.w)));
-    o.c = vec3(.42, .27, .9);
-    o.glow = .5 + 1.4 * step(.93, aSeed.z);
-    o.top = 0.;
+  o.top = 0.;
+  o.glow = 0.;
+  o.q = vec4(0., 0., 0., 1.);
+  float kind = aPlant.w;
+  float scan = -1.1 + 4.6 * abs(fract(uTime * .085) * 2. - 1.);
+  if (kind < -.5) {
+    o.p = aPlant.xyz;
+    o.s = vec3(uPlantCell.x * .94);
+    if (kind > -1.5) {
+      o.q = turn(vec3(0., 1., 0.), -atan(o.p.z, o.p.x));
+      o.c = vec3(.62, .56, .48);
+    } else if (kind > -2.5) {
+      o.s *= .6 + .8 * aSeed.x;
+      o.q = turn(normalize(aSeed.xyz - .4999), aSeed.w * 6.);
+      o.c = mix(vec3(.05, .028, .016), vec3(.14, .08, .045), aSeed.y);
+    } else if (kind > -4.5) {
+      o.s = vec3(uPlantCell.y * .96, .05, uPlantCell.y * .96);
+      o.c = kind > -3.5 ? vec3(.95) : vec3(.004);
+      o.glow = kind > -3.5 ? .16 : 0.;
+    } else {
+      o.p.y += sin(uTime * .5 + aSeed.x * 6.3) * .25;
+      o.s = vec3(.022) * step(.93, aSeed.y);
+      o.c = vec3(.5, .9, .2);
+      o.glow = .7 * aSeed.w;
+      return o;
+    }
+  } else {
+    vec4 L = texelFetch(uLeaves, ivec2(int(kind + .5), 0), 0);
+    float u = aPlant.x, v = aPlant.y, len = L.z;
+    float lean = L.y + .035 * sin(uTime * .9 + L.x * 2.) * L.w;
+    float a = lean * .55, k = lean * .75, th = a + k * u;
+    vec2 curve = len * vec2(cos(a) - cos(th), sin(th) - sin(a)) / k; // outwards, up
+    float x6 = u * u * u * u * u * u;
+    float wide = len * .46 * (.15 + .85 * smoothstep(0., .6, u)) * sqrt(1. - .9 * x6);
+    vec3 out1 = vec3(cos(L.x), 0., sin(L.x)), side = vec3(-out1.z, 0., out1.x);
+    vec3 normal = vec3(0., sin(th), 0.) - out1 * cos(th);
+    float edge = max(abs(v), smoothstep(.72, 1., u));
+    float ruffle = sin(u * 15. + sign(v) * 1.3 + L.x) * sin(v * 9. + L.x * 3.) * .09 * edge * edge + .2 * v * v * u;
+    o.p = out1 * curve.x + vec3(0., curve.y + (${SOIL}), 0.) + side * v * wide + normal * ruffle * len;
+    o.q = qmul(turn(vec3(0., 1., 0.), -L.x), turn(vec3(0., 0., 1.), PI * .5 - th));
+    o.s = vec3(len * aPlant.z * 1.3, .06 * smoothstep(0., .4, L.w), wide * aPlant.z * 2.9);
+    vec3 away = o.p - uPointer;
+    o.p += normalize(away + .001) * exp(-dot(away, away) * 1.6) * uPower * .3 * u;
+    float young = kind / 24.;
+    vec3 blade = mix(vec3(.05, .3, .025), vec3(.3, .62, .07), clamp(young * .7 + .35 * edge + .2 * (aSeed.x - .5), 0., 1.));
+    float rib = smoothstep(.1, .03, abs(v)) * (1. - u * .8);
+    float vein = smoothstep(.86, 1., sin((u - abs(v) * .45) * 34.)) * .35 * (1. - edge);
+    o.c = mix(blade, vec3(.62, .8, .38), clamp(rib + vein + .55 * smoothstep(.3, 0., u), 0., 1.));
+    o.glow = .06 + .05 * edge;
+  }
+  float line = exp(-pow((o.p.y - scan) * 11., 2.));
+  o.c = mix(o.c, vec3(.5, 1., .28), line * .8);
+  o.glow += line * (kind < -.5 ? .5 : 1.5);
+  return o;
+}
+
+/* Strumdante: strings swing between the finger that holds them and a bridge far to the right. */
+Piece neckForm() {
+  Piece o;
+  o.lit = 1.;
+  o.top = 0.;
+  o.glow = 0.;
+  o.q = vec4(0., 0., 0., 1.);
+  o.p = aNeck.xyz;
+  int kind = int(aNeck.w + .5);
+  float d = uNeck.x;
+  o.s = vec3(d * .97);
+  if (kind >= 30) {
+    o.p.y += sin(uTime * .5 + aSeed.x * 6.3) * .2;
+    o.s = vec3(.022) * step(.93, aSeed.y);
+    o.c = vec3(1., .55, .2);
+    o.glow = .6 * aSeed.w;
     return o;
   }
-  bool mark = kind > .5;
-  float wave = sin(p.x * 1.7 + p.y * 1.3 - uTime * 1.5);
-  vec3 n = abs(p.z) > .15 ? vec3(0., 0., sign(p.z)) : vec3(0.);
-  p += n * (mark ? 0. : .03 * wave + .05 * aSeed.x * aSeed.x);
-  o.p = qrot(uToken, p);
-  vec3 away = o.p - uPointer;
-  float near = exp(-dot(away, away) * 2.6) * uPower;
-  o.p += (qrot(uToken, n) * .9 + normalize(away + .001) * .5) * near * (.35 + aSeed.y * 1.5);
-  o.s = vec3(d * .96) * (1. - .25 * near);
-  o.q = qmul(turn(normalize(aSeed.xyz - .5), near * 4. * aSeed.w), uToken);
-  float g = clamp((p.x - p.y) / 9.4 + .5, 0., 1.);
-  o.c = mark ? vec3(.012, .008, .022) : mix(vec3(.66, .54, 1.), vec3(.17, .085, .6), g);
-  o.glow = mark ? 0. : .1 + .12 * smoothstep(.7, 1., wave) + near * .8;
-  o.top = 0.;
+  float fade = smoothstep(9.6, 7.6, o.p.x);
+  if (kind >= 20) {
+    int f = kind - 20;
+    vec4 F = uFingers[f];
+    o.p = vec3(F.x + o.p.x, .24 + o.p.y + (1. - F.z) * .55, F.y + o.p.z * (1. + F.w / .27));
+    o.s = vec3(d, d, d * (1. + F.w / .27));
+    o.c = f == 0 ? vec3(.76, .09, .025) : f == 1 ? vec3(.008, .37, .31) : vec3(.87, .42, .013);
+    o.glow = .16 + 1.1 * uNeck.y;
+    return o;
+  }
+  if (kind >= 10) {
+    int s = kind - 10;
+    vec4 S = uStrings[s];
+    float thick = mix(.052, .024, float(s) / 5.);
+    float free = clamp((o.p.x - S.y) / (20.2 - S.y), 0., 1.);
+    float swing = S.x * (sin(free * PI) * sin(uTime * (31. + float(s) * 5.)) + .45 * sin(free * PI * 3.) * sin(uTime * (57. + float(s) * 7.)));
+    o.p.z += swing * .11;
+    o.p.y += swing * .05;
+    float press = S.y > ${NUT} + .1 ? exp(-pow((o.p.x - S.y + .3) * 1.6, 2.)) : 0.;
+    o.p.y -= press * .07;
+    o.s = vec3(d * 1.55, thick, thick);
+    o.c = s < 3 ? vec3(.8, .5, .2) : vec3(.72, .72, .75);
+    o.c = mix(o.c, vec3(1., .62, .24), min(1., S.x));
+    o.glow = mix(.2, .04, S.z) + 1.3 * S.x * step(S.y - .1, o.p.x);
+    o.s *= fade;
+    return o;
+  }
+  float grain = hash(floor(o.p.z / d) * 3.7 + floor(o.p.x * .8 + hash(floor(o.p.z / d)) * 5.) * 11.3);
+  if (kind == 1) { o.c = vec3(.62, .58, .5); o.s *= vec3(.8, 1.3, 1.); o.glow = .04; }
+  else if (kind == 2) { o.c = vec3(.86, .8, .66); o.s.y *= 1.12; o.glow = .1; }
+  else if (kind == 5) { o.c = vec3(.75, .7, .6); o.s = vec3(.06, .1, .06); }
+  else if (kind == 3) o.c = mix(vec3(.2, .062, .022), vec3(.31, .105, .038), grain);
+  else if (kind == 4) o.c = mix(vec3(.3, .1, .03), vec3(.42, .16, .05), grain);
+  else o.c = mix(vec3(.075, .022, .01), vec3(.17, .055, .022), grain);
+  if (kind == 0 || kind > 2) {
+    o.lit = .5;
+    o.glow += .32;
+  }
+  // The wood catches a little of the light from the strings.
+  vec2 off = o.p.xz - uPointer.xz;
+  o.p.y += .1 * exp(-dot(off, off) * 5.) * min(uPower, 1.) * float(kind == 0);
+  o.glow += .1 * uNeck.y;
+  o.s *= fade;
   return o;
 }
 
@@ -241,8 +337,9 @@ Piece orbitForm() {
 Piece form(int id) {
   if (id == 0) return diskForm(1.);
   if (id == 1) return routeForm();
-  if (id == 2) return tokenForm();
+  if (id == 2) return plantForm();
   if (id == 3) return tableForm();
+  if (id == 4) return neckForm();
   return orbitForm();
 }
 
@@ -250,7 +347,8 @@ void main() {
   ivec2 cell = ivec2(gl_FragCoord.xy);
   aId = float(cell.y) * uGrid.x + float(cell.x);
   aSeed = texelFetch(uSeeds, cell, 0);
-  aToken = texelFetch(uTokens, cell, 0);
+  aPlant = texelFetch(uPlants, cell, 0);
+  aNeck = texelFetch(uNecks, cell, 0);
   aBody = texelFetch(uParts, cell, 0);
   aTile = texelFetch(uTiles, cell, 0);
   Piece o = form(uFrom);
@@ -277,10 +375,10 @@ void main() {
   }
 
   // Pointer wake: loose pieces lift off the disk around the cursor.
-  if (uFrom == 0 || uFrom == 4) {
+  if (uFrom == 0 || uFrom == 5) {
     vec3 away = o.p - uPointer;
     float near = exp(-dot(away, away) * 1.5) * uPower * (1. - uMix);
-    if (uFrom == 4) near *= .3;
+    if (uFrom == 5) near *= .3;
     o.p.y += near * (.1 + 1.3 * aSeed.z * aSeed.z);
     o.q = qmul(turn(normalize(aSeed.xyz - .4999), near * 3. * aSeed.w), o.q);
     o.glow *= 1. + near * .8;

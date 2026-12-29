@@ -1,10 +1,11 @@
 /*
- * matter.js: one body of roughly 40,000 solid blocks that takes five forms.
+ * matter.js: one body of roughly 40,000 solid blocks that takes six forms.
  *
  *   DISK    accretion disk around a black hole, lensed per vertex
  *   ROUTE   a live latency landscape, 12 network hops deep
- *   TOKEN   the Crowbux mark, built from cubes
+ *   PLANT   the lettuce of TilikTunas, growing under a slider next to its marker
  *   TABLE   the periodic table of Atomipedia, melting and boiling with a slider
+ *   NECK    the guitar neck of Strumdante, waiting for a strum
  *   ORBITS  one body per public repository, circling the same black hole
  *
  * Every form is computed in the vertex shader, so any two can be blended at any
@@ -12,9 +13,11 @@
  */
 import * as T from "../vendor/three.min.js";
 import { ELEMENTS, CATEGORIES, LETTERS, stateAt } from "./elements.js";
+import { Plant, plantTargets } from "./plant.js";
+import { Neck, neckTargets } from "./neck.js";
 import { SOLVE_FRAG, VERT, FRAG, QUAD_VERT, RING_FRAG, DOWN_FRAG, UP_FRAG, FINAL_FRAG } from "./shaders.js";
 
-export const FORM = { DISK: 0, ROUTE: 1, TOKEN: 2, TABLE: 3, ORBITS: 4 };
+export const FORM = { DISK: 0, ROUTE: 1, PLANT: 2, TABLE: 3, NECK: 4, ORBITS: 5 };
 export const HOPS = 12;
 
 const ROUTE_W = 17;
@@ -189,79 +192,6 @@ function tableTargets(count, cols, rows, places) {
   return { out, cell: TILE_W / side };
 }
 
-const MARK = "M47 19c-4-4-9-6-15-6-11 0-20 8-20 19s9 19 20 19c7 0 13-3 17-8l-8-7c-2 3-5 5-9 5-5 0-9-4-9-9s4-9 9-9c3 0 6 1 8 4l7-8Z";
-
-function tokenTargets(count, cols, rows, random) {
-  const size = 4.7;
-  const corner = size * (18 / 64);
-  const depth = 0.74;
-  const half = size / 2;
-  const ctx = document.createElement("canvas").getContext("2d");
-  const path = new Path2D(MARK);
-  const inside = (x, y) => {
-    const qx = Math.max(Math.abs(x) - (half - corner), 0);
-    const qy = Math.max(Math.abs(y) - (half - corner), 0);
-    return Math.hypot(qx, qy) <= corner;
-  };
-  const inMark = (x, y) => ctx.isPointInPath(path, 32 + (x / size) * 64, 32 - (y / size) * 64);
-
-  let cell = Math.sqrt(51 / (count * 0.86));
-  let list = [];
-  for (let attempt = 0; attempt < 8; attempt++) {
-    list = [];
-    const n = Math.floor(size / cell);
-    const off = ((n - 1) * cell) / 2;
-    for (let i = 0; i < n; i++) {
-      for (let j = 0; j < n; j++) {
-        const x = i * cell - off;
-        const y = j * cell - off;
-        if (!inside(x, y)) continue;
-        const front = inMark(x, y);
-        const back = inMark(-x, y);
-        list.push([x, y, depth / 2 - (front ? 0.17 : 0), front ? 1 : 0]);
-        list.push([x, y, -depth / 2 + (back ? 0.17 : 0), back ? 1 : 0]);
-      }
-    }
-    const layers = Math.max(1, Math.round(depth / cell) - 1);
-    const straight = size - 2 * corner;
-    const perimeter = 4 * straight + TAU * corner;
-    const steps = Math.floor(perimeter / cell);
-    for (let s = 0; s < steps; s++) {
-      let d = (s / steps) * perimeter;
-      let side = 0;
-      const span = straight + (Math.PI / 2) * corner;
-      while (d >= span && side < 3) { d -= span; side++; }
-      let x, y;
-      if (d < straight) { x = half; y = -straight / 2 + d; }
-      else {
-        const a = (d - straight) / corner;
-        x = half - corner + Math.cos(a) * corner;
-        y = half - corner + Math.sin(a) * corner;
-      }
-      const c = Math.cos((side * Math.PI) / 2), sn = Math.sin((side * Math.PI) / 2);
-      for (let l = 0; l < layers; l++) {
-        const z = ((l + 1) / (layers + 1) - 0.5) * depth;
-        list.push([x * c - y * sn, x * sn + y * c, z, 0]);
-      }
-    }
-    if (list.length <= count * 0.93) break;
-    cell *= 1.04;
-  }
-  while (list.length < count) {
-    const a = random() * TAU;
-    const r = 3.5 + Math.pow(random(), 1.8) * 2.2;
-    list.push([Math.cos(a) * r, (random() - 0.5) * 0.3, Math.sin(a) * r, 3]);
-  }
-  // Sort left to right and hand out column by column, so the landscape folds into the token.
-  list.sort((a, b) => a[0] - b[0]);
-  const out = new Float32Array(count * 4);
-  let k = 0;
-  for (let c = 0; c < cols; c++) {
-    for (let r = 0; r < rows; r++) out.set(list[k++], (r * cols + c) * 4);
-  }
-  return { out, cell };
-}
-
 function orbitTargets(count, bodies, random) {
   const out = new Float32Array(count * 4);
   const weights = bodies.map((b) => b.radius * b.radius + 0.012);
@@ -337,7 +267,8 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
 
   const seeds = new Float32Array(count * 4);
   for (let i = 0; i < seeds.length; i++) seeds[i] = random();
-  const token = tokenTargets(count, cols, rows, random);
+  const leaves = plantTargets(count, cols, rows, random);
+  const frets = neckTargets(count, cols, rows, random);
   const orbits = orbitTargets(count, bodies, random);
   const table = (data) => {
     const texture = new T.DataTexture(data, cols, rows, T.RGBAFormat, T.FloatType);
@@ -348,6 +279,8 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
 
   const route = new Route(cols);
   const elements = new Elements();
+  const plant = new Plant();
+  const neck = new Neck();
   const tiles = tableTargets(count, cols, rows, elements.places);
   const bodyCount = Math.max(1, bodies.length);
   const bodyData = new Float32Array(bodyCount * 3 * 4);
@@ -364,8 +297,11 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     uRoute: { value: route.texture },
     uRouteHead: { value: 0 },
     uRouteFrac: { value: 0 },
-    uToken: { value: new T.Quaternion() },
-    uTokenCell: { value: token.cell },
+    uLeaves: { value: plant.texture },
+    uPlantCell: { value: new T.Vector2(leaves.cell, leaves.markerCell) },
+    uFingers: { value: neck.fingers },
+    uStrings: { value: neck.strings },
+    uNeck: { value: new T.Vector2(frets.cell, 0) },
     uBodies: { value: bodyTexture },
     uBodyCell: { value: orbits.cell },
     uOrbitScale: { value: ORBIT_SCALE },
@@ -377,7 +313,8 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     uEye: { value: new T.Vector3() },
     uDensity: { value: Math.sqrt(41472 / count) },
     uSeeds: { value: table(seeds) },
-    uTokens: { value: table(token.out) },
+    uPlants: { value: table(leaves.out) },
+    uNecks: { value: table(frets.out) },
     uParts: { value: table(orbits.out) },
     uTiles: { value: table(tiles.out) },
     uElements: { value: elements.texture },
@@ -488,7 +425,6 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
   const hit = new T.Vector3();
   const tmp = new T.Vector3();
   const look = new T.Vector3();
-  const euler = new T.Euler();
   const emit = (name, value) => listeners[name].forEach((fn) => fn(value));
 
   function resize() {
@@ -511,11 +447,9 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     const A = frameOf(a), B = frameOf(b);
     const k = ease(t);
     const v = (key) => lerp(A[key] || 0, B[key] || 0, k);
-    const freeA = a.form === FORM.TOKEN ? 0 : 1, freeB = b.form === FORM.TOKEN ? 0 : 1;
-    const free = lerp(freeA, freeB, k);
     const reach = lerp(A.reach ?? 1, B.reach ?? 1, k);
-    const yaw = v("yaw") + (spin.yaw * reach + pointer.sx * 0.05) * free;
-    const pitch = clamp(v("pitch") + (spin.pitch * reach - pointer.sy * 0.03) * free, 0.015, 1.45);
+    const yaw = v("yaw") + spin.yaw * reach + pointer.sx * 0.05;
+    const pitch = clamp(v("pitch") + spin.pitch * reach - pointer.sy * 0.03, 0.015, 1.45);
     let distance = v("distance");
     look.set(v("x"), v("y"), v("z"));
     if (focusMix > 0.001) {
@@ -571,8 +505,8 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
   function castPointer() {
     ray.setFromCamera({ x: pointer.x, y: pointer.y }, camera);
     const form = currentForm();
-    if (form === FORM.TOKEN) plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(tmp).negate(), look.set(0, 0, 0));
-    else plane.set(tmp.set(0, 1, 0), form === FORM.ROUTE ? -0.35 : form === FORM.TABLE ? -TILE_H : 0);
+    if (form === FORM.PLANT) plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(tmp).negate(), look.set(0, 0.8, 0));
+    else plane.set(tmp.set(0, 1, 0), form === FORM.ROUTE ? -0.35 : form === FORM.TABLE ? -TILE_H : form === FORM.NECK ? -0.17 : 0);
     return ray.ray.intersectPlane(plane, hit);
   }
 
@@ -647,6 +581,9 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     if (usesRoute && !paused) uniforms.uRouteFrac.value = route.update(dt);
     uniforms.uRouteHead.value = route.head;
     if (a.form === FORM.TABLE || b.form === FORM.TABLE) elements.update(dt, still);
+    if (a.form === FORM.PLANT || b.form === FORM.PLANT) plant.update(dt, still);
+    if ((a.form === FORM.NECK || b.form === FORM.NECK) && !paused) neck.update(dt, still);
+    uniforms.uNeck.value.y = neck.beat;
 
     const holeSize = (s) => (s.form === FORM.DISK ? 1 : s.form === FORM.ORBITS ? ORBIT_SCALE : 0);
     const size = lerp(holeSize(a), holeSize(b), ease(clamp(holeSize(b) > holeSize(a) ? t * 1.6 - 0.6 : t * 1.8, 0, 1)));
@@ -671,9 +608,6 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     uniforms.uFrom.value = a.form;
     uniforms.uTo.value = b.form;
     uniforms.uMix.value = t;
-    const idle = paused ? 0 : clock * 0.22;
-    euler.set(clamp(spin.pitch * 0.9, -1.2, 1.2) + 0.12 - pointer.sy * 0.12, spin.yaw * 1.4 - 0.5 + Math.sin(idle * 2) * 0.32 + pointer.sx * 0.2, 0.04, "XYZ");
-    uniforms.uToken.value.setFromEuler(euler);
     if (pointer.inside && castPointer()) uniforms.uPointer.value.lerp(hit, still ? 1 : 1 - Math.exp(-dt * 10));
     uniforms.uPower.value = still ? 0 : lerp(uniforms.uPower.value, pointer.inside ? 0.25 + Math.min(1, pointer.energy) : 0, 1 - Math.exp(-dt * 6));
 
@@ -745,6 +679,8 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
   const api = {
     route,
     elements,
+    plant,
+    neck,
     bodies,
     on(name, fn) { listeners[name].push(fn); return api; },
     start() {
@@ -774,10 +710,9 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     drag(dx, dy) {
       spin.dragging = true;
       const k = 3.4 / Math.max(420, Math.min(width, 1400));
-      const token = currentForm() === FORM.TOKEN ? 1 : -1;
-      spin.yaw += dx * k * token;
+      spin.yaw -= dx * k;
       spin.pitch = clamp(spin.pitch + dy * k * 0.7, -0.9, 0.9);
-      spin.vy = lerp(spin.vy, dx * k * token * 60, 0.35);
+      spin.vy = lerp(spin.vy, -dx * k * 60, 0.35);
       spin.vp = lerp(spin.vp, dy * k * 42, 0.35);
       invalidate();
     },
@@ -790,6 +725,12 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     elementAtPointer() {
       return currentForm() === FORM.TABLE && castPointer() ? elements.at(hit.x, hit.z) : -1;
     },
+    /* The string under the pointer on the guitar neck, or null. */
+    stringAtPointer() {
+      return currentForm() === FORM.NECK && castPointer() ? neck.at(hit.x, hit.z) : null;
+    },
+    grow(day) { plant.grow(day); invalidate(); },
+    strum() { neck.strum(paused); if (paused) neck.update(1, true); invalidate(); },
     heat(temperature) { elements.heat(temperature); invalidate(); },
     /* Recolour the disk without breaking its shape. Pass a colour, "palette", or null. */
     setAccent(value) {

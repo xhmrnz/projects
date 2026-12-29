@@ -20,14 +20,19 @@ const STAGES = [
     portrait: { distance: 27, pitch: 0.5, yaw: -0.5, shiftX: 0.1, shiftY: -0.42, fit: 0 },
   },
   {
-    form: FORM.TOKEN, tint: [0.012, 0.006, 0.03],
-    frame: { distance: 15.5, pitch: 0.06, yaw: 0, shiftX: -0.42, shiftY: 0, fit: 0.35 },
-    portrait: { distance: 22, shiftX: 0, shiftY: 0.42, fit: 0 },
+    form: FORM.PLANT, tint: [0.004, 0.014, 0.002],
+    frame: { distance: 13.5, pitch: 0.5, yaw: -0.3, y: 0.75, shiftX: 0.16, shiftY: -0.12, fit: 0.35, reach: 0.8 },
+    portrait: { distance: 25.5, pitch: 0.55, yaw: 0, x: 0.65, shiftX: 0, shiftY: -0.16, fit: 0 },
   },
   {
     form: FORM.TABLE, tint: [0.001, 0.016, 0.014],
     frame: { distance: 26, pitch: 0.74, yaw: 0.1, shiftX: 0.1, shiftY: -0.4, fit: 0.45, reach: 0.4 },
     portrait: { distance: 66, pitch: 0.95, yaw: -0.1, shiftX: 0, shiftY: -0.3, fit: 0 },
+  },
+  {
+    form: FORM.NECK, tint: [0.02, 0.008, 0.001],
+    frame: { distance: 19, pitch: 0.82, yaw: 0.1, x: -0.6, shiftX: 0, shiftY: -0.46, fit: 0.3, reach: 0.35 },
+    portrait: { distance: 27, pitch: 0.95, yaw: 0, x: -3.7, shiftX: 0, shiftY: -0.3, fit: 0 },
   },
   {
     form: FORM.ORBITS, tint: [0.016, 0.005, 0.001],
@@ -44,7 +49,7 @@ const matter = createMatter({ canvas: $("matter"), stages: STAGES, bodies: layou
 if (matter) {
   window.matter = matter;
   document.documentElement.classList.add("has-matter");
-  $("readout").hidden = $("heat").hidden = false;
+  for (const id of ["readout", "growth", "heat", "chords"]) $(id).hidden = false;
 
   const readScroll = () => {
     const vh = innerHeight;
@@ -71,26 +76,56 @@ if (matter) {
   const jam = (hop) => matter.route.jam(hop, 170, 1.8);
   $("jam").addEventListener("click", () => jam(2 + Math.floor(Math.random() * 8)));
 
-  // The table warms up and cools down on its own until someone takes the slider.
-  const slider = $("temperature");
-  let warmth = 0, untouched = !still;
-  const setHeat = (value) => {
+  // A slider plays by itself, up and back, until someone takes it.
+  const selfPlaying = (slider, seconds, curve, set) => {
+    let clock = 0, untouched = !still;
+    const takeOver = () => { untouched = false; };
+    slider.addEventListener("pointerdown", takeOver);
+    slider.addEventListener("input", () => { takeOver(); set(Number(slider.value)); });
+    set(Number(slider.value));
+    return (dt) => {
+      if (!untouched || matter.paused || document.activeElement === slider) return;
+      clock = (clock + dt) % seconds;
+      slider.value = curve(clock);
+      set(Number(slider.value));
+    };
+  };
+  const ramp = (value) => Math.min(1, Math.max(0, value));
+
+  const heatUp = selfPlaying($("temperature"), 40, (t) => {
+    const up = ramp((t - 2.5) / 20), back = ramp((t - 26) / 12);
+    return 25 + 3475 * (up * up - back * (2 - back));
+  }, (value) => {
     matter.heat(value);
     const { solid, liquid, gas } = matter.elements.tally();
     $("heat-value").textContent = value.toLocaleString("en").replace("-", "\u2212");
     $("heat-state").textContent = `${solid} solid, ${liquid} liquid, ${gas} gas`;
+  });
+
+  let day = 0;
+  const growUp = selfPlaying($("day"), 34, (t) => 24 + 18 * ramp((t - 2) / 7) - 38 * ramp((t - 13) / 5) + 20 * ramp((t - 21) / 11), (value) => {
+    if (value === day) return;
+    day = value;
+    matter.grow(day);
+    const { leaves, area } = matter.plant.measure();
+    $("growth-value").textContent = day;
+    $("growth-state").textContent = `${leaves} leaves, ${Math.round(area)} cm\u00b2 of canopy`;
+  });
+
+  // The neck shows the first chords on its own. After the first strum by a visitor it waits for them.
+  let demo = !still, sinceStrum = 0, shownChord = "";
+  const showChord = () => {
+    const { chord, next, strums, target } = matter.neck, key = chord + strums;
+    if (key === shownChord) return;
+    shownChord = key;
+    $("chord-value").textContent = chord;
+    $("chord-next").textContent = next;
+    $("chord-state").textContent = strums ? `Strum ${strums} of ${target}` : "Waiting for a strum";
   };
-  const takeOver = () => { untouched = false; };
-  slider.addEventListener("pointerdown", takeOver);
-  slider.addEventListener("input", () => { takeOver(); setHeat(Number(slider.value)); });
-  setHeat(Number(slider.value));
-  const drift = (dt) => {
-    if (matter.paused || document.activeElement === slider) return;
-    warmth = (warmth + dt) % 40;
-    const up = Math.min(1, Math.max(0, (warmth - 2.5) / 20)), back = Math.min(1, Math.max(0, (warmth - 26) / 12));
-    slider.value = 25 + 3475 * (up * up - back * (2 - back));
-    setHeat(Number(slider.value));
-  };
+  const strum = () => { demo = false; matter.strum(); showChord(); };
+  $("strum").addEventListener("click", strum);
+  showChord();
+  let lastString = -1;
 
   let mouse = null;
   wirePointer(matter, {
@@ -98,6 +133,7 @@ if (matter) {
     onClick: () => {
       const hop = matter.hopAtPointer();
       if (hop >= 0) jam(hop);
+      else if (matter.stringAtPointer()) strum();
       else if (matter.form === FORM.ORBITS && matter.hovered >= 0) location.href = `repositories.html#${encodeURIComponent(repositories[matter.hovered].name)}`;
     },
   });
@@ -130,10 +166,19 @@ if (matter) {
       const hop = mouse ? matter.hopAtPointer() : -1;
       if (hop >= 0) { showTag(tag, mouse.x, mouse.y, `Hop ${hop + 1}`, `${Math.round(route.now[hop])} ms`); over = "hop"; }
     } else if (now === FORM.TABLE) {
-      if (untouched) drift(dt);
+      heatUp(dt);
       const index = mouse ? matter.elementAtPointer() : -1;
       matter.elements.hovered = index;
       if (index >= 0) { showTag(tag, mouse.x, mouse.y, ELEMENTS[index][1], matter.elements.states[index]); over = "element"; }
+    } else if (now === FORM.PLANT) {
+      growUp(dt);
+    } else if (now === FORM.NECK) {
+      if (demo && !matter.paused && (sinceStrum += dt) > 0.72) { sinceStrum = 0; matter.strum(); }
+      showChord();
+      const string = mouse ? matter.stringAtPointer() : null;
+      if (string && string.string !== lastString && lastString >= 0 && !matter.paused) matter.neck.pluck(string.string);
+      lastString = string ? string.string : -1;
+      if (string) { showTag(tag, mouse.x, mouse.y, string.name, string.how); over = "string"; }
     } else if (now === FORM.ORBITS && matter.hovered >= 0) {
       const repo = repositories[matter.hovered];
       matter.project(matter.bodies[matter.hovered].position, place);
