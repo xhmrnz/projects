@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ecd8ae" />
+    <title>Strumdante</title>
+    <meta name="description" content="Find the guitar chords of a song you are hearing, then play them on a screen that waits for your fingers." />
+    <link rel="canonical" href="https://projects.xhmrnz.me/strumdante/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://projects.xhmrnz.me/strumdante/" />
+    <meta property="og:title" content="Strumdante" />
+    <meta property="og:description" content="Find the guitar chords of a song you are hearing, then play them on a screen that waits for your fingers." />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <script>
+      // Dipasang sebelum halaman digambar, supaya warnanya tidak berkedip.
+      (() => {
+        let theme = null;
+        try {
+          theme = localStorage.getItem('strumdante-theme');
+        } catch {}
+        theme ??= matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-DOrmIhOX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C1LBVY2t.css">
+  </head>
+  <body>
+    <nav class="prefs">
+      <button id="language" data-label="otherLanguage"><span lang="id">ID</span><span lang="en">EN</span></button>
+      <button id="theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
+          <path class="sun" d="M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9zM12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.9 4.9L6 6M18 18l1.1 1.1M4.9 19.1L6 18M18 6l1.1-1.1" />
+        </svg>
+      </button>
+    </nav>
+    <main>
+      <section class="rail" id="rail" aria-hidden="true"></section>
+      <div class="under">
+        <div class="beats" id="beats" aria-hidden="true"></div>
+        <p class="hint" id="hint"></p>
+      </div>
+      <canvas id="stage" role="img" data-label="neck"></canvas>
+      <p class="sr" id="live" aria-live="polite"></p>
+    </main>
+
+    <footer>
+      <div class="start" id="start">
+        <button class="primary" id="search" data-t="search"></button>
+        <button id="play" data-t="play"></button>
+        <button id="demo" data-t="demo"></button>
+        <p id="message"></p>
+      </div>
+      <div class="start" id="find" hidden>
+        <button id="from-mic" data-t="mic"></button>
+        <button id="from-tab" data-t="tab"></button>
+        <button id="from-file" data-t="file"></button>
+        <button class="plain" data-home data-t="cancel"></button>
+        <p id="find-message"></p>
+        <input type="file" id="file" accept="audio/*,video/mp4,video/webm" hidden />
+      </div>
+      <div class="running" id="listening" hidden>
+        <div class="meter" aria-hidden="true"><i id="song-level"></i></div>
+        <p id="song-status" role="status"></p>
+        <button class="primary" id="done" data-t="done"></button>
+        <button class="plain" data-home data-t="cancel"></button>
+      </div>
+      <div class="result" id="result" hidden>
+        <ol id="chords"></ol>
+        <p id="fix" hidden></p>
+        <div class="start">
+          <button class="primary" id="play-chords" data-t="playChords"></button>
+          <button id="play-song" data-t="play"></button>
+          <label><span data-t="capo"></span> <select id="capo"></select></label>
+          <button class="plain" data-home data-t="close"></button>
+          <p id="result-message"></p>
+        </div>
+      </div>
+      <div class="running example" id="example" hidden>
+        <button class="primary" id="pause"></button>
+        <input type="range" id="seek" min="0" step="0.1" data-label="position" />
+        <p id="example-time"></p>
+        <label><span data-t="tempo"></span> <select id="tempo"><option value="0.5">50%</option><option value="0.75">75%</option><option value="1" selected>100%</option></select></label>
+        <button id="repeat" aria-pressed="false" data-t="repeat"></button>
+        <button id="example-done" data-t="done"></button>
+      </div>
+      <div class="running" id="running" hidden>
+        <div class="meter" aria-hidden="true"><i id="level"></i></div>
+        <p id="heard"></p>
+        <button id="detail" aria-pressed="false" data-t="detail"></button>
+        <button id="stop" data-t="done"></button>
+      </div>
+      <pre id="debug" hidden></pre>
+    </footer>
+  </body>
+</html>

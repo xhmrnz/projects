@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Strumdante">
+  <rect width="128" height="128" rx="29" fill="#e2542c"/>
+  <!-- Pick gitar; dua senarnya sekaligus tanda jeda: aplikasinya menunggu pemain -->
+  <path d="M64 22c23 0 40 6 41 19 1 24-22 60-41 67C45 101 22 65 23 41c1-13 18-19 41-19z" fill="#fff3d8"/>
+  <path d="M53 41v32M75 41v32" stroke="#e2542c" stroke-width="11" stroke-linecap="round"/>
+</svg>
