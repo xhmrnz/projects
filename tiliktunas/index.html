@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TilikTunas · Pemindai tanaman</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2214%22%20fill%3D%22%2310583d%22%2F%3E%3Cpath%20d%3D%22M9%2018v-4a5%205%200%200%201%205-5h4m21%2021v4a5%205%200%200%201-5%205h-4%22%20fill%3D%22none%22%20stroke%3D%22%23f3ffe6%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%2034c0-7%201-11%207-16m-7%2013-5-6%22%20fill%3D%22none%22%20stroke%3D%22%23daff9a%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%2025c-1-9%205-13%2014-13%200%209-5%2014-14%2013Z%22%20fill%3D%22%23d9fc81%22%2F%3E%3Cpath%20d%3D%22M23%2030C14%2031%2011%2026%2011%2020c8-1%2013%203%2012%2010Z%22%20fill%3D%22%2387dca3%22%2F%3E%3C%2Fsvg%3E"><meta name="theme-color" content="#10583d">
+<script src="preferences.js?v=1.2.1"></script>
+<link rel="stylesheet" href="style.css?v=1.2.1"><link rel="stylesheet" href="garden.css?v=1.2.1"><link rel="stylesheet" href="growth.css?v=1.2.1"><link rel="stylesheet" href="timeline.css?v=1.2.1"><link rel="stylesheet" href="weights.css?v=1.2.1"><link rel="stylesheet" href="model.css?v=1.2.1"><link rel="stylesheet" href="scan-estimate.css?v=1.2.1"><link rel="stylesheet" href="forecast.css?v=1.2.1"><link rel="stylesheet" href="appearance.css?v=1.2.1"><meta name="description" content="Pemindai dan jurnal tanaman di browser. Ukur luas daun dari foto, pantau pertumbuhan, dan perkirakan panen.">
+<link rel="canonical" href="https://projects.xhmrnz.me/tiliktunas/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://projects.xhmrnz.me/tiliktunas/">
+<meta property="og:title" content="TilikTunas · Pemindai tanaman"><meta property="og:description" content="Pemindai dan jurnal tanaman di browser. Ukur luas daun dari foto, pantau pertumbuhan, dan perkirakan panen.">
+</head>
+<body><script>window.tilikWeb=true;window.tilikPlantKey="2b10nQthdJ9JGOE6lUYSh5adQ"</script>
+<button class="skip" id="skipMain" data-en="Skip to content">Langsung ke isi</button>
+<header><div class="wrap top">
+<a class="brand" href="#scan" aria-label="TilikTunas · Pemindai" data-en-aria-label="TilikTunas · Scanner"><svg aria-hidden="true" width="43" height="43" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#10583d"/><path d="M9 18v-4a5 5 0 0 1 5-5h4m21 21v4a5 5 0 0 1-5 5h-4" fill="none" stroke="#f3ffe6" stroke-width="2.5" stroke-linecap="round"/><path d="M23 34c0-7 1-11 7-16m-7 13-5-6" fill="none" stroke="#daff9a" stroke-width="2.8" stroke-linecap="round"/><path d="M23 25c-1-9 5-13 14-13 0 9-5 14-14 13Z" fill="#d9fc81"/><path d="M23 30C14 31 11 26 11 20c8-1 13 3 12 10Z" fill="#87dca3"/></svg><span>Tilik<b>Tunas</b></span></a>
+<nav aria-label="Menu utama" data-en-aria-label="Main menu"><a href="#scan" data-i="ScanLine" data-en="Scanner">Pemindai</a><a href="#garden" data-i="Sprout" data-en="Garden">Kebun</a><a href="#history" data-i="History" data-en="History">Riwayat</a><a href="#saved" data-i="Bookmark" data-en="Saved">Tersimpan</a><a href="#validation" data-i="Grid2X2" data-en="Validation">Validasi</a></nav>
+<div class="preferences">
+ <label class="pref language">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+  <span id="languageCode" aria-hidden="true">ID</span>
+  <svg class="chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+  <select id="language" aria-label="Bahasa" data-en-aria-label="Language">
+   <option value="id" lang="id">Bahasa Indonesia</option>
+   <option value="en" lang="en">English</option>
+  </select>
+ </label>
+ <label class="pref theme">
+  <svg class="system" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="3"/><path d="M8 21h8m-4-4v4"/></svg>
+  <svg class="light" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+  <svg class="dark" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.6A9.2 9.2 0 0 1 9.4 3.2a9.2 9.2 0 1 0 11.4 11.4Z"/></svg>
+  <svg class="chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+  <select id="theme" aria-label="Tema" data-en-aria-label="Theme">
+   <option value="system" data-en="System">Sistem</option>
+   <option value="light" data-en="Light">Terang</option>
+   <option value="dark" data-en="Dark">Gelap</option>
+  </select>
+ </label>
+ <button class="help" id="guide" data-i="CircleHelp" aria-label="Panduan" data-en-aria-label="Guide" title="Panduan" data-en-title="Guide"><span data-en="Guide">Panduan</span></button>
+</div></div></header>
+<main class="wrap" id="mainContent" tabindex="-1">
+<div class="heading"><div><h1 id="title"></h1><p id="intro"></p></div>
+<button id="mode" hidden aria-haspopup="dialog"></button>
+<button id="gardenAdd" hidden class="primary" data-i="Sprout" data-en="Add plant">Tambah tanaman</button></div>
+<div id="scanner">
+<div class="split">
+<section class="stage" id="stage">
+<div class="ground"></div><img id="preview" alt="Contoh tanaman Monstera" data-en-alt="Sample Monstera plant" src="plant.webp">
+<canvas id="mask" hidden aria-label="Sorotan piksel hijau" data-en-aria-label="Green pixel overlay"></canvas>
+<video muted playsinline autoplay hidden></video><div id="cloud" hidden></div>
+<div class="target"><i></i><i></i><i></i><i></i><span></span></div>
+<div class="stageTop"><div id="tag"><em></em><span data-en="Preview">Pratinjau</span></div><button id="expand" title="Perbesar tampilan" data-en-title="Expand view" aria-label="Perbesar tampilan" data-en-aria-label="Expand view" data-i="Maximize2"></button></div>
+<div class="stageBottom"><div class="views"><button id="depth" data-i="Box" data-en="3D view">Visual 3D</button><button id="demoSegment" data-i="ScanSearch" data-en="Segmentation">Segmentasi</button><button id="highlight" data-i="Leaf" aria-pressed="false" hidden data-en="Highlight green">Sorot hijau</button></div><small id="caption">Monstera deliciosa</small></div>
+</section>
+<aside id="panel"></aside>
+</div>
+<section id="examples"><div class="exampleHeading"><h2 data-en="Try a sample">Coba dengan contoh</h2><button id="demoMeasure" data-i="Focus" data-en="Measurement demo">Simulasi pengukuran</button></div><div id="choices"></div></section>
+<section id="discover" aria-label="Simulasi kebun" data-en-aria-label="Garden demos">
+ <a href="#forecast/demo"><span data-i="Sprout"></span><span><b data-en="Harvest forecast">Proyeksi panen</b><small data-en="Set a canopy area target using six lettuce photos.">Coba target luas pada enam foto selada.</small></span><span data-i="ArrowRight"></span></a>
+ <a href="#model/demo"><span data-i="Grid2X2"></span><span><b data-en="Weight estimate">Estimasi berat</b><small data-en="Compare predictions with sample weights.">Bandingkan model dengan timbangan simulasi.</small></span><span data-i="ArrowRight"></span></a>
+</section>
+</div>
+<section id="segmenter" hidden aria-labelledby="segTitle">
+ <div class="segHeading">
+  <button id="segBack" aria-label="Kembali ke foto" data-en-aria-label="Back to photo" title="Kembali ke foto" data-en-title="Back to photo" data-i="ArrowRight"></button>
+  <div><h1 id="segTitle" data-en="Plant segmentation">Segmentasi tanaman</h1><p id="segSource"></p></div>
+  <div class="segSwitch" role="group" aria-label="Pilih analisis" data-en-aria-label="Choose analysis">
+   <button id="segPixels" data-i="ScanSearch" aria-pressed="true" data-en="Segmentation">Segmentasi</button>
+   <button id="segMeasure" data-i="Focus" aria-pressed="false" data-en="Measure in cm">Ukur dalam cm</button>
+  </div>
+ </div>
+ <div class="segGrid">
+  <div class="segViewer">
+   <div class="segModes" role="group" aria-label="Tampilan segmentasi" data-en-aria-label="Segmentation views">
+    <button data-view="contour" data-i="Focus" aria-pressed="true" data-en="Outline">Kontur</button>
+    <button data-view="cutout" data-i="Leaf" aria-pressed="false" data-en="Cutout">Tanpa latar</button>
+    <button data-view="mask" data-i="Grid2X2" aria-pressed="false" data-en="Mask">Masker</button>
+    <button data-view="compare" data-i="SlidersHorizontal" aria-pressed="false" data-en="Compare">Bandingkan</button>
+   </div>
+   <div class="meterTools" hidden>
+    <button id="referenceTool" data-i="Focus" aria-pressed="true" data-en="Reference">Acuan</button>
+    <button id="rulerTool" data-i="Expand" aria-pressed="false" data-en="Ruler">Penggaris</button>
+    <button id="clearPoints" data-i="RotateCcw" aria-label="Hapus kedua titik" data-en-aria-label="Clear both points" title="Hapus kedua titik" data-en-title="Clear both points"></button>
+    <span id="meterPrompt" role="status"></span>
+   </div>
+   <div class="segSurface">
+    <div id="segFrame">
+     <canvas id="segCanvas" role="img" aria-label="Kontur dan kotak batas area terpilih" data-en-aria-label="Outline and bounding box of the selected area"></canvas>
+     <svg id="measureOverlay" aria-hidden="true" hidden></svg>
+     <div id="segCompare" hidden>
+      <span data-en="Original">Asli</span><span data-en="Result">Hasil</span>
+      <div class="segDivider"></div>
+      <input type="range" id="segSplit" min="0" max="100" value="50" aria-label="Geser batas foto asli dan hasil" data-en-aria-label="Slide to compare the original photo and the result">
+     </div>
+    </div>
+    <div class="segMessage" role="status" id="segLoading" data-en="Preparing segmentation…">Menyiapkan segmentasi…</div>
+    <div class="segMessage" role="alert" id="segError" hidden>
+     <strong data-en="Segmentation unavailable">Segmentasi belum tersedia</strong>
+     <p id="segErrorText"></p>
+     <button id="segRetry" data-i="RotateCcw" data-en="Try again">Coba lagi</button>
+    </div>
+   </div>
+   <div class="segTools">
+    <label for="segSensitivity" data-en="Color sensitivity">Sensitivitas warna <output for="segSensitivity" id="segValue">50</output></label>
+    <input id="segSensitivity" type="range" min="0" max="100" value="50" step="1">
+    <button id="segReset" data-i="RotateCcw" aria-label="Atur ulang sensitivitas" data-en-aria-label="Reset sensitivity" title="Atur ulang ke 50" data-en-title="Reset to 50"></button>
+   </div>
+  </div>
+  <aside class="segPanel">
+   <div id="pixelPanel">
+   <h2 data-en="Selected area">Area terpilih</h2>
+   <div class="segStat"><strong id="segArea">—</strong><span>px²</span><span id="segCoverage"></span></div>
+   <div class="row"><span data-en="Bounding box (W × H)">Kotak batas (L × T)</span><strong id="segSize">—</strong></div>
+   <div class="row"><span data-en="Analysis resolution">Resolusi analisis</span><strong id="segResolution">—</strong></div>
+   <div id="segColors">
+    <h3 data-en="Color distribution">Distribusi warna</h3>
+    <div class="segBar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="segLegend"><span data-en="Yellow-green">Hijau kekuningan</span><strong>—</strong></div>
+    <div class="segLegend"><span data-en="Green">Hijau</span><strong>—</strong></div>
+    <div class="segLegend"><span data-en="Blue-green">Hijau kebiruan</span><strong>—</strong></div>
+   </div>
+   <p class="note" id="segHint" role="status"></p>
+   </div>
+   <div id="measurePanel" hidden>
+    <div class="refHeading">
+     <h2 data-en="Scale calibration">Kalibrasi skala</h2>
+     <a id="markerPdf" href="Marker-TilikTunas.pdf" download="Marker-TilikTunas.pdf" data-i="Upload">Marker PDF</a>
+    </div>
+    <div class="calMethods" role="group" aria-label="Metode kalibrasi" data-en-aria-label="Calibration method">
+     <button id="calAuto" aria-pressed="true">ArUco</button>
+     <button id="calManual" aria-pressed="false" data-en="Two points">Dua titik</button>
+    </div>
+    <div class="scaleEntry">
+     <label id="refLabel" for="refCm" data-en="Black edge length">Sisi hitam marker</label>
+     <div><input id="refCm" type="text" maxlength="10" inputmode="decimal" autocomplete="off" aria-describedby="calStatus" placeholder="0"><span>cm</span></div>
+    </div>
+    <p id="calStatus" role="status"></p>
+    <div class="measureStats" aria-live="polite">
+     <h3 data-en="Estimated projected area">Estimasi luas proyeksi</h3>
+     <strong id="measureArea">—</strong>
+     <div class="row"><span data-en="Width">Lebar</span><strong id="measureWidth">—</strong></div>
+     <div class="row"><span data-en="Length">Panjang</span><strong id="measureLength">—</strong></div>
+     <div class="row"><span data-en="Ruler">Penggaris</span><strong id="measureDistance">—</strong></div>
+    </div>
+    <details id="physicalCheck" hidden>
+     <summary data-en="Compare with a physical ruler">Bandingkan dengan penggaris asli</summary>
+     <div class="scaleEntry">
+      <select id="checkAxis" aria-label="Ukuran pembanding" data-en-aria-label="Measurement to compare"><option value="width" data-en="Width">Lebar</option><option value="length" data-en="Length">Panjang</option><option value="ruler" data-en="Ruler">Penggaris</option></select>
+      <div><input id="actualCm" type="text" inputmode="decimal" maxlength="10" autocomplete="off" aria-label="Hasil ukur asli dalam cm" data-en-aria-label="Actual measurement in cm" placeholder="Aktual" data-en-placeholder="Actual"><span>cm</span></div>
+     </div>
+     <p id="checkResult" role="status"></p>
+    </details>
+    <p id="measurementHelp" class="note"></p>
+   </div>
+   <p id="measurementDraft" class="warning" role="status" hidden></p>
+   <button id="segApply" class="primary"></button>
+   <div class="segDownloads">
+    <button id="segPng" data-i="Upload" title="Unduh tanaman dengan latar transparan" data-en-title="Download the plant with a transparent background" data-en="Transparent PNG">PNG transparan</button>
+    <button id="segMask" data-i="Upload" title="Unduh masker hitam putih" data-en-title="Download the black and white mask" data-en="Mask PNG">PNG masker</button>
+   </div>
+  </aside>
+ </div>
+</section>
+<section id="library" hidden>
+<div class="libraryTools">
+ <input type="search" id="search" placeholder="Cari tanaman" data-en-placeholder="Search plants" aria-label="Cari nama atau famili" data-en-aria-label="Search by name or family">
+ <select id="filter" aria-label="Saring sumber" data-en-aria-label="Filter by source"><option value="" data-en="All sources">Semua sumber</option><option value="Contoh" data-en="Example">Contoh</option><option value="Lokal" data-en="Local">Lokal</option><option>Pl@ntNet</option></select>
+ <div class="transfer"><button id="importHistory" data-i="Upload" data-en="Import">Impor</button><button id="exportHistory" data-i="Upload" data-en="Export">Ekspor</button></div>
+</div>
+<div id="storageWarning" hidden></div>
+<p id="count" role="status"></p><div id="entries"></div>
+<input id="backup" type="file" accept=".json,application/json" hidden>
+</section>
+<section id="validation" hidden aria-labelledby="title">
+ <p class="warning" id="trialWarning" hidden></p>
+ <div class="trialStart" id="trialStart" hidden>
+  <div>
+   <h2 data-en="Start with one plant">Mulai dari satu tanaman</h2>
+   <p data-en="Take a photo of a plant beside a marker or ruler. Select">Foto tanaman bersama marker atau penggaris. Pilih <b data-en="Measure plant">Ukur tanaman</b><span data-en=", then">, lalu</span> <b data-en="Use result">Gunakan hasil</b> <span data-en="and">dan</span> <b data-en="Save analysis">Simpan analisis</b>.</p>
+   <p data-en="Measure the same plant with a ruler. Return here to compare your measurements.">Ukur tanaman yang sama dengan penggaris asli. Buka kembali halaman ini untuk membandingkan hasilnya.</p>
+   <div class="trialActions"><button id="trialScan" class="primary" data-i="ScanLine" data-en="Open scanner">Buka pemindai</button><button id="trialDemo" data-i="Eye" data-en="View sample report">Lihat contoh laporan</button></div>
+   <a id="trialMarker" href="Marker-TilikTunas.pdf" download="Marker-TilikTunas.pdf" data-i="Upload" data-en="Download 5 cm marker (PDF)">Unduh marker 5 cm (PDF)</a>
+  </div>
+  <figure><img id="trialPhoto" alt="Ilustrasi tanaman dan marker dari atas" data-en-alt="Overhead view of a plant and marker"><figcaption data-en="Measurement example">Ilustrasi pengukuran</figcaption></figure>
+ </div>
+ <div id="trialReport" hidden>
+  <div id="trialPreview" hidden><p><b data-en="Sample report">Contoh laporan</b> <span data-en="· These simulated measurements stay separate from your history.">· Angka simulasi ini terpisah dari riwayatmu.</span></p><button id="trialExitDemo" data-i="X" data-en="Close demo">Tutup contoh</button></div>
+  <div class="trialTools">
+   <select id="trialPlantFilter" aria-label="Saring ID tanaman" data-en-aria-label="Filter by plant ID"></select>
+   <select id="trialMethod" aria-label="Saring metode kalibrasi" data-en-aria-label="Filter by calibration method"><option value="" data-en="All methods">Semua metode</option><option value="aruco">ArUco</option><option value="manual" data-en="Two points">Dua titik</option></select>
+   <select id="trialAxis" aria-label="Saring pembanding" data-en-aria-label="Filter by measurement"><option value="" data-en="All measurements">Semua ukuran</option><option value="width" data-en="Width">Lebar</option><option value="length" data-en="Length">Panjang</option><option value="ruler" data-en="Ruler">Penggaris</option><option value="pending" data-en="Not yet compared">Belum dibandingkan</option></select>
+   <select id="trialViewFilter" aria-label="Saring sudut foto" data-en-aria-label="Filter by camera angle"><option value="" data-en="All angles">Semua sudut</option><option value="top" data-en="Top">Atas</option><option value="side" data-en="Side">Samping</option></select>
+   <button id="trialCsv" data-i="Upload" data-en="Download CSV">Unduh CSV</button>
+  </div>
+  <div class="trialStats" role="status">
+   <div><span data-en="Photos compared">Foto dibandingkan</span><strong id="trialCount">0</strong><small id="trialPending"></small></div>
+   <div><span data-en="Mean absolute error">Selisih absolut rata-rata</span><strong id="trialMae">—</strong><small>MAE</small></div>
+   <div><span data-en="Mean percentage error">Selisih relatif rata-rata</span><strong id="trialMape">—</strong><small>MAPE</small></div>
+   <div><span data-en="Mean bias">Bias rata-rata</span><strong id="trialBias">—</strong><small id="trialTrend"></small></div>
+  </div>
+  <details id="trialSummary">
+   <summary data-en="Compare calibration methods">Bandingkan metode kalibrasi</summary>
+   <div id="trialMethods"></div>
+   <p data-en="MAE averages the absolute differences. MAPE expresses each difference as a percentage of the ruler measurement before averaging. RMSE gives more weight to large errors. Positive bias means TilikTunas tends to overestimate.">MAE merata-ratakan selisih absolut. MAPE menyatakannya sebagai persentase terhadap penggaris untuk tiap foto sebelum dirata-ratakan. RMSE memberi bobot lebih besar pada selisih besar. Bias positif berarti TilikTunas cenderung mengukur lebih besar.</p>
+   <p data-en="Compare the same plants, measurements, and camera angles. The number of photos and shooting conditions can affect the results.">Bandingkan tanaman, ukuran, dan sudut yang sama. Jumlah foto dan kondisi pengambilan dapat memengaruhi hasil.</p>
+  </details>
+  <div class="trialListHeading"><h2 data-en="Measurement log">Catatan pengukuran</h2><span id="trialTotal"></span></div>
+  <p id="trialHint"></p>
+  <div id="trialLabels" aria-hidden="true"><span data-en="Plant and photo">Tanaman dan foto</span><span data-en="Method">Metode</span><span data-en="Estimate">Estimasi</span><span data-en="Actual">Aktual</span><span data-en="Difference from actual">Selisih dari aktual</span></div>
+  <div id="trialRows"></div>
+  <p id="trialPrivacy" data-en="The CSV includes measurements and field data for the selected filters, including plant IDs. Photos are excluded.">CSV berisi angka dan data lapangan sesuai filter, termasuk ID tanaman. Foto tidak disertakan.</p>
+ </div>
+</section>
+<section id="gardenView" hidden aria-label="Kebun digital" data-en-aria-label="Digital garden">
+ <div id="gardenNotice" hidden></div>
+ <section id="gardenList">
+  <div class="gardenTools">
+   <input type="search" id="gardenSearch" autocomplete="off" placeholder="Cari tanaman atau lokasi" data-en-placeholder="Search by plant or location" aria-label="Cari tanaman atau lokasi" data-en-aria-label="Search by plant or location">
+   <select id="gardenFilter" aria-label="Saring jadwal perawatan" data-en-aria-label="Filter by care schedule"><option value="" data-en="All plants">Semua tanaman</option><option value="due" data-en="Care due">Perlu perawatan</option><option value="harvest" data-en="Harvested">Sudah dipanen</option></select>
+   <div class="gardenBackup">
+    <button id="gardenDataset" data-i="Grid2X2" data-en="Weight dataset">Dataset berat</button>
+    <button id="gardenImport" data-i="Upload" data-en="Import garden">Impor kebun</button>
+    <button id="gardenExport" data-i="Upload" data-en="Export garden">Ekspor kebun</button>
+   </div>
+  </div>
+  <div id="gardenStart" hidden>
+   <div><h2 data-en="Start with one pot">Mulai dari satu pot</h2>
+    <p data-en="Create a plant profile, link photos from History, and record when you water and fertilize it.">Buat profil tanaman, hubungkan foto dari Riwayat, lalu catat kapan kamu menyiram dan memupuknya.</p>
+    <div class="gardenActions"><button id="gardenDemo" data-i="Eye" data-en="View sample garden">Lihat contoh kebun</button></div>
+   </div>
+   <div class="gardenArt"><img id="gardenIllustration" alt=""></div>
+  </div>
+  <p id="gardenCount" role="status"></p>
+  <div id="gardenCards"></div>
+  <p id="gardenPrivacy" data-en="Data stays in this browser. To change devices, export Garden and History separately. The History backup includes photos.">Data tersimpan di browser ini. Untuk pindah perangkat, ekspor Kebun dan Riwayat secara terpisah. Foto ada di cadangan Riwayat.</p>
+  <input id="gardenFile" type="file" accept=".json,application/json" hidden>
+ </section>
+ <section id="gardenDetail" hidden></section>
+ <section id="datasetView" hidden aria-label="Dataset berat" data-en-aria-label="Weight dataset"></section>
+ <section id="modelView" hidden aria-label="Estimasi berat" data-en-aria-label="Weight estimate"></section>
+</section>
+</main>
+<input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<dialog aria-labelledby="dialog-title"><button class="close" data-i="X" aria-label="Tutup" data-en-aria-label="Close"></button><div id="details"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="interface.js?v=1.2.1"></script>
+<script src="icons.js?v=1.2.1"></script><script src="cloud.js?v=1.2.1"></script><script src="plantnet-core.js?v=1.2.1"></script><script src="crop.js?v=1.2.1"></script><script src="history.js?v=1.2.1"></script><script src="library.js?v=1.2.1"></script><script src="measure-core.js?v=1.2.1"></script><script src="measure.js?v=1.2.1"></script><script src="segment.js?v=1.2.1"></script><script src="validation-core.js?v=1.2.1"></script><script src="validation.js?v=1.2.1"></script><script src="garden-store.js?v=1.2.1"></script><script src="garden-days.js?v=1.2.1"></script><script src="growth.js?v=1.2.1"></script><script src="sequence.js?v=1.2.1"></script><script src="timeline-video.js?v=1.2.1"></script><script src="timeline.js?v=1.2.1"></script><script src="dataset-core.js?v=1.2.1"></script><script src="dataset-view.js?v=1.2.1"></script><script src="model-core.js?v=1.2.1"></script><script src="model-data.js?v=1.2.1"></script><script src="model-view.js?v=1.2.1"></script><script src="scan-estimate.js?v=1.2.1"></script><script src="forecast-core.js?v=1.2.1"></script><script src="forecast-view.js?v=1.2.1"></script><script src="weights.js?v=1.2.1"></script><script src="garden.js?v=1.2.1"></script><script src="app.js?v=1.2.1"></script></body></html>

@@ -1,0 +1,113 @@
+/* Use native form colors and keep camera, canvas and exported photos unfiltered. */
+:root{color-scheme:light}
+:root[lang=en]{--diff-label:"Difference "}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --page:#0d1915;
+ --surface:#152720;
+ --soft:#1a3027;
+ --recessed:#0f1f19;
+ --hover:#274b37;
+ --tint:#213e30;
+ --aqua:#193937;
+ --ink:#eff8f0;
+ --muted:#acc3b6;
+ --green:#92e7af;
+ --line:#32493d;
+ --strong-line:#587965;
+ --detail:#dceee1;
+ --secondary:var(--muted);
+ --subtle-line:var(--line);
+ --accent-text:var(--green);
+ --brand:#80de9f;
+ --primary:#94e6a9;
+ --primary-hover:#b6f4c4;
+ --on-primary:#0b3320;
+ --focus:#b7ed7e;
+ --action:#2b5030;
+ --warn:#3d301c;
+ --warn-text:#ffcf8f;
+ --danger:#ffab99;
+ --info:#153642;
+ --info-text:#a9e8ff;
+ --plot:#76dfa1;
+ --area-fill:#25543e;
+ --projection:#ffc077;
+ --goal:#acbaff;
+ --point:#3eae74;
+ --overlay:#12271ee8;
+ --glass-line:#bde4c329;
+ --glow-center:#527449;
+ --glow-mid:#2c5136;
+ --glow-edge:#183829;
+ --target:#c2f7b0;
+ --grid:#c4e7c213;
+}
+:root[data-theme=dark] ::placeholder{color:#a1b6a8;opacity:1}
+:root[data-theme=dark] dialog::backdrop{background:#030906ad}
+:root[data-theme=dark] #caption{color:#e7f4dd;text-shadow:0 1px 4px #07140d}
+:root[data-theme=dark] .stage:not(.photo) #preview{filter:drop-shadow(4px 12px 12px #0b1d1788)}
+:root[data-theme=dark] .ground{opacity:.8;background:radial-gradient(ellipse,#09110bb0,transparent 66%)}
+:root[data-theme=dark] #toast{background:#dcf4d8;color:#132e1f}
+:root[data-theme=dark] :is(#openTimeline,#timeExport):hover{color:var(--on-primary)}
+:root[data-theme=dark] .primary:disabled{opacity:.62}
+:root[data-theme=dark] :is(.segSwitch,.calMethods,.timeTabs) button[aria-pressed=true]{background:var(--tint)}
+:root[data-theme=dark] .dsDots button:is([data-point],[data-sample])[aria-current]{box-shadow:0 0 0 4px #e2f9a1}
+:root[data-theme=dark] .segSurface:is([data-mode=cutout],[data-mode=compare]) #segFrame{background:repeating-conic-gradient(#2b4339 0 25%,#3b554a 0 50%) 0 0/22px 22px}
+
+/* Native select menus provide keyboard and touch support, even in a file URL. */
+.skip:not(:focus){clip-path:inset(50%)}
+.preferences,.pref{display:flex;align-items:center;flex:none}
+.preferences{gap:8px}
+.pref{
+ position:relative;
+ justify-content:center;
+ height:40px;
+ gap:6px;
+ padding:0 12px;
+ border-radius:22px;
+ border:1px solid var(--line);
+ color:var(--ink);
+ font-size:13px;
+ font-weight:700;
+}
+.pref svg{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pref .chevron{height:14px;width:14px;color:var(--muted)}
+.pref select{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0;font:16px DM,Arial,sans-serif}
+.pref:hover,.pref:focus-within{color:var(--green);border-color:var(--strong-line,#97b79a);background:var(--hover,#edf5e9)}
+.pref:focus-within{outline:3px solid var(--focus,#217956);outline-offset:3px}
+.theme svg:not(.chevron){display:none}
+[data-appearance=dark] .theme .dark,[data-appearance=light] .theme .light,[data-appearance=system] .theme .system{display:block}
+#languageCode{min-width:18px;text-align:center}
+@media(min-width:1061px) and (max-width:1230px){
+ nav a{padding:11px 12px;font-size:14px;gap:6px}
+ nav{gap:3px}
+}
+@media(min-width:761px) and (max-width:1130px),(max-width:535px){
+ .help span{display:none}
+ .help{width:40px;height:40px;padding:0}
+ .preferences{gap:6px}
+ .pref{padding:0 10px;gap:5px}
+}
+@media(min-width:761px) and (max-width:900px){
+ nav a{padding:10px 7px;font-size:13px}
+ nav a svg{display:none}
+}
+@media(min-width:761px) and (max-width:800px){
+ .theme .chevron{display:none}
+ .theme{width:40px}
+}
+@media(max-width:415px){
+ .top{gap:10px 2px}
+ .theme .chevron{display:none}
+ .theme{width:40px}
+ .preferences{gap:5px}
+}
+@media(max-width:360px){
+ .preferences{gap:4px}
+ .language .chevron{display:none}
+ .language{padding:0 8px}
+ .top .brand{font-size:21px}
+ .top .brand svg{width:33px;height:33px;margin-right:5px}
+ nav a{font-size:11px;padding:6px 3px}
+}

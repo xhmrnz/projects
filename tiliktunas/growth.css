@@ -1,0 +1,45 @@
+/* Responsive plot. The numerical axes stay in document pixels as the line scales. */
+#growth{container-type:inline-size;min-width:0}
+#growth .growthHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#growthMetric{font:700 14px DM,Arial,sans-serif;background:var(--soft,#f2f7f0);color:var(--green);border:1px solid var(--subtle-line,#d6e5d4);min-height:40px;padding:8px 10px;border-radius:12px;max-width:100%;cursor:pointer}
+#growth .growthBody{font-variant-numeric:tabular-nums}
+#growth .growthStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+#growth .growthStats div{display:flex;flex-direction:column;justify-content:space-between;gap:5px;overflow-wrap:anywhere}
+#growth .growthStats span,#growth .growthNote,#growth .growthPrompt{font-size:14px;color:var(--secondary,#52695b)}
+#growth .growthStats strong{font-size:clamp(17px,4cqw,25px);letter-spacing:-.7px;line-height:1.15}
+#growth .growthStats div:first-child strong{color:var(--green)}
+#growth .growthUnit,#growth .growthChart{font-size:12px;color:var(--secondary,#536b5e)}
+#growth .growthUnit{margin:0 0 16px}
+#growth .growthChart{display:grid;grid-template-columns:max-content 1fr;grid-template-rows:clamp(140px,31cqw,200px) auto;gap:14px;margin-right:9px}
+#growth .growthNumbers{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;line-height:0}
+#growth .growthDates{grid-column:2;display:flex;justify-content:space-between;gap:8px}
+#growth .growthDates span:only-child{margin:auto}
+#growth .growthDates span+span{text-align:right}
+#growth .growthPlot[role]{cursor:crosshair;touch-action:pan-y}
+#growth .growthPlot svg{overflow:visible;display:block;pointer-events:none}
+#growth .growthPlot:focus-visible{outline:2px solid var(--green);outline-offset:7px;border-radius:4px}
+#growth .growthDot{fill:var(--surface);stroke:var(--plot,#16734a);stroke-width:2}
+#growth .growthSelected{fill:var(--point,#0d643b);stroke:#ccf4c6;stroke-width:3}
+#growth .growthInspector{display:flex;align-items:center;justify-content:space-between;background:var(--soft,#eff6ee);border-radius:14px;margin:18px 0 10px;padding:5px;gap:5px}
+#growth .growthInspector button{background:transparent;min-width:40px;min-height:40px;margin:0;padding:5px;color:var(--green);border-radius:10px;border-color:transparent;width:auto}
+#growth .growthInspector button:not(:disabled):hover{background:var(--surface);border-color:var(--line)}
+#growth .growthInspector button:disabled{opacity:.35}
+#growthPoint{font-size:14px;line-height:1.45;text-align:center;margin:auto;padding:7px 0;font-weight:700;color:var(--accent-text,#165d3d);overflow-wrap:anywhere}
+#growth .growthNote{font-size:13px;line-height:1.5}
+#growth .growthPrompt{margin-top:12px}
+@container (max-width:360px){
+ #growthMetric{width:100%}
+ #growth .growthStats{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+ #growth .growthStats div:first-child{grid-column:1/-1}
+ #growth .growthStats div:first-child strong{font-size:24px}
+ #growth .growthStats span,#growthPoint{font-size:13px}
+ #growth .growthChart{column-gap:10px;font-size:11px}
+}
+#growthPace{margin-top:14px;padding:0 14px;border-radius:12px;background:var(--soft,#f3f6f2);color:var(--detail,#345340);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#growthPace summary{cursor:pointer;padding:12px 0;font-weight:700}
+#growthPace summary:focus-visible{outline:2px solid var(--green);outline-offset:1px;border-radius:4px}
+#growthPace[open]{padding-bottom:14px}
+#growthPace[data-state=slow],#growthPace[data-state=decline]{background:var(--warn,#fff3db);color:var(--warn-text,#78410b)}
+#growthPace dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px;margin:0 0 10px}
+#growthPace dt,#growthPace p{font-size:13px;color:inherit}
+#growthPace dd{font-size:16px;font-weight:700;margin:2px 0 0}

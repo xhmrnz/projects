@@ -1,0 +1,130 @@
+/* Read-only lightbox for chronological playback and paired photos. */
+.timeActions,.timeToolbar,.timeTabs,.timeTransport,.timeOptions label,.timeToolbar label,.timeChoices,.timeChoices label{display:flex;align-items:center;gap:10px}
+#openTimeline,#timeExport{background:var(--primary,#156443);border-color:var(--primary,#156443);color:var(--on-primary,white)}
+#openTimeline:hover,#timeExport:hover{background:var(--primary-hover,#0e4b32)}
+.gardenTimeNote{font-size:14px;margin-bottom:12px}
+html:has(dialog[open] #timeline){overflow:hidden}
+dialog:has(#timeline){width:min(970px,94vw);max-width:none;max-height:95dvh;padding:24px;border-radius:24px;overscroll-behavior:contain}
+dialog:has(#timeline) .close{z-index:5;top:17px;right:18px}
+#timeline{font-variant-numeric:tabular-nums}
+#timeline h2{margin:0 42px 17px 0;overflow-wrap:anywhere}
+#timeline h2 small{vertical-align:middle;letter-spacing:0;display:inline-block;background:var(--tint,#e4f2d9);color:var(--detail,#315735);border-radius:7px;padding:4px 9px;margin-left:5px}
+#timeline button{font-size:14px;min-width:0;padding:10px 14px}
+#timeline button svg{flex-shrink:0;width:18px;height:18px}
+#timeline :is(h3,p){margin:0}
+#timeline label{color:var(--detail,#455c50);font-size:14px}
+#timeline select{border:1px solid var(--subtle-line,#cfddd2);color:var(--ink);background:var(--surface);border-radius:11px;padding:9px 10px;font:700 14px DM,Arial,sans-serif;cursor:pointer;min-width:0;max-width:100%;text-overflow:ellipsis;min-height:40px}
+.timeToolbar{justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.timeTabs{padding:4px;gap:2px;background:var(--recessed,#ebf1e9);border-radius:15px}
+#timeline .timeTabs button{border:0;background:transparent;border-radius:11px;color:var(--detail,#486455)}
+#timeline .timeTabs button[aria-pressed=true]{background:var(--surface);color:var(--accent-text,#135c3e);box-shadow:0 2px 6px #24473215}
+#timeCinema{display:grid;grid-template-columns:minmax(0,1fr) 256px;gap:16px}
+.timeMedia{border-radius:17px;min-width:0;overflow:hidden;background:#142c23;align-self:start}
+.timeImage{height:clamp(244px,42vh,414px);position:relative}
+#timePhoto,.timeImages img{width:100%;height:100%;display:block;object-fit:contain}
+#timeBadge,.timeImages span{position:absolute;top:12px;left:12px;z-index:2;border-radius:9px;padding:6px 10px;background:#0f271fde;color:white;font-size:13px;pointer-events:none}
+.timeTransport{padding:10px 14px;min-height:60px;color:#fff;background:#10291f}
+#timeline .timeTransport button{border:0;background:#ffffff12;color:#fff;padding:10px;border-radius:50%;flex-shrink:0}
+#timeline .timeTransport button:hover{background:#ffffff32}
+#timeline .timeTransport #timePlay{background:#d0f0a6;color:#154c32}
+#timePosition{var(--surface)-space:nowrap;font-size:13px;min-width:38px;text-align:center}
+#timeIndex{min-width:0;flex:1;height:24px;cursor:pointer;accent-color:#c3ed96}
+.timeSettings{background:var(--soft,#f2f7ef);padding:18px;border-radius:17px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}
+#timeline #timeDate{margin:4px 0 6px;font-size:21px;letter-spacing:-.6px}
+#timeValues .row{font-size:14px;padding:8px 0;border-color:var(--subtle-line,#d3e3d3)}
+#timeValues .row strong{min-width:0}
+#timeValues p{font-size:14px}
+.timeOptions{display:grid;gap:10px}
+.timeOptions label:first-child{justify-content:space-between;gap:5px}
+#timeline #timeSpeed{font-size:13px;padding:6px;min-height:36px}
+.timeOptions input{width:17px;height:17px;accent-color:var(--green);margin:0}
+#timeExportNote,#timeAngle{color:var(--secondary,#53695b);font-size:13px;line-height:1.4}
+#timeFilm{position:relative;display:flex;gap:8px;grid-column:1/-1;overflow-x:auto;padding:3px 2px 6px;min-width:0;scrollbar-width:thin;scrollbar-color:var(--strong-line,#b4ceb7) transparent}
+#timeline #timeFilm button{display:block;flex:0 0 95px;border-radius:12px;overflow:hidden;padding:3px 3px 4px;border:2px solid transparent;background:var(--soft,#f5f8f4)}
+#timeFilm img{display:block;height:54px;width:100%;border-radius:7px;object-fit:cover}
+#timeFilm small{display:block;margin-top:4px;font-size:12px}
+#timeline #timeFilm button[aria-current=true]{border-color:var(--green);background:var(--tint,#e5f2e1)}
+#timeFilm [aria-current] small{font-weight:700;color:var(--green)}
+#timeline #timeStatus{margin-top:10px;font-size:14px;color:var(--detail,#33563e)}
+.timeChoices{gap:16px;margin-bottom:13px}
+.timeChoices label{flex:1;min-width:0}
+.timeChoices select{flex:1}
+#timeline #timeWipe{color:var(--green);min-width:165px}
+.timeImages{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0;isolation:isolate}
+.timeImages>div:not(#timeDivider){position:relative;border-radius:14px;overflow:hidden;min-width:0;background:#132c23;height:clamp(220px,36vh,356px)}
+.timeImages>div:nth-child(2) span{left:auto;right:12px}
+.timeImages.timeWiping{display:block;background:#132c23;border-radius:14px;overflow:hidden}
+.timeImages.timeWiping>div:nth-child(2){position:absolute!important;inset:0;clip-path:inset(0 0 0 var(--split));border-radius:0!important}
+.timeImages.timeWiping>div:not(#timeDivider){height:clamp(240px,43vh,408px)}
+#timeDivider{position:absolute;inset:0 auto 0 var(--split);width:3px;transform:translateX(-50%);background:white;box-shadow:0 0 9px #0005;pointer-events:none;z-index:3}
+#timeDivider svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;color:var(--accent-text,#144d34);background:var(--surface);padding:8px;border-radius:50%;box-shadow:0 2px 8px #0004}
+#timeSplit{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:4;touch-action:pan-y}
+.timeWiping:focus-within{outline:3px solid var(--focus,#38965d);outline-offset:2px}
+#timeline #timeDiff h3{font-size:16px;margin:16px 0 10px}
+#timeline #timeDiff p{font-size:13px;margin-top:9px}
+.timeMetrics{display:flex;flex-wrap:wrap;gap:12px}
+.timeMetrics>div{flex:1;min-width:0;background:var(--soft,#f1f7ee);border-radius:13px;padding:12px 15px;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.timeMetrics span{font-size:13px;color:var(--secondary,#526658)}
+.timeMetrics b{font-size:15px}
+.timeMetrics strong{font-size:16px;color:var(--green)}
+@media(max-width:890px){
+ .timeChoices label{flex-direction:column;align-items:stretch;gap:5px}
+ .timeChoices{align-items:flex-end}
+ #timeCinema{grid-template-columns:minmax(0,1fr) 237px;gap:12px}
+ .timeSettings{padding:13px}
+ .timeImage{height:330px}
+ .gardenBar{flex-wrap:wrap}
+ .timeActions{order:3;width:100%}
+}
+@media(max-width:705px){
+ dialog:has(#timeline){padding:17px;width:96vw;border-radius:18px}
+ .timeToolbar{gap:10px;margin-bottom:12px}
+ #timeCinema{display:flex;flex-direction:column}
+ .timeMedia{align-self:stretch}
+ .timeImage{height:clamp(190px,56vw,350px)}
+ #timeFilm{order:1}
+ .timeSettings{display:grid;grid-template-columns:1fr 1fr;order:2;gap:14px}
+ .timeReading{min-width:0}
+ .timeTransport{gap:7px}
+ #timeline #timeWipe{min-width:0}
+ .timeChoices{gap:8px}
+ .timeMetrics{flex-direction:column;gap:6px}
+ .timeMetrics>div{display:grid;grid-template-columns:1fr 1.6fr;gap:4px 9px;padding:10px 12px;align-items:center}
+ .timeMetrics b,.timeMetrics strong{font-size:14px;text-align:right}
+ .timeMetrics strong{grid-row:2;grid-column:2}
+ .timeImages>div:not(#timeDivider){height:clamp(144px,39vw,236px)}
+ .timeImages span{font-size:11px;left:5px;top:6px;padding:4px 6px}
+ .timeImages>div:nth-child(2) span{right:5px}
+}
+@media(max-width:550px){
+ .timeToolbar>*,.timeChoices button{width:100%}
+ .timeToolbar label{justify-content:space-between}
+ .timeChoices{flex-wrap:wrap}
+ .timeChoices label{flex:1 1 42%}
+ .timeChoices select{width:100%;font-size:13px!important;padding:8px 5px!important}
+ #timeline .timeTabs button,#gardenView .timeActions button{flex:1;padding:10px 4px;gap:5px;font-size:13px}
+ #timeline .timeTabs button{var(--surface)-space:nowrap}
+ #timeline h2{margin:5px 39px 15px 0;font-size:20px}
+ .timeSettings{display:flex;gap:12px}
+ .timeOptions{display:grid;grid-template-columns:auto auto}
+ .timeOptions label:first-child{flex-direction:column;align-items:start}
+ .timeOptions label:nth-child(2){align-self:end;min-height:36px;font-size:13px;gap:6px}
+ #timeExport,#timeExportNote{grid-column:1/-1}
+ #timeValues .row{padding:5px 0}
+ #timeline #timeDate{display:none}
+ #timeline #timeFilm button{flex-basis:74px}
+ #timeFilm img{height:46px}
+ .timeTransport{padding:7px 8px;gap:5px;min-height:52px}
+ #timeline .timeTransport button{padding:8px}
+ .timeImages.timeWiping>div:not(#timeDivider){height:clamp(200px,66vw,325px)}
+ .timeImages span{top:auto;bottom:5px}
+}
+@media(max-width:375px){
+ .timeTabs svg,#gardenView .timeActions button svg{display:none}
+ .timeOptions{grid-template-columns:1fr}
+ .timeOptions label:first-child{flex-direction:row;align-items:center}
+ .timeOptions label:nth-child(2){min-height:auto}
+ .timeMetrics>div{grid-template-columns:.8fr 1.45fr}
+ #timeline .timeChoices select{font-size:12px!important}
+ .timeImages span{font-size:10px}
+}

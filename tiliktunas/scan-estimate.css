@@ -1,0 +1,13 @@
+#scanEstimate{margin:14px 0;padding:13px 14px;border-radius:14px;background:var(--soft,#eff6ee);color:var(--detail,#355a40);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#scanEstimate .scanWeightHead,#scanEstimate .scanWeightResult>div{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#scanEstimate .scanWeightHead b{font-size:16px;color:var(--ink)}
+#scanEstimate .scanWeightHead a{margin:0;font-size:13px;text-underline-offset:3px}
+#scanEstimate .scanWeightPlant{margin-top:3px}
+#scanWeightPart{display:block;width:100%;min-width:0;min-height:42px;border-radius:10px;border:1px solid var(--subtle-line,#c6d9c8);padding:8px;background:var(--surface);color:var(--ink);font:400 15px DM,Arial,sans-serif;cursor:pointer;margin:10px 0;text-overflow:ellipsis}
+#scanWeightOutput{color:var(--green);font-size:22px;letter-spacing:-.6px;line-height:1.3}
+#scanEstimate .scanWeightResult small{display:block;font-size:13px;margin-top:5px}
+#scanEstimate[data-status=actual]{background:var(--aqua,#e3f2ed)}
+@media(max-width:380px){
+ #scanEstimate{padding:12px}
+ #scanWeightPart{font-size:14px}
+}

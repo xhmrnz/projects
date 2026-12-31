@@ -1,0 +1,113 @@
+/* Weighing and harvest in the garden */
+.gardenBackup,.weightActions,#datasetView .gardenBar{flex-wrap:wrap}
+#gardenDataset{color:var(--green);background:var(--tint,#e4f2df)}
+.gardenGrid{grid-template-areas:"profile growth" "weight weight" "care gallery"}
+#weightPanel{grid-area:weight}
+.weightActions{display:flex;gap:8px}
+.gardenProfile .weightHarvestFlag{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;color:var(--green);background:var(--tint,#ebf6e7);font-size:14px;font-weight:600;margin-top:12px}
+.weightHarvestFlag svg{flex-shrink:0;width:18px;height:18px}
+#weightPanel button.primary{color:var(--on-primary,white);background:var(--primary,var(--green))}
+#weightPanel button.primary:hover,#datasetCsv:not(:disabled):hover{background:var(--primary-hover,#0d4d32)}
+#weightPanel p,.weightHelp,.dsHeader p,.dsFoot,.dsEmpty p,.dsNotes p,.dsNoData{color:var(--muted);line-height:1.55}
+#weightPanel p{margin:0}
+dialog:has(#weightSubmit){width:min(92vw,550px)}
+#gardenForm .weightPlant{color:var(--green);font-weight:700;overflow-wrap:anywhere;margin:4px 0}
+#gardenForm .weightHelp{margin:5px 0 0;font-size:13px}
+#gardenForm:has(#weightSubmit) h3{border-top:1px solid var(--line);padding-top:16px;margin:16px 0 0;font-size:17px}
+#weightPair{margin-top:10px;display:flex;align-items:center;gap:8px;background:var(--soft,#f0f6ef);color:var(--detail,#355640);padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45}
+#weightPair img{width:16%;max-width:64px;aspect-ratio:1;object-fit:contain;border-radius:8px;background:var(--surface)}
+#gardenView .sampleBadge{font-size:12px;line-height:1.4;font-weight:700;justify-self:start;width:fit-content;border-radius:12px;background:var(--warn,#fff0d6);color:var(--warn-text,#805109);padding:5px 10px}
+#gardenView .sampleBadge.ready{background:var(--tint,#e3f4df);color:var(--accent-text,#1b6739)}
+#gardenView .sampleBadge.unpaired{background:var(--recessed,#edf1ed);color:var(--detail,#4b6354)}
+#weightRows button,#datasetRows button[data-weight]{display:grid;align-items:center;justify-content:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(148px,.9fr) 20px;width:100%;text-align:left;gap:12px;padding:16px 8px;background:var(--surface);border-radius:0;border-top:1px solid var(--line);color:var(--ink);font-weight:500;line-height:1.4}
+#weightRows button:hover,#datasetRows button[data-weight]:enabled:hover{background:var(--soft,#f4f9f1)}
+#weightRows small,#datasetRows small{display:block;font-size:13px;color:var(--muted);margin-top:3px;font-weight:400}
+#weightRows svg,#datasetRows svg{color:var(--muted)}
+#datasetRows button[data-weight]{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,.75fr) minmax(155px,.75fr) 20px;padding:16px 22px}
+#datasetRows button[data-weight]:disabled{opacity:1;cursor:default}
+#datasetRows button:first-child{border-top:0}
+#datasetRows{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#datasetRows button:focus-visible{outline-offset:-3px}
+
+/* Dataset report */
+#datasetBack svg{transform:rotate(180deg)}
+#datasetCsv svg{transform:rotate(180deg)}
+#datasetView .gardenBar{justify-content:space-between}
+.dsHeader,.dsTableHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dsHeader h1{margin:0;font-size:clamp(30px,4vw,42px);letter-spacing:-1.6px}
+.dsHeader p{margin:5px 0 0}
+.dsHeader{margin-bottom:22px}
+#datasetCsv:disabled{opacity:.6;cursor:default}
+.dsEmpty{border:1px dashed var(--strong-line,#adc5ae);border-radius:24px;background:var(--surface);padding:clamp(24px,6vw,74px);display:grid;justify-items:center;text-align:center}
+.dsEmpty>div{max-width:460px}
+.dsEmpty>div>svg{width:52px;height:52px;color:var(--green)}
+.dsEmpty p{margin:12px 0 22px}
+.dsEmpty button{margin:auto}
+.dsTools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+#datasetView select{border-radius:12px;border:1px solid var(--subtle-line,#ccdbce);background:var(--surface);min-width:0;max-width:100%;font:500 15px DM,Arial,sans-serif;color:var(--ink);padding:10px;text-overflow:ellipsis;min-height:44px}
+#datasetView #dsFeature{font-size:14px;min-height:40px;padding:8px}
+:is(#dsSummary,#modelStats){background:#123e2c;color:white;border-radius:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:24px 0}
+:is(#dsSummary,#modelStats)>div{display:grid;gap:4px;padding:0 clamp(14px,2vw,28px);border-left:1px solid #ffffff30}
+:is(#dsSummary,#modelStats)>div:first-child{border:0}
+:is(#dsSummary,#modelStats) span{font-size:14px;font-weight:600}
+:is(#dsSummary,#modelStats) strong{font-size:clamp(26px,3vw,34px);line-height:1.2;letter-spacing:-1px;overflow-wrap:anywhere}
+:is(#dsSummary,#modelStats)>div:first-child strong{color:#cef598}
+:is(#dsSummary,#modelStats) small{font-size:13px;color:#c5d8c9}
+.dsReview{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:20px;margin:20px 0 28px}
+.dsNotes h2{margin-bottom:10px}
+#dsQuality>div{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.dsNotes p,.dsFoot{font-size:14px;margin:14px 0 0}
+.dsNotes p.warning{color:var(--warn-text,#764e0b)}
+.dsTableHead{margin:0 0 12px}
+.dsTableHead h2{font-size:22px;letter-spacing:-.65px}
+#dsTotal{font-size:14px;color:var(--muted)}
+.dsFoot{margin-bottom:24px}
+#dsPlot{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dsYAxis,.dsAxis{font-weight:600}
+.dsAxis{text-align:center;margin:10px 0}
+.dsGraph{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:180px auto;gap:12px;margin:18px 20px 0 0}
+.dsTicks,.dsXTicks{display:flex;justify-content:space-between}
+.dsTicks{flex-direction:column;text-align:right;line-height:0}
+.dsXTicks{grid-column:2}
+.dsXTicks span{width:0;display:flex;justify-content:center}
+.dsDots{position:relative;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 25%;box-shadow:-1px 1px 0 var(--strong-line,#abc1b1)}
+.dsDots button:is([data-point],[data-sample]){position:absolute;transform:translate(-50%,50%);padding:0;width:16px;height:16px;border:2px solid var(--surface);border-radius:50%;background:var(--plot,#208657);box-shadow:0 0 0 1px #20865750}
+.dsDots button:is([data-point],[data-sample])[aria-current]{background:var(--point,#11432c);box-shadow:0 0 0 4px #afd68d;z-index:1}
+:is(#dsReading,#modelReading){display:block;padding:11px;border-radius:10px;text-align:center;background:var(--soft,#f0f6ef);color:var(--green);font-size:14px;overflow-wrap:anywhere;line-height:1.4}
+.dsNoData{display:grid;min-height:220px;place-items:center;text-align:center;font-size:15px}
+@media(max-width:900px){
+ .dsReview{grid-template-columns:minmax(0,1fr);gap:14px}
+ .dsTools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #datasetRows button[data-weight]{padding:14px}
+}
+@media(max-width:760px){
+ .gardenGrid{grid-template-areas:"profile" "weight" "growth" "gallery" "care"}
+ :is(#dsSummary,#modelStats){grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px;padding:18px 0}
+ :is(#dsSummary,#modelStats)>div:nth-child(odd){border-left:0}
+ #weightRows button,#datasetRows button[data-weight]{grid-template-columns:1fr 1fr 16px;gap:9px}
+ #weightRows svg,#datasetRows svg{grid-column:3;grid-row:1/3}
+ #datasetRows .dsArea{display:none}
+ #datasetRows .sampleBadge,#weightRows .sampleBadge{grid-column:1/3}
+ #weightRows button{padding:14px 0}
+}
+@media(max-width:560px){
+ #gardenDataset{flex-basis:100%}
+ #gardenForm:has(#weightSubmit) .gardenFields:nth-of-type(2){grid-template-columns:minmax(0,1fr);gap:0}
+ .weightActions{width:100%}
+ .weightActions button{flex:1}
+ #datasetView select{font-size:14px;padding:8px}
+ #datasetCsv{width:100%}
+ :is(#dsSummary,#modelStats) span{font-size:13px}
+ :is(#dsSummary,#modelStats) small,#weightRows small,#datasetRows small{font-size:12px}
+ .dsHeader p{font-size:15px}
+ .dsReview{margin:14px 0 22px}
+ #dsPlot{font-size:11px}
+ .dsGraph{margin-right:19px;column-gap:8px}
+ #datasetRows button[data-weight],#weightRows button{font-size:14px}
+}
+@media(max-width:380px){
+ .gardenTools #gardenSearch,.gardenTools #gardenFilter{max-width:100%;width:100%}
+ #datasetView .gardenBar button{font-size:12px}
+ #datasetView select{font-size:13px}
+ .weightActions button svg{display:none}
+}
