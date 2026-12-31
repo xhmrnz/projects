@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pingcardia — see how your connection behaves</title>
+<meta name="description" content="Watch your internet connection as a living cable: delay and dropouts, measured from your own browser.">
+<meta name="theme-color" content="#0e1116">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<link rel="canonical" href="https://projects.xhmrnz.me/pingcardia/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://projects.xhmrnz.me/pingcardia/">
+<meta property="og:title" content="Pingcardia">
+<meta property="og:description" content="Watch your internet connection as a living cable, measured from your own browser.">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/barlow-semi-condensed-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body data-view="live">
+<canvas id="scene" role="img" data-label="chart"></canvas>
+<svg id="stems" aria-hidden="true"></svg>
+<div id="marks" aria-hidden="true"></div>
+
+<header>
+  <a class="brand" href="https://github.com/xhmrnz/pingcardia"><img src="icon.png" width="30" height="30" alt=""><span>Pingcardia</span></a>
+  <nav class="views" role="tablist">
+    <button role="tab" id="tab-live" aria-controls="live" aria-selected="true" data-t="tabLive">Your connection</button>
+    <button role="tab" id="tab-route" aria-controls="route" aria-selected="false" data-t="tabRoute">Route demo</button>
+  </nav>
+  <div class="tools">
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="id" lang="id" aria-label="Bahasa Indonesia">ID</button></div>
+    <a class="get" id="get" href="https://github.com/xhmrnz/pingcardia/releases/latest" data-t="get">Get the Windows app</a>
+  </div>
+</header>
+
+<main>
+  <section id="live" role="tabpanel" aria-labelledby="tab-live">
+    <div class="lead">
+      <p class="big"><span id="now">–</span><small>ms</small></p>
+      <p class="toward" id="toward" data-t="measuring"></p>
+      <h1 id="word" data-level="wait" aria-live="polite"></h1>
+      <p class="why" id="why"></p>
+    </div>
+    <div class="foot">
+      <dl class="stats">
+        <div><dt data-t="median"></dt><dd id="median">–</dd></div>
+        <div><dt data-t="jitter"></dt><dd id="jitter">–</dd></div>
+        <div><dt data-t="p95"></dt><dd id="p95">–</dd></div>
+        <div><dt data-t="lost"></dt><dd id="lost">–</dd></div>
+      </dl>
+      <div class="more"><p class="note" data-t="more"></p><a class="run" id="more" href="https://github.com/xhmrnz/pingcardia"></a></div>
+    </div>
+  </section>
+
+  <section id="route" role="tabpanel" aria-labelledby="tab-route" hidden>
+    <div class="lead">
+      <p class="tag" data-t="sample"></p>
+      <h1 id="r-title" aria-live="polite"></h1>
+      <p class="why" id="r-text"></p>
+      <p class="advice" id="r-advice"></p>
+    </div>
+    <div class="foot">
+      <div class="scenes"><span id="scenes-label" data-t="scenes"></span>
+        <div role="radiogroup" aria-labelledby="scenes-label">
+          <label><input type="radio" name="s" value="fine"><span data-t="sFine"></span></label>
+          <label><input type="radio" name="s" value="isp" checked><span data-t="sIsp"></span></label>
+          <label><input type="radio" name="s" value="wifi"><span data-t="sWifi"></span></label>
+          <label><input type="radio" name="s" value="full"><span data-t="sFull"></span></label>
+        </div>
+      </div>
+      <p class="note"><span data-t="fibre"></span><br><span data-t="only"></span></p>
+    </div>
+  </section>
+  <button class="how" id="how" data-t="how"></button>
+</main>
+
+<dialog id="info" aria-labelledby="info-t">
+  <h2 id="info-t" data-t="how"></h2>
+  <button class="x" data-label="close"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+  <p data-html="howLatency"></p><p data-html="howShape"></p><p data-html="howPrivacy"></p>
+</dialog>
+</body>
+</html>
