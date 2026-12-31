@@ -1,6 +1,6 @@
 # Ham Projects
 
-Source for [projects.xhmrnz.me](http://projects.xhmrnz.me): a curated catalog of published projects, and an archive of public repositories. Both pages share one real-time 3D scene of about 40,000 blocks that rearranges itself for each project.
+Source for [projects.xhmrnz.me](https://projects.xhmrnz.me): a curated catalog of published projects, and an archive of public repositories. Both pages share one real-time 3D scene of about 40,000 blocks that rearranges itself for each project.
 
 No build step. Push to `main` and GitHub Pages serves the files as they are.
 
@@ -12,6 +12,7 @@ No build step. Push to `main` and GitHub Pages serves the files as they are.
 | `assets/js/shaders.js` | GLSL. Blocks are solved once per frame in a float texture, then drawn with a gravitational lens. |
 | `assets/data/repositories.json` | Saved copy, used when the GitHub API is unavailable or rate limited. |
 | `assets/vendor/three.min.js` | three.js r188, tree-shaken with esbuild. |
+| `tiliktunas/`, `strumdante/`, `pingcardia/` | Built web apps, copied here by the `Publish website` workflow of each app. Change them in their own repository. |
 
 ## Run locally
 
