@@ -12,8 +12,7 @@ No build step. Push to `main` and GitHub Pages serves the files as they are.
 | `assets/js/shaders.js` | GLSL. Blocks are solved once per frame in a float texture, then drawn with a gravitational lens. |
 | `assets/data/repositories.json` | Saved copy, used when the GitHub API is unavailable or rate limited. |
 | `assets/vendor/three.min.js` | three.js r188, tree-shaken with esbuild. |
-| `tiliktunas/`, `strumdante/`, `pingcardia/`, `atomipedia/`, `crowbux/` | Built web apps, copied here by the `Publish website` workflow of each app. Change them in their own repository. |
-| `zodicub/` | Built web app, copied here by hand from [xhmrnz/zodicub](https://github.com/xhmrnz/zodicub). |
+| `tiliktunas/`, `strumdante/`, `pingcardia/`, `atomipedia/`, `crowbux/`, `zodicub/` | Built web apps, copied here by the `Publish website` workflow of each app. Change them in their own repository. |
 | `assets/data/zodicub/` | The twelve animals as blocks, made by `scripts/blocks.mjs` in xhmrnz/zodicub. One file is fetched when its sign comes up. |
 
 ## Run locally
