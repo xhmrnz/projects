@@ -1,0 +1,33 @@
+1:"$Sreact.fragment"
+2:"/zodicub/_next/static/chunks/29m5a_4uzqnao.js"
+3:"/zodicub/_next/static/chunks/3rl07bxcygowy.js"
+4:I[59709,["$2","$3"],"default"]
+5:I[38177,["$2","$3"],"default"]
+6:I[81865,["$2","$3"],"default"]
+7:I[39756,["$2","$3"],"default"]
+8:I[37457,["$2","$3"],"default"]
+9:"/zodicub/_next/static/chunks/3r3-29nnqtppr.js"
+a:I[95167,["$2","$3","$9"],"default"]
+b:I[22016,["$2","$3","$9"],""]
+12:I[97367,["$2","$3"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$2","$3"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$2","$3"],"$18"]
+1a:I[27201,["$2","$3"],"IconMark"]
+:HL["/zodicub/_next/static/chunks/187ip-l5vzcd-.css","style"]
+d:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"id":"isi","className":"about","children":[["$","$La",null,{"view":"tentang","world":"malam"}],["$","h1",null,{"children":"Bintang ini tidak ada di katalog kami"}],["$","p",null,{"className":"lead","children":"Mungkin alamatnya salah ketik."}],["$","p",null,{"children":["$","$Lb",null,{"className":"main","href":"/","children":"Kembali ke langit"}]}]]}],[["$","script","script-0",{"src":"/zodicub/_next/static/chunks/3r3-29nnqtppr.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$d"}}]]
+e:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/zodicub/_next/static/chunks/187ip-l5vzcd-.css","precedence":"next"}],["$","script","script-0",{"src":"/zodicub/_next/static/chunks/29m5a_4uzqnao.js","async":true}],["$","script","script-1",{"src":"/zodicub/_next/static/chunks/3rl07bxcygowy.js","async":true}]],["$","html",null,{"lang":"id","data-world":"malam","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var h=document.documentElement;h.classList.add(\"js\");try{if(localStorage.getItem(\"zodicub-tenang\")===\"1\"||(localStorage.getItem(\"zodicub-tenang\")===null&&matchMedia(\"(prefers-reduced-motion: reduce)\").matches))h.classList.add(\"calm\")}catch(e){}})()"}}],["$","a",null,{"className":"skip","href":"#isi","children":"Langsung ke isi"}],["$","$L4",null,{}],["$","$L5",null,{}],["$","$L6",null,{}],["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}],"notFound":[["$","main",null,{"id":"isi","className":"about","children":[["$","$La",null,{"view":"tentang","world":"malam"}],["$","h1",null,{"children":"Bintang ini tidak ada di katalog kami"}],["$","p",null,{"className":"lead","children":"Mungkin alamatnya salah ketik."}],["$","p",null,{"children":["$","$Lb",null,{"className":"main","href":"/","children":"Kembali ke langit"}]}]]}],[]]}]]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#1C1430"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Zodicub: dua belas hewan langit"}],["$","meta","1",{"name":"description","content":"Kenali zodiakmu dalam 20 detik, atau tersesat di dongengnya selama lima menit. Dua belas hewan 3D, cerita yang bersumber jelas, dan langit sungguhan."}],["$","meta","2",{"property":"og:title","content":"Zodicub: dua belas hewan langit"}],["$","meta","3",{"property":"og:description","content":"Kenali zodiakmu dalam 20 detik, atau tersesat di dongengnya selama lima menit. Dua belas hewan 3D, cerita yang bersumber jelas, dan langit sungguhan."}],["$","meta","4",{"property":"og:site_name","content":"Zodicub"}],["$","meta","5",{"property":"og:locale","content":"id_ID"}],["$","meta","6",{"property":"og:image","content":"https://projects.xhmrnz.me/zodicub/og.jpg"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","9",{"name":"twitter:title","content":"Zodicub: dua belas hewan langit"}],["$","meta","10",{"name":"twitter:description","content":"Kenali zodiakmu dalam 20 detik, atau tersesat di dongengnya selama lima menit. Dua belas hewan 3D, cerita yang bersumber jelas, dan langit sungguhan."}],["$","meta","11",{"name":"twitter:image","content":"https://projects.xhmrnz.me/zodicub/og.jpg"}],["$","link","12",{"rel":"icon","href":"/zodicub/icon.svg?icon.02c88f-7p2mzg.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1a","13",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$d"}},"u":"$@1c","b":"n1fOTQXMMmIiIg_TWsh7x"}
+14:null
+d:300
+1c:true
+d:C
+f:"$undefined"
+c:"$undefined"
+1b:"$undefined"
+15:"$undefined"
