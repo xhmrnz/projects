@@ -17,11 +17,13 @@ layout(location = 3) out vec4 outColor;
 uniform sampler2D uSeeds;  // four independent random numbers
 uniform sampler2D uPlants; // see plantTargets
 uniform sampler2D uNecks;  // see neckTargets
+uniform sampler2D uWheels; // see zodiacTargets
 uniform sampler2D uParts;  // xyz direction, w: body index, -1 disk, <= -2 tail of body (-2 - w)
 uniform sampler2D uTiles;  // xyz place inside a tile, w: element index, + .5 on its symbol, -1 dust
 
 float aId;
-vec4 aSeed, aPlant, aNeck, aBody, aTile;
+vec4 aSeed, aPlant, aNeck, aWheel, aBody, aTile;
+ivec2 aCell;
 
 uniform float uTime, uMix, uPower, uDensity;
 uniform float uSpin;     // clock of the disk, runs faster while a project is highlighted
@@ -37,6 +39,9 @@ uniform vec2 uPlantCell;   // blocks of the pot, blocks of the marker
 uniform vec4 uFingers[3];  // place, press, half its reach
 uniform vec4 uStrings[6];  // swing, where it is held, muted
 uniform vec2 uNeck;        // size of its blocks, light of the last strum
+uniform sampler2D uCubFrom, uCubTo; // blocks of two animals: place, packed colour or -1
+uniform vec4 uWheel;      // how far it has turned, way from one animal to the other, hop, squash
+uniform vec3 uWheelCells; // size of the blocks of both animals and of the wheel
 uniform sampler2D uElements;
 uniform vec3 uTile; // width and height of a tile, size of its cubes
 uniform vec3 uPointer, uEye;
@@ -246,6 +251,112 @@ Piece neckForm() {
   return o;
 }
 
+/* Zodicub: the sign at the front of the wheel sends its animal to the middle. */
+vec3 cubInk(float ink, out float glow) {
+  float n = max(ink, 0.);
+  glow = mod(n, 8.) / 7.;
+  vec3 c = vec3(floor(n / 131072.), mod(floor(n / 1024.), 128.), mod(floor(n / 8.), 128.)) / 127.;
+  return pow(c, vec3(2.2));
+}
+Piece zodiacForm() {
+  Piece o;
+  o.lit = 1.;
+  o.top = 0.;
+  o.glow = 0.;
+  o.q = vec4(0., 0., 0., 1.);
+  o.p = aWheel.xyz;
+  int kind = int(aWheel.w + .5);
+  float d = uWheelCells.z;
+  o.s = vec3(d * .97);
+  if (kind >= 100) {
+    vec4 A = texelFetch(uCubFrom, aCell, 0), B = texelFetch(uCubTo, aCell, 0);
+    float ga, gb;
+    vec3 ca = cubInk(A.w, ga), cb = cubInk(B.w, gb);
+    // The old animal comes apart from the ears down, the new one is laid from the feet up.
+    float cue = aSeed.w * .18 + .3 * clamp(1. - A.y / 4.4, 0., 1.);
+    float t = clamp((uWheel.y - cue) / .5, 0., 1.);
+    t = t * t * (3. - 2. * t);
+    float air = sin(t * PI);
+    vec3 m = mix(A.xyz, B.xyz, t);
+    float swirl = air * (1.1 + aSeed.x * 1.6);
+    m.xz = mat2(cos(swirl), sin(swirl), -sin(swirl), cos(swirl)) * m.xz * (1. + air * .35 * aSeed.y);
+    m.y += air * (.3 + aSeed.z * 1.1);
+    float sway = .3 * sin(uTime * .32);
+    float breath = 1. + .008 * sin(uTime * 2.1);
+    m.y = (m.y - .42) * uWheel.w * breath + .42 + uWheel.z;
+    m.xz *= 2. - uWheel.w;
+    m.xz = mat2(cos(sway), -sin(sway), sin(sway), cos(sway)) * m.xz;
+    o.p = m + vec3(0., 0., .5);
+    o.q = turn(vec3(0., 1., 0.), sway);
+    if (air > .001) o.q = qmul(turn(normalize(aSeed.xyz - .4999), air * 3.), o.q);
+    float whole = mix(uWheelCells.x * step(-.5, A.w), uWheelCells.y * step(-.5, B.w), t);
+    o.s = vec3(mix(whole, .03, air * .85));
+    o.c = mix(ca, cb, t);
+    o.c = mix(vec3(dot(o.c, vec3(.3, .55, .15))), o.c, 1.22);
+    o.c = max(o.c, 0.);
+    o.glow = .06 + .5 * mix(ga, gb, t) + air * .5;
+    return o;
+  }
+  if (kind >= 70) {
+    o.p.y += sin(uTime * .5 + aSeed.x * 6.3) * .25;
+    o.s = vec3(.022) * step(.93, aSeed.y);
+    o.c = vec3(1., .62, .55);
+    o.glow = .7 * aSeed.w;
+    return o;
+  }
+  bool turns = kind != 62 && kind != 63;
+  float a = atan(o.p.x, o.p.z);
+  if (kind < 60) a = float(kind % 20) * PI / 6.;
+  if (turns) {
+    float c = cos(uWheel.x), s = sin(uWheel.x);
+    o.p.xz = vec2(o.p.x * c + o.p.z * s, o.p.z * c - o.p.x * s);
+    a += uWheel.x;
+  }
+  o.q = turn(vec3(0., 1., 0.), a);
+  // The plate that reaches the front lights up and rises a little.
+  float front = smoothstep(.965, .998, cos(a));
+  vec3 gold = vec3(.72, .33, .06);
+  if (kind < 60) {
+    int element = (kind % 20) % 4;
+    vec3 enamel = element == 0 ? vec3(.34, .006, .022) : element == 1 ? vec3(.004, .12, .045) : element == 2 ? vec3(.09, .22, .6) : vec3(.0, .07, .15);
+    if (kind < 20) {
+      o.c = enamel;
+      o.glow = .1 + .38 * front;
+    } else {
+      bool star = kind < 40;
+      float twinkle = .8 + .2 * sin(uTime * (1.5 + aSeed.x * 2.) + aSeed.y * 6.3);
+      o.s = star ? vec3(o.p.y) : vec3(.05, .024, .024);
+      o.p.y = star ? .13 : .1;
+      if (star) o.q = qmul(o.q, qmul(turn(vec3(0., 1., 0.), PI * .25), turn(vec3(1., 0., 0.), PI * .25)));
+      o.c = star ? vec3(1., .9, .74) : vec3(1., .78, .5);
+      o.glow = star ? (.75 + 1.7 * front) * twinkle : .3 + .7 * front;
+    }
+    o.p.y += .1 * front;
+  } else if (kind == 60) {
+    float near = smoothstep(.93, .985, cos(atan(o.p.x, o.p.z))) * step(0., o.p.z);
+    o.s *= vec3(.8);
+    o.c = gold;
+    o.glow = .14 + .3 * near;
+    o.p.y += .1 * near;
+  } else if (kind == 61) {
+    o.c = gold;
+    o.glow = .14;
+  } else if (kind == 62) {
+    o.c = vec3(.15, .02, .085);
+    o.glow = .12;
+  } else if (kind == 63) {
+    float r = length(o.p.xz);
+    o.c = mix(vec3(.24, .035, .12), vec3(.1, .014, .062), smoothstep(.4, 2.7, r));
+    o.glow = .12 + .3 * uWheel.y * (1. - uWheel.y);
+  } else {
+    o.c = vec3(.03, .01, .045);
+    o.glow = .2;
+  }
+  vec2 off = o.p.xz - uPointer.xz;
+  o.p.y += .12 * exp(-dot(off, off) * 2.5) * min(uPower, 1.) * float(turns);
+  return o;
+}
+
 /* Atomipedia: 118 tiles of cubes. Each one slumps when its element melts and drifts off when it boils. */
 Piece tableForm() {
   Piece o;
@@ -340,15 +451,18 @@ Piece form(int id) {
   if (id == 2) return plantForm();
   if (id == 3) return tableForm();
   if (id == 4) return neckForm();
+  if (id == 5) return zodiacForm();
   return orbitForm();
 }
 
 void main() {
   ivec2 cell = ivec2(gl_FragCoord.xy);
+  aCell = cell;
   aId = float(cell.y) * uGrid.x + float(cell.x);
   aSeed = texelFetch(uSeeds, cell, 0);
   aPlant = texelFetch(uPlants, cell, 0);
   aNeck = texelFetch(uNecks, cell, 0);
+  aWheel = texelFetch(uWheels, cell, 0);
   aBody = texelFetch(uParts, cell, 0);
   aTile = texelFetch(uTiles, cell, 0);
   Piece o = form(uFrom);
@@ -375,10 +489,10 @@ void main() {
   }
 
   // Pointer wake: loose pieces lift off the disk around the cursor.
-  if (uFrom == 0 || uFrom == 5) {
+  if (uFrom == 0 || uFrom == 6) {
     vec3 away = o.p - uPointer;
     float near = exp(-dot(away, away) * 1.5) * uPower * (1. - uMix);
-    if (uFrom == 5) near *= .3;
+    if (uFrom == 6) near *= .3;
     o.p.y += near * (.1 + 1.3 * aSeed.z * aSeed.z);
     o.q = qmul(turn(normalize(aSeed.xyz - .4999), near * 3. * aSeed.w), o.q);
     o.glow *= 1. + near * .8;

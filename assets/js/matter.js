@@ -1,11 +1,12 @@
 /*
- * matter.js: one body of roughly 40,000 solid blocks that takes six forms.
+ * matter.js: one body of roughly 40,000 solid blocks that takes seven forms.
  *
  *   DISK    accretion disk around a black hole, lensed per vertex
  *   ROUTE   a live latency landscape, 12 network hops deep
  *   PLANT   the lettuce of TilikTunas, growing under a slider next to its marker
  *   TABLE   the periodic table of Atomipedia, melting and boiling with a slider
  *   NECK    the guitar neck of Strumdante, waiting for a strum
+ *   ZODIAC  the wheel of Zodicub, with the animal of the sign at its front
  *   ORBITS  one body per public repository, circling the same black hole
  *
  * Every form is computed in the vertex shader, so any two can be blended at any
@@ -15,9 +16,10 @@ import * as T from "../vendor/three.min.js";
 import { ELEMENTS, CATEGORIES, LETTERS, stateAt } from "./elements.js";
 import { Plant, plantTargets } from "./plant.js";
 import { Neck, neckTargets } from "./neck.js";
+import { Zodiac, zodiacTargets } from "./zodiac.js";
 import { SOLVE_FRAG, VERT, FRAG, QUAD_VERT, RING_FRAG, DOWN_FRAG, UP_FRAG, FINAL_FRAG } from "./shaders.js";
 
-export const FORM = { DISK: 0, ROUTE: 1, PLANT: 2, TABLE: 3, NECK: 4, ORBITS: 5 };
+export const FORM = { DISK: 0, ROUTE: 1, PLANT: 2, TABLE: 3, NECK: 4, ZODIAC: 5, ORBITS: 6 };
 export const HOPS = 12;
 
 const ROUTE_W = 17;
@@ -269,6 +271,7 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
   for (let i = 0; i < seeds.length; i++) seeds[i] = random();
   const leaves = plantTargets(count, cols, rows, random);
   const frets = neckTargets(count, cols, rows, random);
+  const wheel = zodiacTargets(count, cols, rows, random);
   const orbits = orbitTargets(count, bodies, random);
   const table = (data) => {
     const texture = new T.DataTexture(data, cols, rows, T.RGBAFormat, T.FloatType);
@@ -281,6 +284,7 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
   const elements = new Elements();
   const plant = new Plant();
   const neck = new Neck();
+  const zodiac = new Zodiac({ cols, rows, slots: wheel.slots, small, still });
   const tiles = tableTargets(count, cols, rows, elements.places);
   const bodyCount = Math.max(1, bodies.length);
   const bodyData = new Float32Array(bodyCount * 3 * 4);
@@ -302,6 +306,10 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     uFingers: { value: neck.fingers },
     uStrings: { value: neck.strings },
     uNeck: { value: new T.Vector2(frets.cell, 0) },
+    uCubFrom: { value: zodiac.from.texture },
+    uCubTo: { value: zodiac.to.texture },
+    uWheel: { value: new T.Vector4() },
+    uWheelCells: { value: new T.Vector3(0.05, 0.05, wheel.cell) },
     uBodies: { value: bodyTexture },
     uBodyCell: { value: orbits.cell },
     uOrbitScale: { value: ORBIT_SCALE },
@@ -315,6 +323,7 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     uSeeds: { value: table(seeds) },
     uPlants: { value: table(leaves.out) },
     uNecks: { value: table(frets.out) },
+    uWheels: { value: table(wheel.out) },
     uParts: { value: table(orbits.out) },
     uTiles: { value: table(tiles.out) },
     uElements: { value: elements.texture },
@@ -506,7 +515,7 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     ray.setFromCamera({ x: pointer.x, y: pointer.y }, camera);
     const form = currentForm();
     if (form === FORM.PLANT) plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(tmp).negate(), look.set(0, 0.8, 0));
-    else plane.set(tmp.set(0, 1, 0), form === FORM.ROUTE ? -0.35 : form === FORM.TABLE ? -TILE_H : form === FORM.NECK ? -0.17 : 0);
+    else plane.set(tmp.set(0, 1, 0), form === FORM.ROUTE ? -0.35 : form === FORM.TABLE ? -TILE_H : form === FORM.NECK ? -0.17 : form === FORM.ZODIAC ? -0.05 : 0);
     return ray.ray.intersectPlane(plane, hit);
   }
 
@@ -584,6 +593,13 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     if (a.form === FORM.PLANT || b.form === FORM.PLANT) plant.update(dt, still);
     if ((a.form === FORM.NECK || b.form === FORM.NECK) && !paused) neck.update(dt, still);
     uniforms.uNeck.value.y = neck.beat;
+    if (a.form === FORM.ZODIAC || b.form === FORM.ZODIAC) {
+      if (!paused) zodiac.update(dt, still);
+      uniforms.uCubFrom.value = zodiac.from.texture;
+      uniforms.uCubTo.value = zodiac.to.texture;
+      uniforms.uWheelCells.value.set(zodiac.from.cell, zodiac.to.cell, wheel.cell);
+      uniforms.uWheel.value.set(zodiac.angle, zodiac.mix, ...zodiac.bounce);
+    }
 
     const holeSize = (s) => (s.form === FORM.DISK ? 1 : s.form === FORM.ORBITS ? ORBIT_SCALE : 0);
     const size = lerp(holeSize(a), holeSize(b), ease(clamp(holeSize(b) > holeSize(a) ? t * 1.6 - 0.6 : t * 1.8, 0, 1)));
@@ -681,6 +697,7 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     elements,
     plant,
     neck,
+    zodiac,
     bodies,
     on(name, fn) { listeners[name].push(fn); return api; },
     start() {
@@ -728,6 +745,21 @@ export function createMatter({ canvas, stages, bodies = [], still = false, start
     /* The string under the pointer on the guitar neck, or null. */
     stringAtPointer() {
       return currentForm() === FORM.NECK && castPointer() ? neck.at(hit.x, hit.z) : null;
+    },
+    /* On the wheel: the sign of a plate, "animal", or null. */
+    signAtPointer() {
+      if (currentForm() !== FORM.ZODIAC) return null;
+      const at = project(look.set(0, 1.9, 0.5), {});
+      const px = (pointer.x * 0.5 + 0.5) * width, py = (0.5 - pointer.y * 0.5) * height;
+      if (Math.hypot(px - at.x, (py - at.y) * 1.1) < 1.75 * at.scale) return "animal";
+      const sign = castPointer() ? zodiac.at(hit.x, hit.z) : -1;
+      return sign < 0 ? null : sign;
+    },
+    choose(sign) {
+      const ready = zodiac.choose(sign);
+      if (paused) ready.then(() => { zodiac.update(1, true); invalidate(); });
+      invalidate();
+      return ready;
     },
     grow(day) { plant.grow(day); invalidate(); },
     strum() { neck.strum(paused); if (paused) neck.update(1, true); invalidate(); },

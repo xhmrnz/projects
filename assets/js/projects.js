@@ -1,4 +1,5 @@
 import { createMatter, layoutBodies, FORM, HOPS } from "./matter.js";
+import { SIGNS } from "./zodiac.js";
 import { ELEMENTS } from "./elements.js";
 import { loadRepositories, prefersStill, wirePointer, wireMotion, showTag } from "./shared.js";
 
@@ -35,6 +36,11 @@ const STAGES = [
     portrait: { distance: 27, pitch: 0.95, yaw: 0, x: -3.7, shiftX: 0, shiftY: -0.3, fit: 0 },
   },
   {
+    form: FORM.ZODIAC, tint: [0.016, 0.003, 0.012],
+    frame: { distance: 24.5, pitch: 0.5, yaw: 0, y: 1.1, shiftX: 0.12, shiftY: -0.27, fit: 0.35, reach: 0.5 },
+    portrait: { distance: 44, pitch: 0.6, yaw: 0, shiftX: 0, shiftY: -0.24, fit: 0 },
+  },
+  {
     form: FORM.ORBITS, tint: [0.016, 0.005, 0.001],
     frame: { distance: 34, pitch: 0.42, yaw: 0.4, roll: -0.08, shiftX: 0.44, shiftY: 0.04, fit: 0.2 },
     portrait: { distance: 58, pitch: 0.6, shiftX: 0, shiftY: 0.24, fit: 0 },
@@ -49,7 +55,7 @@ const matter = createMatter({ canvas: $("matter"), stages: STAGES, bodies: layou
 if (matter) {
   window.matter = matter;
   document.documentElement.classList.add("has-matter");
-  for (const id of ["readout", "growth", "heat", "chords"]) $(id).hidden = false;
+  for (const id of ["readout", "growth", "heat", "chords", "signs"]) $(id).hidden = false;
 
   const readScroll = () => {
     const vh = innerHeight;
@@ -127,6 +133,18 @@ if (matter) {
   showChord();
   let lastString = -1;
 
+  // The wheel turns to the next sign on its own, until someone picks one.
+  let browsing = !still, sinceTurn = 0;
+  const { zodiac } = matter;
+  const showSign = (sign) => {
+    $("sign-value").textContent = SIGNS[sign].name;
+    $("sign-state").textContent = sign === zodiac.today ? `${SIGNS[sign].dates}, Sun is here now` : SIGNS[sign].dates;
+  };
+  const choose = (sign) => { sinceTurn = 0; matter.choose(sign); showSign(zodiac.sign); };
+  const pick = (sign) => { browsing = false; choose(sign); };
+  $("turn").addEventListener("click", () => pick(zodiac.sign + 1));
+  choose(zodiac.today);
+
   let mouse = null;
   wirePointer(matter, {
     onMove: (e, free) => { mouse = free && e.pointerType === "mouse" ? { x: e.clientX, y: e.clientY } : null; },
@@ -134,6 +152,11 @@ if (matter) {
       const hop = matter.hopAtPointer();
       if (hop >= 0) jam(hop);
       else if (matter.stringAtPointer()) strum();
+      else if (matter.form === FORM.ZODIAC) {
+        const sign = matter.signAtPointer();
+        if (sign === "animal") zodiac.jump();
+        else if (sign !== null) pick(sign);
+      }
       else if (matter.form === FORM.ORBITS && matter.hovered >= 0) location.href = `repositories.html#${encodeURIComponent(repositories[matter.hovered].name)}`;
     },
   });
@@ -179,13 +202,18 @@ if (matter) {
       if (string && string.string !== lastString && lastString >= 0 && !matter.paused) matter.neck.pluck(string.string);
       lastString = string ? string.string : -1;
       if (string) { showTag(tag, mouse.x, mouse.y, string.name, string.how); over = "string"; }
+    } else if (now === FORM.ZODIAC) {
+      if (browsing && !matter.paused && (sinceTurn += dt) > 6.5) choose(zodiac.sign + 1);
+      const sign = mouse ? matter.signAtPointer() : null;
+      if (sign === "animal") over = "animal";
+      else if (sign !== null) { showTag(tag, mouse.x, mouse.y, SIGNS[sign].name, SIGNS[sign].dates); over = "sign"; }
     } else if (now === FORM.ORBITS && matter.hovered >= 0) {
       const repo = repositories[matter.hovered];
       matter.project(matter.bodies[matter.hovered].position, place);
       showTag(tag, place.x, place.y, repo.name, repo.language, Math.round(matter.bodies[matter.hovered].radius * place.scale * 1.35 + 14));
       over = "repo";
     }
-    if (!over) tag.hidden = true;
+    if (!over || over === "animal") tag.hidden = true;
     document.documentElement.classList.toggle("can-click", Boolean(over) && over !== "element");
   });
 

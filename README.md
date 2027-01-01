@@ -13,6 +13,8 @@ No build step. Push to `main` and GitHub Pages serves the files as they are.
 | `assets/data/repositories.json` | Saved copy, used when the GitHub API is unavailable or rate limited. |
 | `assets/vendor/three.min.js` | three.js r188, tree-shaken with esbuild. |
 | `tiliktunas/`, `strumdante/`, `pingcardia/`, `atomipedia/`, `crowbux/` | Built web apps, copied here by the `Publish website` workflow of each app. Change them in their own repository. |
+| `zodicub/` | Built web app, copied here by hand from [xhmrnz/zodicub](https://github.com/xhmrnz/zodicub). |
+| `assets/data/zodicub/` | The twelve animals as blocks, made by `scripts/blocks.mjs` in xhmrnz/zodicub. One file is fetched when its sign comes up. |
 
 ## Run locally
 
@@ -28,4 +30,4 @@ python -m http.server 8000
 
 Without WebGL the pages stay fully usable, and with "reduce motion" enabled the scene is a still image.
 
-Fonts: Hubot Sans and Mona Sans (SIL Open Font License). three.js: MIT.
+Fonts: Hubot Sans and Mona Sans (SIL Open Font License). three.js: MIT. Star positions: d3-celestial (BSD-3, `assets/data/zodicub/LICENSE-d3-celestial.txt`).

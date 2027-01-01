@@ -50,6 +50,7 @@
               <li><a href="#tiliktunas" data-accent="#7fd32c"><b>TilikTunas</b><span>Plant growth journal</span></a></li>
               <li><a href="#atomipedia" data-accent="#2fe0bd"><b>Atomipedia</b><span>Interactive periodic table</span></a></li>
               <li><a href="#strumdante" data-accent="#ffb02e"><b>Strumdante</b><span>Karaoke for guitar chords</span></a></li>
+              <li><a href="#zodicub" data-accent="#ff5f8f"><b>Zodicub</b><span>Zodiac animals in 3D</span></a></li>
             </ol>
           </div>
         </div>
@@ -140,11 +141,32 @@
         </div>
       </section>
 
+      <section class="act zodicub" id="zodicub" data-act aria-labelledby="zodicub-title">
+        <div class="stage-inner">
+          <div class="work panel">
+            <h2 id="zodicub-title" data-stretch>Zodicub</h2>
+            <p class="lead">Every sign keeps a small animal.</p>
+            <p>Type your birth date to meet yours, scroll through its tale, and watch it turn into its real constellation. Told in Indonesian.</p>
+            <p class="facts">TypeScript, Next.js, React, Three.js</p>
+            <div class="actions">
+              <a class="button" href="zodicub/" target="_blank" rel="noopener">Open Zodicub</a>
+              <a class="link" href="https://github.com/xhmrnz/zodicub" target="_blank" rel="noopener">Source code</a>
+            </div>
+          </div>
+          <div class="readout panel" id="signs" hidden>
+            <p class="readout-value"><output id="sign-value">Aries</output></p>
+            <p class="readout-state" id="sign-state"></p>
+            <button class="button ghost" type="button" id="turn">Next sign</button>
+            <p class="note">Real star positions on twelve plates. Pick any plate to call its animal, and click the animal to make it hop.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="act archive" id="archive" data-act aria-labelledby="archive-title">
         <div class="stage-inner">
           <div class="work panel">
             <h2 id="archive-title">Everything else is still in orbit.</h2>
-            <p><span id="repo-count">32</span> public repositories. The latest push sits closest to the centre.</p>
+            <p><span id="repo-count">33</span> public repositories. The latest push sits closest to the centre.</p>
             <div class="actions">
               <a class="button" href="repositories.html" id="open-archive">Browse repositories</a>
             </div>

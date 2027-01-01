@@ -39,6 +39,7 @@ const PREVIEWS = {
   crowbux: [1100, 739, "Crowbux storefront"],
   tiliktunas: [1100, 739, "TilikTunas measuring a plant with a 5 cm marker"],
   strumdante: [1100, 739, "Strumdante showing the C chord on a 3D guitar neck"],
+  zodicub: [1100, 739, "Zodicub showing the zodiac wheel with a small sea goat in the middle"],
   atomipedia: [1100, 739, "Atomipedia showing the periodic table with all 118 elements"],
   "Flutter-class-intro": [1100, 626, "Three wireframe screens from the Flutter class"],
   "ADS-RecyclerView": [261, 434, "Card grid running on an Android phone"],
