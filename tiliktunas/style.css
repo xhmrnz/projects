@@ -93,6 +93,20 @@ dialog{max-height:94vh}#applyCrop{width:100%;margin-top:14px}
 .verdict svg{width:17px;height:17px}
 .verdict.low{background:var(--warn,#fff3d7);color:var(--warn-text,#6d4200)}
 .also{margin-top:14px}
+#favorites{padding:12px 14px;min-height:46px;font-size:15px}
+#favorites[aria-pressed=true]{background:var(--tint,#e6f3e6);color:var(--green);border-color:var(--strong-line,#97b79a)}
+#favorites[aria-pressed=true] svg{fill:currentColor}
+#toolsBack{width:max-content;margin-bottom:14px;font-size:14px;color:var(--green)}
+#toolsBack svg{transform:rotate(180deg)}
+#toolsBack[hidden]{display:none}
+#tools h2{font-size:20px;margin:26px 0 14px}
+#tools h2:first-child{margin-top:20px}
+#tools .note{margin-top:14px}
+@media(max-width:760px){
+ .libraryTools #search{flex:1 1 100%}
+ .libraryTools #filter{flex:1}
+ .stage.spatial:not(.photo) #caption{bottom:0}
+}
 .stored{font-size:13px;text-align:center;margin-top:12px}
 .more{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
 .more>summary{font-weight:700;font-size:14px;padding:12px 0;cursor:pointer;color:var(--accent-text,#225737)}
@@ -166,9 +180,8 @@ dialog{max-height:94vh}#applyCrop{width:100%;margin-top:14px}
 }
 
 /* Segmentation workspace */
-.stage.photo #demoSegment,.stage.spatial #demoSegment{display:none}
-#demoSegment,.segmentAction{background:var(--action,#e1f6cf);color:var(--accent-text,#155e3e);border-color:var(--strong-line,#c8e7c0)}
-#demoSegment:hover,.segmentAction:hover{background:var(--hover,#cff2b1)}
+.segmentAction{background:var(--action,#e1f6cf);color:var(--accent-text,#155e3e);border-color:var(--strong-line,#c8e7c0)}
+.segmentAction:hover{background:var(--hover,#cff2b1)}
 .segmentAction{margin-top:14px}
 .segmentAction+.actions{margin-top:10px}
 .segSaved{background:var(--soft,#f1f7ef);color:var(--detail,#29553d);border-radius:12px;margin-top:14px;padding:12px;font-size:14px}
@@ -269,12 +282,8 @@ dialog{max-height:94vh}#applyCrop{width:100%;margin-top:14px}
 }
 
 /* Physical calibration and interactive ruler */
-.exampleHeading,.analysisButtons,.segSwitch,.calMethods,.scaleEntry,.scaleEntry>div,.refHeading,.meterTools{display:flex;align-items:center;gap:10px}
-.exampleHeading,.refHeading,.scaleEntry{justify-content:space-between}
-.exampleHeading{margin-bottom:14px}
-.exampleHeading h2{margin:0!important}
-#demoMeasure{border:0;background:transparent;color:var(--green);padding:9px 5px;font-size:14px}
-#demoMeasure:hover{text-decoration:underline}
+.analysisButtons,.segSwitch,.calMethods,.scaleEntry,.scaleEntry>div,.refHeading,.meterTools{display:flex;align-items:center;gap:10px}
+.refHeading,.scaleEntry{justify-content:space-between}
 .analysisButtons{align-items:stretch;margin-top:14px}
 .analysisButtons button{font-size:14px;line-height:1.3;margin:0;padding:10px 6px}
 .analysisButtons .segmentAction:first-child{background:var(--surface);border-color:var(--line)}
@@ -326,13 +335,10 @@ dialog{max-height:94vh}#applyCrop{width:100%;margin-top:14px}
  .meterTools{justify-content:center}
  #meterPrompt{width:100%;text-align:center;margin:3px 0 0}
  .meterTools button:not(#clearPoints){flex:auto}
- .exampleHeading{gap:5px}
- .exampleHeading #demoMeasure{text-align:right;justify-content:flex-end}
- #examples .exampleHeading h2{font-size:19px}
+ #examples h2{font-size:19px}
 }
 @media(max-width:490px){
- .exampleHeading{align-items:flex-start;flex-direction:column;gap:2px}
- #demoMeasure{padding-left:0}
+
  .analysisButtons button{font-size:13px;gap:5px}
 }
 @media(max-width:370px){

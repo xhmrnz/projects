@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TilikTunas · Pemindai tanaman</title>
+<title>TilikTunas · Kenali tanaman</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2214%22%20fill%3D%22%2310583d%22%2F%3E%3Cpath%20d%3D%22M9%2018v-4a5%205%200%200%201%205-5h4m21%2021v4a5%205%200%200%201-5%205h-4%22%20fill%3D%22none%22%20stroke%3D%22%23f3ffe6%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%2034c0-7%201-11%207-16m-7%2013-5-6%22%20fill%3D%22none%22%20stroke%3D%22%23daff9a%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M23%2025c-1-9%205-13%2014-13%200%209-5%2014-14%2013Z%22%20fill%3D%22%23d9fc81%22%2F%3E%3Cpath%20d%3D%22M23%2030C14%2031%2011%2026%2011%2020c8-1%2013%203%2012%2010Z%22%20fill%3D%22%2387dca3%22%2F%3E%3C%2Fsvg%3E"><meta name="theme-color" content="#10583d">
-<script src="preferences.js?v=1.4.0"></script>
-<link rel="stylesheet" href="style.css?v=1.4.0"><link rel="stylesheet" href="garden.css?v=1.4.0"><link rel="stylesheet" href="growth.css?v=1.4.0"><link rel="stylesheet" href="timeline.css?v=1.4.0"><link rel="stylesheet" href="weights.css?v=1.4.0"><link rel="stylesheet" href="model.css?v=1.4.0"><link rel="stylesheet" href="scan-estimate.css?v=1.4.0"><link rel="stylesheet" href="forecast.css?v=1.4.0"><link rel="stylesheet" href="appearance.css?v=1.4.0"><meta name="description" content="Pemindai dan jurnal tanaman di browser. Ukur luas daun dari foto, pantau pertumbuhan, dan perkirakan panen.">
+<script src="preferences.js?v=1.5.0"></script>
+<link rel="stylesheet" href="style.css?v=1.5.0"><link rel="stylesheet" href="garden.css?v=1.5.0"><link rel="stylesheet" href="growth.css?v=1.5.0"><link rel="stylesheet" href="timeline.css?v=1.5.0"><link rel="stylesheet" href="weights.css?v=1.5.0"><link rel="stylesheet" href="model.css?v=1.5.0"><link rel="stylesheet" href="scan-estimate.css?v=1.5.0"><link rel="stylesheet" href="forecast.css?v=1.5.0"><link rel="stylesheet" href="appearance.css?v=1.5.0"><meta name="description" content="Pemindai dan jurnal tanaman di browser. Ukur luas daun dari foto, pantau pertumbuhan, dan perkirakan panen.">
 <link rel="canonical" href="https://projects.xhmrnz.me/tiliktunas/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://projects.xhmrnz.me/tiliktunas/">
-<meta property="og:title" content="TilikTunas · Pemindai tanaman"><meta property="og:description" content="Pemindai dan jurnal tanaman di browser. Ukur luas daun dari foto, pantau pertumbuhan, dan perkirakan panen.">
+<meta property="og:title" content="TilikTunas · Kenali tanaman"><meta property="og:description" content="Pemindai dan jurnal tanaman di browser. Ukur luas daun dari foto, pantau pertumbuhan, dan perkirakan panen.">
 </head>
 <body><script>window.tilikWeb=true;window.tilikPlantKey="2b10nQthdJ9JGOE6lUYSh5adQ"</script>
 <button class="skip" id="skipMain" data-en="Skip to content">Langsung ke isi</button>
 <header><div class="wrap top">
 <a class="brand" href="#scan" aria-label="TilikTunas · Pemindai" data-en-aria-label="TilikTunas · Scanner"><svg aria-hidden="true" width="43" height="43" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#10583d"/><path d="M9 18v-4a5 5 0 0 1 5-5h4m21 21v4a5 5 0 0 1-5 5h-4" fill="none" stroke="#f3ffe6" stroke-width="2.5" stroke-linecap="round"/><path d="M23 34c0-7 1-11 7-16m-7 13-5-6" fill="none" stroke="#daff9a" stroke-width="2.8" stroke-linecap="round"/><path d="M23 25c-1-9 5-13 14-13 0 9-5 14-14 13Z" fill="#d9fc81"/><path d="M23 30C14 31 11 26 11 20c8-1 13 3 12 10Z" fill="#87dca3"/></svg><span>Tilik<b>Tunas</b></span></a>
-<nav aria-label="Menu utama" data-en-aria-label="Main menu"><a href="#scan" data-i="ScanLine" data-en="Scanner">Pemindai</a><a href="#garden" data-i="Sprout" data-en="Garden">Kebun</a><a href="#history" data-i="History" data-en="History">Riwayat</a><a href="#saved" data-i="Bookmark" data-en="Favorites">Favorit</a><a href="#validation" data-i="Grid2X2" data-en="Validation">Validasi</a></nav>
+<nav aria-label="Menu utama" data-en-aria-label="Main menu"><a href="#scan" data-i="ScanLine" data-en="Identify">Kenali</a><a href="#garden" data-i="Sprout" data-en="Garden">Kebun</a><a href="#history" data-i="History" data-en="History">Riwayat</a></nav>
 <div class="preferences">
  <label class="pref language">
   <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
@@ -37,6 +37,7 @@
  <button class="help" id="guide" data-i="CircleHelp" aria-label="Panduan" data-en-aria-label="Guide" title="Panduan" data-en-title="Guide"><span data-en="Guide">Panduan</span></button>
 </div></div></header>
 <main class="wrap" id="mainContent" tabindex="-1">
+<a id="toolsBack" href="#tools" hidden data-i="ArrowRight" data-en="Advanced tools">Alat lanjutan</a>
 <div class="heading"><div><h1 id="title"></h1><p id="intro"></p></div>
 <button id="mode" hidden aria-haspopup="dialog"></button>
 <button id="gardenAdd" hidden class="primary" data-i="Sprout" data-en="Add plant">Tambah tanaman</button></div>
@@ -48,16 +49,30 @@
 <video muted playsinline autoplay hidden></video><div id="cloud" hidden></div>
 <div class="target"><i></i><i></i><i></i><i></i><span></span></div>
 <div class="stageTop"><div id="tag"><em></em><span data-en="Preview">Pratinjau</span></div><button id="expand" title="Perbesar tampilan" data-en-title="Expand view" aria-label="Perbesar tampilan" data-en-aria-label="Expand view" data-i="Maximize2"></button></div>
-<div class="stageBottom"><div class="views"><button id="depth" data-i="Box" data-en="3D view">Visual 3D</button><button id="demoSegment" data-i="ScanSearch" data-en="Segmentation">Segmentasi</button><button id="highlight" data-i="Leaf" aria-pressed="false" hidden data-en="Highlight green">Sorot hijau</button></div><small id="caption">Monstera deliciosa</small></div>
+<div class="stageBottom"><div class="views"><button id="depth" data-i="Box" data-en="3D view">Visual 3D</button><button id="highlight" data-i="Leaf" aria-pressed="false" hidden data-en="Highlight green">Sorot hijau</button></div><small id="caption">Monstera deliciosa</small></div>
 </section>
 <aside id="panel"></aside>
 </div>
-<section id="examples"><div class="exampleHeading"><h2 data-en="Try a sample">Coba dengan contoh</h2><button id="demoMeasure" data-i="Focus" data-en="Measurement demo">Simulasi pengukuran</button></div><div id="choices"></div></section>
-<section id="discover" aria-label="Simulasi kebun" data-en-aria-label="Garden demos">
- <a href="#forecast/demo"><span data-i="Sprout"></span><span><b data-en="Harvest forecast">Proyeksi panen</b><small data-en="Set a canopy area target using six lettuce photos.">Coba target luas pada enam foto selada.</small></span><span data-i="ArrowRight"></span></a>
- <a href="#model/demo"><span data-i="Grid2X2"></span><span><b data-en="Weight estimate">Estimasi berat</b><small data-en="Compare predictions with sample weights.">Bandingkan model dengan timbangan simulasi.</small></span><span data-i="ArrowRight"></span></a>
+<section id="examples"><h2 data-en="Try a sample">Coba dengan contoh</h2><div id="choices"></div></section>
+<section id="discover" class="linkCards" aria-label="Alat lanjutan" data-en-aria-label="Advanced tools">
+ <a href="#tools"><span data-i="SlidersHorizontal"></span><span><b data-en="Advanced tools">Alat lanjutan</b><small data-en="Measure plants, check accuracy, and estimate weight.">Ukur tanaman, periksa ketelitian, dan perkirakan berat.</small></span><span data-i="ArrowRight"></span></a>
 </section>
 </div>
+<section id="tools" hidden aria-labelledby="title">
+ <h2 data-en="Photo analysis">Analisis foto</h2>
+ <div class="linkCards">
+  <button id="demoMeasure"><span data-i="Focus"></span><span><b data-en="Measure in cm">Ukur dalam cm</b><small data-en="See a demo with a 5 cm reference beside the plant.">Lihat simulasi dengan acuan 5 cm di samping tanaman.</small></span><span data-i="ArrowRight"></span></button>
+  <button id="demoSegment"><span data-i="ScanSearch"></span><span><b data-en="Separate from background">Pisahkan dari latar</b><small data-en="Segmentation selects the green area and its colors.">Segmentasi memilih area hijau dan menghitung warnanya.</small></span><span data-i="ArrowRight"></span></button>
+  <a href="#validation"><span data-i="Check"></span><span><b data-en="Check measurements">Validasi ukuran</b><small data-en="Compare photo measurements with a real ruler.">Bandingkan ukuran dari foto dengan penggaris asli.</small></span><span data-i="ArrowRight"></span></a>
+ </div>
+ <p class="note" data-en="To analyze your own photo, open it in History and select Measure plant and more details.">Untuk foto sendiri, buka hasilnya di Riwayat lalu pilih Ukur tanaman dan detail lain.</p>
+ <h2 data-en="Weight and harvest">Berat dan panen</h2>
+ <div class="linkCards">
+  <a href="#dataset"><span data-i="Grid2X2"></span><span><b data-en="Weight dataset">Dataset berat</b><small data-en="Review photo and weight pairs, then export a CSV.">Tinjau pasangan foto dan berat, lalu unduh CSV.</small></span><span data-i="ArrowRight"></span></a>
+  <a href="#model"><span data-i="Leaf"></span><span><b data-en="Weight estimate">Estimasi berat</b><small data-en="Train a simple model from your own records.">Latih model sederhana dari catatanmu sendiri.</small></span><span data-i="ArrowRight"></span></a>
+  <a href="#forecast/demo"><span data-i="Sprout"></span><span><b data-en="Harvest forecast">Proyeksi panen</b><small data-en="Try an area target on six lettuce photos.">Coba target luas pada enam foto selada.</small></span><span data-i="ArrowRight"></span></a>
+ </div>
+</section>
 <section id="segmenter" hidden aria-labelledby="segTitle">
  <div class="segHeading">
   <button id="segBack" aria-label="Kembali ke foto" data-en-aria-label="Back to photo" title="Kembali ke foto" data-en-title="Back to photo" data-i="ArrowRight"></button>
@@ -163,6 +178,7 @@
 <div class="libraryTools">
  <input type="search" id="search" placeholder="Cari tanaman" data-en-placeholder="Search plants" aria-label="Cari nama atau famili" data-en-aria-label="Search by name or family">
  <select id="filter" aria-label="Saring sumber" data-en-aria-label="Filter by source"><option value="" data-en="All sources">Semua sumber</option><option value="Contoh" data-en="Example">Contoh</option><option value="Lokal" data-en="Local">Lokal</option><option>Pl@ntNet</option></select>
+ <button id="favorites" aria-pressed="false" data-i="Bookmark" data-en="Favorites">Favorit</button>
  <div class="transfer"><button id="importHistory" data-i="Upload" data-en="Import">Impor</button><button id="exportHistory" data-i="Upload" data-en="Export">Ekspor</button></div>
 </div>
 <div id="storageWarning" hidden></div>
@@ -216,7 +232,6 @@
    <input type="search" id="gardenSearch" autocomplete="off" placeholder="Cari tanaman atau lokasi" data-en-placeholder="Search by plant or location" aria-label="Cari tanaman atau lokasi" data-en-aria-label="Search by plant or location">
    <select id="gardenFilter" aria-label="Saring jadwal perawatan" data-en-aria-label="Filter by care schedule"><option value="" data-en="All plants">Semua tanaman</option><option value="due" data-en="Care due">Perlu perawatan</option><option value="harvest" data-en="Harvested">Sudah dipanen</option></select>
    <div class="gardenBackup">
-    <button id="gardenDataset" data-i="Grid2X2" data-en="Weight dataset">Dataset berat</button>
     <button id="gardenImport" data-i="Upload" data-en="Import garden">Impor kebun</button>
     <button id="gardenExport" data-i="Upload" data-en="Export garden">Ekspor kebun</button>
    </div>
@@ -241,5 +256,5 @@
 <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
 <dialog aria-labelledby="dialog-title"><button class="close" data-i="X" aria-label="Tutup" data-en-aria-label="Close"></button><div id="details"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="interface.js?v=1.4.0"></script>
-<script src="icons.js?v=1.4.0"></script><script src="cloud.js?v=1.4.0"></script><script src="plant-names.js?v=1.4.0"></script><script src="names-core.js?v=1.4.0"></script><script src="plantnet-core.js?v=1.4.0"></script><script src="crop.js?v=1.4.0"></script><script src="history.js?v=1.4.0"></script><script src="library.js?v=1.4.0"></script><script src="measure-core.js?v=1.4.0"></script><script src="measure.js?v=1.4.0"></script><script src="segment.js?v=1.4.0"></script><script src="validation-core.js?v=1.4.0"></script><script src="validation.js?v=1.4.0"></script><script src="garden-store.js?v=1.4.0"></script><script src="garden-days.js?v=1.4.0"></script><script src="growth.js?v=1.4.0"></script><script src="sequence.js?v=1.4.0"></script><script src="timeline-video.js?v=1.4.0"></script><script src="timeline.js?v=1.4.0"></script><script src="dataset-core.js?v=1.4.0"></script><script src="dataset-view.js?v=1.4.0"></script><script src="model-core.js?v=1.4.0"></script><script src="model-data.js?v=1.4.0"></script><script src="model-view.js?v=1.4.0"></script><script src="scan-estimate.js?v=1.4.0"></script><script src="forecast-core.js?v=1.4.0"></script><script src="forecast-view.js?v=1.4.0"></script><script src="weights.js?v=1.4.0"></script><script src="garden.js?v=1.4.0"></script><script src="app.js?v=1.4.0"></script></body></html>
+<script src="interface.js?v=1.5.0"></script>
+<script src="icons.js?v=1.5.0"></script><script src="shape.js?v=1.5.0"></script><script src="cloud.js?v=1.5.0"></script><script src="plant-names.js?v=1.5.0"></script><script src="names-core.js?v=1.5.0"></script><script src="plantnet-core.js?v=1.5.0"></script><script src="crop.js?v=1.5.0"></script><script src="history.js?v=1.5.0"></script><script src="library.js?v=1.5.0"></script><script src="measure-core.js?v=1.5.0"></script><script src="measure.js?v=1.5.0"></script><script src="segment.js?v=1.5.0"></script><script src="validation-core.js?v=1.5.0"></script><script src="validation.js?v=1.5.0"></script><script src="garden-store.js?v=1.5.0"></script><script src="garden-days.js?v=1.5.0"></script><script src="growth.js?v=1.5.0"></script><script src="sequence.js?v=1.5.0"></script><script src="timeline-video.js?v=1.5.0"></script><script src="timeline.js?v=1.5.0"></script><script src="dataset-core.js?v=1.5.0"></script><script src="dataset-view.js?v=1.5.0"></script><script src="model-core.js?v=1.5.0"></script><script src="model-data.js?v=1.5.0"></script><script src="model-view.js?v=1.5.0"></script><script src="scan-estimate.js?v=1.5.0"></script><script src="forecast-core.js?v=1.5.0"></script><script src="forecast-view.js?v=1.5.0"></script><script src="weights.js?v=1.5.0"></script><script src="garden.js?v=1.5.0"></script><script src="app.js?v=1.5.0"></script></body></html>

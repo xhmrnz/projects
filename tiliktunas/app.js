@@ -107,16 +107,16 @@ on('guide',()=>modal('<h2>'+tr('Cara memakai TilikTunas','How to use TilikTunas'
  '<h3>'+tr('Pilih satu tanaman','Choose one plant')+'</h3><p>'+tr('Ambil foto daun atau bunga yang tajam dalam cahaya alami. Hindari latar ramai. Kamera memerlukan HTTPS atau localhost.','Take a sharp photo of a leaf or flower in natural light. Avoid busy backgrounds. The camera requires HTTPS or localhost.')+'</p>'+
  '<h3>'+tr('Tinjau gambar','Review the image')+'</h3><p>'+tr('Potong foto untuk membuang latar yang mengganggu. Sorot hijau memperlihatkan warna yang ikut dihitung, termasuk latar. Warna saja tidak menentukan kesehatan tanaman.','Crop the photo to remove distractions. Highlight green shows which colors are counted, including the background. Color alone cannot determine plant health.')+'</p>'+
  '<p>'+tr('Segmentasi memilih area hijau secara lokal. Sesuaikan sensitivitas, periksa kontur, lalu unduh PNG transparan atau masker hitam putih. Luas dalam px² menghitung piksel terpilih pada resolusi analisis. Persentase tiap warna dihitung dari area itu.','Segmentation selects green areas on your device. Adjust sensitivity and check the outline, then download a transparent PNG or a black-and-white mask. Area in px² counts selected pixels at the analysis resolution. Each color percentage is a share of that area.')+'</p>'+
- '<p>'+tr('Visual 3D memakai kecerahan piksel untuk membuat efek kedalaman. Geser untuk memutar. Kedalaman ini hanya ilustrasi.','The 3D view uses pixel brightness to simulate depth. Drag to rotate. The depth is for illustration only.')+'</p>'+
+ '<p>'+tr('Visual 3D memperkirakan bentuk dari satu foto. Geser untuk memutar. Sisi yang tidak terlihat di foto hanya ilustrasi.','The 3D view estimates a shape from a single photo. Drag to rotate. Sides the photo does not show are for illustration only.')+'</p>'+
  '<h3>'+tr('Ukur tanaman','Measure a plant')+'</h3><p>'+tr('Pilih Ukur tanaman setelah mengunggah foto. Letakkan satu marker TilikTunas atau penggaris setinggi tajuk, lalu potret tegak lurus dari atas. Cetak marker pada skala 100% dan periksa panjang sisi hitam dengan penggaris. Masukkan panjang aktual. Tanpa marker, pilih Dua titik dan tandai kedua ujung acuan.','Select Measure plant after uploading a photo. Place one TilikTunas marker or a ruler at canopy height and take a photo from directly above. Print the marker at 100% scale and measure the side of the black square with a ruler. Enter its actual length. Without a marker, choose Two points and mark both ends of the reference.')+'</p>'+
  '<p>'+tr('Lebar dan panjang mengikuti sumbu marker atau sumbu foto untuk metode manual. Luas dihitung dari proyeksi area hijau pada bidang acuan. Untuk tinggi, gunakan Penggaris pada foto samping dengan acuan sebidang dari pangkal sampai pucuk.','Width and length follow the marker axes or, for manual calibration, the photo axes. Area is the projection of the green region onto the reference plane. For height, use the Ruler in a side view with the reference in the same plane as the plant from base to tip.')+'</p>'+
  '<a id="guideMarker" href="'+asset('Marker-TilikTunas.pdf')+'" download="Marker-TilikTunas.pdf">'+tr('Unduh marker TilikTunas 5 cm (PDF)','Download the 5 cm TilikTunas marker (PDF)')+'</a>'+
  '<h3>'+tr('Kenali tanaman','Identify a plant')+'</h3><p>'+modeText()+'</p>'+(web?'':'<p>'+tr('Saat kamu memilih identifikasi, foto dikirim ke Pl@ntNet. Nama ilmiah bisa diteruskan ke GBIF. Periksa kembali kandidat yang muncul.','When you request identification, your photo is sent to Pl@ntNet. The scientific name may be sent to GBIF. Review the suggested matches carefully.')+'</p>')+
- '<h3>'+tr('Validasi ukuran','Validate measurements')+'</h3><p>'+tr('Simpan analisis dalam cm. Di Validasi, buka foto dan masukkan hasil penggaris asli pada arah yang sama. Beri ID tanaman yang sama saat mengulang foto. Gunakan filter untuk membandingkan sudut dan ukuran yang sejenis. Unduh angka dalam CSV atau cadangkan seluruh riwayat lewat menu Riwayat.','Save your analysis in cm. In Validation, open a photo and enter the ruler measurement taken in the same direction. Use the same plant ID for repeated photos. Filter by angle and measurement type to compare similar observations. Download a CSV or back up all scans in History.')+'</p>'+
+ '<h3>'+tr('Validasi ukuran','Validate measurements')+'</h3><p>'+tr('Simpan analisis dalam cm. Di Alat lanjutan → Validasi ukuran, buka foto dan masukkan hasil penggaris asli pada arah yang sama. Beri ID tanaman yang sama saat mengulang foto. Gunakan filter untuk membandingkan sudut dan ukuran yang sejenis. Unduh angka dalam CSV atau cadangkan seluruh riwayat lewat menu Riwayat.','Save your analysis in cm. In Advanced tools → Check measurements, open a photo and enter the ruler measurement taken in the same direction. Use the same plant ID for repeated photos. Filter by angle and measurement type to compare similar observations. Download a CSV or back up all scans in History.')+'</p>'+
  '<h3>'+tr('Kebun digital','Your digital garden')+'</h3><p>'+tr('Tambah tanaman di Kebun, lalu tautkan foto dari Riwayat dengan tanggal pengamatan. Gunakan foto atas untuk lebar, panjang dan luas. Untuk tinggi, pilih foto samping dan tandai jarak pangkal ke pucuk. Jadwal penyiraman dan pemupukan akan ditampilkan di Kebun sesuai interval yang kamu isi.','Add a plant to Garden. Link photos from History and enter their observation dates. Use overhead photos for width, length, and area. For height, choose a side view and mark the distance from base to tip. Watering and feeding schedules appear in Garden based on the intervals you set.')+'</p>'+
  '<h3>'+tr('Perubahan dari foto','Track changes in photos')+'</h3><p>'+tr('Di profil tanaman, buka Timelapse untuk memutar dua foto atau lebih, atau pilih Bandingkan foto untuk meninjau dua tanggal dengan sudut yang sama. Pertahankan posisi kamera dan arah acuan. Grafik memberi tanda jika laju pertumbuhan terukur melambat. Periksa kembali foto dan kalibrasi sebelum mengambil kesimpulan.','In the plant profile, open Timelapse to play two or more photos, or select Compare photos to review two dates from the same angle. Keep the camera position and reference orientation consistent. The chart flags a slowdown in measured growth. Check the photos and calibration before drawing conclusions.')+'</p>'+
- '<h3>'+tr('Berat dan panen','Weight and harvest')+'</h3><p>'+tr('Di profil tanaman, pilih Catat berat. Masukkan hasil timbangan dalam gram dan pilih foto atas dari tanggal yang sama. Gunakan Panen akhir setelah panen terakhir untuk menghentikan pengingat. Tinjau data atau ekspor CSV lewat Kebun → Dataset berat.','In the plant profile, select Record weight. Enter the weight in grams and choose an overhead photo from the same day. Select Final harvest after the last harvest to stop reminders. Review data or export a CSV in Garden → Weight dataset.')+'</p>'+
- '<h3>'+tr('Estimasi berat','Weight estimate')+'</h3><p>'+tr('Buka Kebun → Dataset berat → Estimasi berat. Pilih satu spesies dan bagian tanaman yang sama dari sedikitnya lima tanaman berbeda. Pilih Latih model untuk menguji regresi linear. Gunakan luas foto atas yang terkalibrasi dalam rentang latih. Estimasi bersifat percobaan dan tidak masuk ke catatan timbangan.','Open Garden → Weight dataset → Weight estimate. Choose one species and the same plant part from at least five distinct plants. Select Train model to test linear regression. Use a calibrated overhead area within the training range. Estimates are experimental and kept separate from measured weights.')+'</p>'+
+ '<h3>'+tr('Berat dan panen','Weight and harvest')+'</h3><p>'+tr('Di profil tanaman, pilih Catat berat. Masukkan hasil timbangan dalam gram dan pilih foto atas dari tanggal yang sama. Gunakan Panen akhir setelah panen terakhir untuk menghentikan pengingat. Tinjau data atau ekspor CSV lewat Alat lanjutan → Dataset berat.','In the plant profile, select Record weight. Enter the weight in grams and choose an overhead photo from the same day. Select Final harvest after the last harvest to stop reminders. Review data or export a CSV in Advanced tools → Weight dataset.')+'</p>'+
+ '<h3>'+tr('Estimasi berat','Weight estimate')+'</h3><p>'+tr('Buka Alat lanjutan → Estimasi berat. Pilih satu spesies dan bagian tanaman yang sama dari sedikitnya lima tanaman berbeda. Pilih Latih model untuk menguji regresi linear. Gunakan luas foto atas yang terkalibrasi dalam rentang latih. Estimasi bersifat percobaan dan tidak masuk ke catatan timbangan.','Open Advanced tools → Weight estimate. Choose one species and the same plant part from at least five distinct plants. Select Train model to test linear regression. Use a calibrated overhead area within the training range. Estimates are experimental and kept separate from measured weights.')+'</p>'+
  '<h3>'+tr('Proyeksi panen','Harvest forecast')+'</h3><p>'+tr('Gunakan lima tanggal foto atas dengan metode kalibrasi yang sama. Di profil tanaman, tetapkan target luas atau berat. Proyeksi menunjukkan kapan target mungkin tercapai. Periksa ukuran dan kondisi sebenarnya sebelum panen.','Use overhead photos from five dates with the same calibration method. In the plant profile, set an area or weight target. The forecast shows when you might reach it. Check the actual size and condition of the plant before harvesting.')+'</p>'+
  '<h3>'+tr('Riwayat pribadi','Private history')+'</h3><p>'+tr('Hasil dan pratinjau kecil disimpan di browser ini. Buka Riwayat untuk mencari hasil, mengekspor cadangan atau mengimpor kembali file JSON. Simpan cadangan di tempat pribadi.','Results and thumbnails are stored in this browser. Open History to search results, export a backup, or import a JSON file. Keep backups in a private location.')+'</p>'+
  '<a href="https://my.plantnet.org/" rel="noopener" target="_blank">'+tr('Pl@ntNet · layanan identifikasi','Pl@ntNet · Identification service')+'</a>'+
@@ -138,7 +138,7 @@ function stop(){
  request?.abort();
  request=null;
  photoView();
- highlight.hidden=$('#demoSegment').hidden=$('#demoMeasure').hidden=true;
+ highlight.hidden=true;
  mask.width=mask.height=0;
  stage.classList.remove('live');
  stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});
@@ -161,7 +161,7 @@ on('depth',async()=>{
  cloud.hidden=false;
  stage.classList.add('spatial');
  caption.textContent=tr('Menyiapkan visual…','Preparing 3D view…');
- release=mountCloud(cloud,img,api.local,renderer=>{caption.textContent=renderer+tr(' · Geser untuk memutar',' · Drag to rotate')});
+ release=mountCloud(cloud,img,api.local,()=>{caption.textContent=tr('Geser untuk memutar','Drag to rotate')});
  depth.innerHTML=icons.Image+tr('Foto 2D','2D photo');
 });
 on('highlight',()=>{
@@ -190,7 +190,6 @@ function home(){
  stop();
  enlarge(false);
  stage.classList.remove('photo');
- $('#demoSegment').hidden=$('#demoMeasure').hidden=false;
  img.src=asset('plant.webp');
  img.alt=tr('Contoh tanaman Monstera','Sample Monstera plant');
  tag(tr('Pratinjau','Preview'),'Monstera deliciosa');
@@ -208,11 +207,17 @@ function home(){
  drop.ondragleave=()=>drop.classList.remove('over');
  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');read(e.dataTransfer.files[0])};
 }
-on('demoMeasure',()=>segmentation.open({
+// Demos use the scanner picture. Closing one leads back to the list of tools.
+function demo(config){
+ history.pushState(null,'','#scan');
+ route();
+ segmentation.open({...config,exit:()=>location.hash='#tools'});
+}
+on('demoMeasure',()=>demo({
  title:tr('Simulasi tampak atas · Acuan 5 cm','Overhead demo · 5 cm reference'),simulation:true,measure:true,
  icon:'ImageUp',label:tr('Coba foto sendiri','Try your own photo'),done:()=>file.click()
 }));
-on('demoSegment',()=>segmentation.open({
+on('demoSegment',()=>demo({
  title:tr('Monstera · Contoh bawaan','Monstera · Sample photo'),icon:'ImageUp',label:tr('Coba foto sendiri','Try your own photo'),
  done:()=>file.click()
 }));
@@ -531,22 +536,25 @@ function route(){
  $('.heading').hidden=false;
  dialog.close();
  enlarge(false);
- const saved=location.hash==='#saved',validate=location.hash==='#validation';
+ const saved=location.hash==='#saved',validate=location.hash==='#validation',tools=location.hash==='#tools';
  const isGarden=['#garden','#dataset','#dataset/demo','#model','#model/demo','#forecast/demo'].includes(location.hash)||location.hash.startsWith('#garden/');
- const scan=!saved&&!validate&&!isGarden&&location.hash!=='#history';
+ const advanced=validate||tools||/^#(dataset|model)/.test(location.hash);
+ const scan=!saved&&!validate&&!tools&&!isGarden&&location.hash!=='#history';
  const pageTitle=location.hash==='#forecast/demo'?tr('Simulasi panen','Harvest demo'):location.hash.startsWith('#model')?tr('Estimasi berat','Weight estimate'):
-  location.hash.startsWith('#dataset')?tr('Dataset berat','Weight dataset'):isGarden?tr('Kebun saya','My garden'):saved?tr('Favorit','Favorites'):validate?tr('Validasi pengukuran','Measurement validation'):scan?tr('Pemindai tanaman','Plant scanner'):tr('Riwayat pemindaian','Scan history');
+  location.hash.startsWith('#dataset')?tr('Dataset berat','Weight dataset'):isGarden?tr('Kebun saya','My garden'):validate?tr('Validasi pengukuran','Measurement validation'):tools?tr('Alat lanjutan','Advanced tools'):scan?tr('Kenali tanaman','Identify a plant'):tr('Riwayat pemindaian','Scan history');
  document.title='TilikTunas · '+pageTitle;
  document.querySelectorAll('nav a').forEach(a=>{
-  const active=a.hash===(scan?'#scan':isGarden?'#garden':location.hash);
+  const active=a.hash===(scan?'#scan':advanced?'':isGarden?'#garden':'#history');
   a.classList.toggle('on',active);
   if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  });
- $('#title').textContent=validate?tr('Validasi pengukuran','Measurement validation'):scan?tr('Pemindai tanaman','Plant scanner'):saved?tr('Favorit','Favorites'):tr('Riwayat pemindaian','Scan history');
+ $('#title').textContent=pageTitle;
  $('#intro').textContent=validate?tr('Bandingkan estimasi TilikTunas dengan hasil penggaris asli.','Compare TilikTunas estimates with ruler measurements.'):scan?tr('Cari tahu nama tanaman dari foto.','Find out a plant’s name from a photo.'):
-  saved?tr('Tanaman yang kamu jadikan favorit.','Plants you marked as favorites.'):tr('Foto dan hasil pemindaian di browser ini.','Photos and scan results in this browser.');
+  tools?tr('Untuk pengukuran dan penelitian. Tidak diperlukan untuk mengenali atau merawat tanaman.','For measuring and research. You do not need these to identify or care for a plant.'):tr('Foto dan hasil pemindaian di browser ini.','Photos and scan results in this browser.');
  $('#scanner').hidden=!scan;
- $('#library').hidden=scan||validate||isGarden;
+ $('#library').hidden=scan||validate||isGarden||tools;
+ $('#tools').hidden=!tools;
+ $('#toolsBack').hidden=!validate;
  $('#gardenView').hidden=!isGarden;
  $('#gardenAdd').hidden=true;
  $('#validation').hidden=!validate;
@@ -556,6 +564,7 @@ function route(){
   window.scrollTo(0,0);
   return garden.open(location.hash.slice(8));
  }
+ if(tools)return window.scrollTo(0,0);
  if(validate){
   window.scrollTo(0,0);
   return trials.open();

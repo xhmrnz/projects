@@ -1,6 +1,5 @@
 /* Weighing and harvest in the garden */
 .gardenBackup,.weightActions,#datasetView .gardenBar{flex-wrap:wrap}
-#gardenDataset{color:var(--green);background:var(--tint,#e4f2df)}
 .gardenGrid{grid-template-areas:"profile growth" "weight weight" "care gallery"}
 #weightPanel{grid-area:weight}
 .weightActions{display:flex;gap:8px}
@@ -91,7 +90,6 @@ dialog:has(#weightSubmit){width:min(92vw,550px)}
  #weightRows button{padding:14px 0}
 }
 @media(max-width:560px){
- #gardenDataset{flex-basis:100%}
  #gardenForm:has(#weightSubmit) .gardenFields:nth-of-type(2){grid-template-columns:minmax(0,1fr);gap:0}
  .weightActions{width:100%}
  .weightActions button{flex:1}

@@ -3,13 +3,13 @@
 .skip:focus{transform:none}
 #mainContent:focus{outline:none}
 :where(button,a,input,select,summary):focus-visible{outline:3px solid var(--focus,#217956);outline-offset:3px}
-#discover{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
-#discover a{display:grid;grid-template-columns:auto 1fr auto;justify-content:start;padding:18px 22px;background:var(--tint,#eaf4e6);border-radius:18px;gap:14px;color:var(--accent-text,#12492d)}
-#discover a:last-child{background:var(--aqua,#e4f0ec)}
-#discover a:hover{box-shadow:inset 0 0 0 1px var(--strong-line,#92b89a)}
-#discover small{display:block;font-weight:400;font-size:14px;margin-top:4px;color:var(--detail,#3a614a)}
-#discover span[data-i]{display:flex}
-#discover span:first-child{background:var(--surface,#fff9);padding:12px;border-radius:14px}
+.linkCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+#discover{margin-top:20px}
+.linkCards a,.linkCards button{border:0;text-align:left;display:grid;grid-template-columns:auto 1fr auto;justify-content:start;padding:18px 22px;background:var(--tint,#eaf4e6);border-radius:18px;gap:14px;color:var(--accent-text,#12492d)}
+.linkCards a:hover,.linkCards button:hover{background:var(--tint,#eaf4e6);box-shadow:inset 0 0 0 1px var(--strong-line,#92b89a)}
+.linkCards small{display:block;font-weight:400;font-size:14px;margin-top:4px;color:var(--detail,#3a614a)}
+.linkCards span[data-i]{display:flex}
+.linkCards>*>span:first-child{background:var(--surface,#fff9);padding:12px;border-radius:14px}
 #scanner:has(.stage.photo) #discover{display:none}
 .gardenGrid:has(#harvestPlan){grid-template-areas:"profile growth" "forecast forecast" "weight weight" "care gallery"}
 #harvestPlan{grid-area:forecast;scroll-margin:18px;overflow-wrap:anywhere}
@@ -64,8 +64,7 @@
 }
 @media(max-width:760px){
  .gardenGrid:has(#harvestPlan){grid-template-areas:"profile" "growth" "forecast" "weight" "gallery" "care"}
- #discover{grid-template-columns:1fr}
- #discover a{padding:14px;gap:10px}
+ .linkCards a,.linkCards button{padding:14px;gap:12px}
  #targetForm{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
  #targetForm button{grid-column:1/-1}
 }

@@ -1,4 +1,4 @@
-// The third axis is intensity, not measured depth.
+// Green share of a picture, with an optional overlay that marks it.
 function pixels(image,size=170,highlight=false){
  const canvas=document.createElement('canvas');
  const ratio=size/Math.max(image.naturalWidth,image.naturalHeight);
@@ -10,7 +10,6 @@ function pixels(image,size=170,highlight=false){
  const {data}=frame;
  const leaf=[160,255,75,90],other=[6,19,29,185];
  let green=0, count=0;
- const points=[];
  for(let i=0;i<data.length;i+=4){
   if(data[i+3]<128){
    if(highlight)data.fill(0,i,i+4);
@@ -21,9 +20,8 @@ function pixels(image,size=170,highlight=false){
   if(isGreen)green++;
   if(highlight)data.set(isGreen?leaf:other,i);
   count++;
-  points.push([(i/4%canvas.width-canvas.width/2)/size,(canvas.height/2-Math.floor(i/4/canvas.width))/size,((r+2*g+b)/1020-.5)*.35,r,g,b]);
  }
- const result={points,green:(100*green/(count||1)).toFixed(1)};
+ const result={green:(100*green/(count||1)).toFixed(1)};
  if(highlight)result.mask=frame;
  return result;
 }
@@ -33,22 +31,47 @@ function loadThree(local){
  return import(embedded||(local?'./three.js':'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js'));
 }
 
+function samplePicture(image,size){
+ const canvas=document.createElement('canvas'),ratio=size/Math.max(image.naturalWidth,image.naturalHeight);
+ canvas.width=Math.max(1,Math.round(image.naturalWidth*ratio));
+ canvas.height=Math.max(1,Math.round(image.naturalHeight*ratio));
+ const ctx=canvas.getContext('2d');
+ ctx.drawImage(image,0,0,canvas.width,canvas.height);
+ return ctx.getImageData(0,0,canvas.width,canvas.height);
+}
 function mountCloud(root,image,local,onRenderer){
- const {points}=pixels(image);
+ const {points,round}=shapePoints(samplePicture(image,SHAPE_SIZE));
  const view=document.createElement('canvas'),ctx=view.getContext('2d');
+ // A photo has no back, so it only turns as far as its relief still reads as a picture.
+ const limit=round?Infinity:.7,lean=round?1.5:.5;
+ let heading=1,picture,near;
  const animate=!matchMedia('(prefers-reduced-motion: reduce)').matches;
  let active=true,angle=.34,tilt=.1,frame=null,last=0,drag=null,dirty=true;
  let renderer,geometry,material,drawWebGL;
 
  function drawCanvas(w,h){
-  if(view.width!==w||view.height!==h){view.width=w;view.height=h}
-  else ctx.clearRect(0,0,w,h);
-  const k=Math.min(w,h)*.81,d=Math.max(1,k/160);
-  const c=Math.cos(angle),s=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
-  for(const [x,y,z,r,g,b] of points){
-   ctx.fillStyle='rgb('+r+','+g+','+b+')';
-   ctx.fillRect(w/2+k*(x*c+z*s),h/2-k*(y*ct-(z*c-x*s)*st),d,d);
+  if(!picture||view.width!==w||view.height!==h){
+   view.width=w;view.height=h;
+   picture=ctx.createImageData(w,h);
+   near=new Float32Array(w*h);
   }
+  const {data}=picture;
+  data.fill(0);
+  near.fill(-9);
+  const k=Math.min(w,h)*.81,d=Math.max(1,Math.ceil(k/SHAPE_SIZE));
+  const c=Math.cos(angle),s=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+  // Keep the closest point per pixel so leaves in front cover what is behind them.
+  for(const [x,y,z,r,g,b] of points){
+   const back=z*c-x*s,front=back*ct+y*st;
+   const left=Math.round(w/2+k*(x*c+z*s)),top=Math.round(h/2-k*(y*ct-back*st));
+   for(let py=Math.max(0,top);py<Math.min(h,top+d);py++)for(let px=Math.max(0,left);px<Math.min(w,left+d);px++){
+    const i=py*w+px;
+    if(near[i]>=front)continue;
+    near[i]=front;
+    data[i*4]=r;data[i*4+1]=g;data[i*4+2]=b;data[i*4+3]=255;
+   }
+  }
+  ctx.putImageData(picture,0,0);
  }
 
  function disposeWebGL(lost=false){
@@ -88,9 +111,12 @@ function mountCloud(root,image,local,onRenderer){
   const w=root.clientWidth,h=root.clientHeight;
   if(!w||!h)return;
   if(animate&&!drag)frame=requestAnimationFrame(tick);
-  if(!dirty&&(!animate||drag||time-last<(renderer?33:85)))return;
+  if(!dirty&&(!animate||drag||time-last<(renderer?33:50)))return;
   dirty=false;last=time;
-  if(animate&&!drag)angle+=renderer ? .004 : .009;
+  if(animate&&!drag){
+   if(Math.abs(angle)>=limit*.7)heading=-Math.sign(angle);
+   angle+=heading*(renderer ? .006 : .009);
+  }
   paint(w,h);
  }
  const resize=new ResizeObserver(requestDraw);
@@ -104,8 +130,8 @@ function mountCloud(root,image,local,onRenderer){
  };
  root.onpointermove=e=>{
   if(!drag||e.pointerId!==drag.id)return;
-  angle+=(e.clientX-drag.x)*.009;
-  tilt=Math.max(-1.5,Math.min(1.5,tilt+(e.clientY-drag.y)*.009));
+  angle=Math.max(-limit,Math.min(limit,angle+(e.clientX-drag.x)*.009));
+  tilt=Math.max(-lean,Math.min(lean,tilt+(e.clientY-drag.y)*.009));
   drag.x=e.clientX;drag.y=e.clientY;
   requestDraw();
  };
@@ -120,6 +146,8 @@ function mountCloud(root,image,local,onRenderer){
   const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.01,8);
   camera.position.z=3;
   renderer=new T.WebGLRenderer({alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(2,globalThis.devicePixelRatio||1));
+  let size='';
   renderer.domElement.addEventListener('webglcontextlost',contextLost);
   geometry=new T.BufferGeometry();
   const positions=[],colors=[],color=new T.Color();
@@ -139,8 +167,8 @@ function mountCloud(root,image,local,onRenderer){
    camera.top=h/(2*scale);camera.bottom=-camera.top;
    camera.updateProjectionMatrix();
    model.rotation.set(tilt,angle,0,'XYZ');
-   if(renderer.domElement.width!==w||renderer.domElement.height!==h)renderer.setSize(w,h,false);
-   material.size=Math.max(1,scale/165);
+   if(size!==w+'x'+h){renderer.setSize(w,h,false);size=w+'x'+h}
+   material.size=Math.max(1,scale/SHAPE_SIZE*1.35);
    renderer.render(scene,camera);
   };
   requestDraw();

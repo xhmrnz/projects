@@ -272,7 +272,12 @@ function createSegmentation(){
   },'image/png');
  }
 
- back.onclick=()=>close(true);
+ function leave(){
+  const {exit}=options;
+  close(true);
+  exit?.();
+ }
+ back.onclick=leave;
  $('#segRetry').onclick=begin;
  slider.oninput=changeSensitivity;
  $('#segReset').onclick=()=>{slider.value=50;changeSensitivity()};
@@ -303,7 +308,7 @@ function createSegmentation(){
   done?.(summary);
  };
  addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&!view.hidden&&!dialog.open)close(true);
+  if(e.key==='Escape'&&!view.hidden&&!dialog.open)leave();
  });
  return {open,close};
 }

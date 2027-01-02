@@ -37,7 +37,7 @@ const TilikPreferences = (() => {
  const requested = new URL(location.href).searchParams.get('lang');
  const language = ['id', 'en'].includes(requested) ? requested : read('language');
  root.lang = language === 'en' ? 'en' : 'id';
- if (root.lang === 'en') document.title = 'TilikTunas · Plant scanner';
+ if (root.lang === 'en') document.title = 'TilikTunas · Identify a plant';
  applyTheme(read('theme'));
  media.addEventListener('change', () => {
   if (root.dataset.appearance === 'system') applyTheme('system');

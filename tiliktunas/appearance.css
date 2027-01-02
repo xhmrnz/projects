@@ -109,5 +109,10 @@
  .language{padding:0 8px}
  .top .brand{font-size:21px}
  .top .brand svg{width:33px;height:33px;margin-right:5px}
- nav a{font-size:11px;padding:6px 3px}
+}
+/* Three menu items leave room for icons and comfortable labels on phones. */
+@media(max-width:760px){
+ nav{gap:6px}
+ nav a{flex:1;flex-direction:row;gap:7px;padding:10px 6px;font-size:14px;letter-spacing:0}
+ nav a svg{display:block;width:18px;height:18px}
 }

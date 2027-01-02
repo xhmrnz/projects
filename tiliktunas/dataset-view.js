@@ -23,7 +23,7 @@ globalThis.FloraDatasetView=(()=>{
   const menu=(id,description,choices)=>'<select id="'+id+'" aria-label="'+description+'">'+option('',description)+
    choices.map(([key,label])=>option(key,label)).join('')+'</select>';
   const empty=!rows.length;
-  root.innerHTML='<div class="gardenBar">'+button('datasetBack',tr('Kebun saya','My garden'),'ArrowRight')+
+  root.innerHTML='<div class="gardenBar">'+button('datasetBack',tr('Alat lanjutan','Advanced tools'),'ArrowRight')+
    (demo?button('exitDatasetDemo',tr('Tutup contoh','Close demo'),'X'):button('datasetDemo',tr('Lihat contoh','View demo'),'Eye'))+'</div>'+
    '<div class="dsHeader"><div><h1>'+tr('Dataset berat','Weight dataset')+'</h1><p>'+tr('Pasangan berat segar dan ukuran tanaman pada hari yang sama.','Fresh weights paired with plant measurements taken on the same day.')+'</p></div>'+
    '<div class="dsActions">'+button('datasetModel',tr('Estimasi berat','Weight estimate'),'Sprout')+
@@ -44,7 +44,7 @@ globalThis.FloraDatasetView=(()=>{
     '<div id="datasetRows"></div>'+
     '<p class="dsFoot">'+(demo?tr('Simulasi ini terpisah dari semua data tanaman pribadi.','This demo keeps your plant records separate.'):
      tr('Pilih catatan untuk mengubah pasangan foto. CSV hanya berisi baris siap ekspor sesuai filter, termasuk ID, spesies, media tanam dan tanggal. Foto, nama tanaman, lokasi dan catatan pribadi tidak disertakan.','Select a record to change the linked photo. The CSV includes only exportable rows that match your filters, with IDs, species, growing media and dates. It excludes photos, plant names, locations and personal notes.'))+'</p>');
-  on('datasetBack',()=>go());
+  on('datasetBack',()=>location.hash='#tools');
   on('datasetModel',()=>location.hash=demo?'#model/demo':'#model');
   if(demo)on('exitDatasetDemo',()=>location.hash='#dataset');
   else on('datasetDemo',()=>location.hash='#dataset/demo');

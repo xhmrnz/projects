@@ -1,7 +1,7 @@
-// View and actions for both Riwayat and Tersimpan. All writes go through FloraHistory.
+// View and actions for Riwayat, with favorites as a filter. All writes go through FloraHistory.
 function createLibrary(){
  const search=$('#search'),filter=$('#filter'),backup=$('#backup'),entries=$('#entries');
- const warning=$('#storageWarning'),transfer=$('.transfer');
+ const warning=$('#storageWarning'),favorites=$('#favorites');
  const resultCount=n=>n+tr(' hasil',n===1?' result':' results');
  const date=new Intl.DateTimeFormat(uiLocale(),{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
  let state=FloraHistory.read(),savedOnly=false;
@@ -32,6 +32,12 @@ function createLibrary(){
  }
  function remove(id){return write(state.records.filter(row=>row.id!==id))}
 
+ function onlyFavorites(value){
+  savedOnly=value;
+  favorites.setAttribute('aria-pressed',value);
+  const hash=value?'#saved':'#history';
+  if(location.hash!==hash)history.replaceState(null,'',hash);
+ }
  function reset(){
   search.value=filter.value='';
   render();
@@ -45,8 +51,9 @@ function createLibrary(){
   if(!list.length){
    const title=all.length?tr('Tidak ada hasil yang cocok','No matching results'):savedOnly?tr('Belum ada favorit','No favorites yet'):tr('Belum ada pemindaian','No scans yet');
    entries.innerHTML='<div class="empty">'+icons.Sprout+'<h2>'+title+'</h2>'+
-    (all.length?button('reset',tr('Hapus filter','Clear filters'),'RotateCcw'):button('first',tr('Buka pemindai','Open scanner'),'ScanLine','primary'))+'</div>';
+    (all.length?button('reset',tr('Hapus filter','Clear filters'),'RotateCcw'):savedOnly&&state.records.length?'<p>'+tr('Buka satu hasil, lalu pilih Jadikan favorit.','Open a result, then select Add to favorites.')+'</p>'+button('showAll',tr('Lihat semua riwayat','Show all history'),'History'):button('first',tr('Buka pemindai','Open scanner'),'ScanLine','primary'))+'</div>';
    if(all.length)on('reset',reset);
+   else if($('#showAll'))on('showAll',()=>{onlyFavorites(false);render()});
    else on('first',()=>location.hash='#scan');
    return;
   }
@@ -86,9 +93,8 @@ function createLibrary(){
   return state;
  }
  function open(saved){
-  savedOnly=saved;
+  onlyFavorites(saved);
   refresh();
-  transfer.hidden=saved;
   warning.hidden=!state.issue;
   $('#exportHistory').disabled=!state.records.length;
   $('#importHistory').disabled=!!state.issue;
@@ -96,13 +102,14 @@ function createLibrary(){
    warning.textContent=tr('Penyimpanan browser diblokir. Izinkan penyimpanan situs untuk membuka dan menyimpan hasil.','Browser storage is blocked. Allow site storage to open and save results.');
   }else if(state.issue){
    warning.innerHTML='<p>'+tr('Sebagian riwayat tidak dapat dibaca. Data asli tetap disimpan sampai kamu memilih pemulihan.','Part of your history cannot be read. Your original data stays in place until you choose to recover it.')+'</p>'+
-    (saved?'<a href="#history">'+tr('Buka Riwayat','Open History')+'</a>':button('recover',tr('Tinjau pemulihan','Review recovery'),'RotateCcw'));
-   if(!saved)on('recover',recover);
+    button('recover',tr('Tinjau pemulihan','Review recovery'),'RotateCcw');
+   on('recover',recover);
   }
   reset();
  }
 
  search.oninput=filter.onchange=render;
+ favorites.onclick=()=>{onlyFavorites(!savedOnly);render()};
  on('exportHistory',()=>{
   const {records}=state;
   modal('<h2>'+tr('Ekspor riwayat','Export history')+'</h2><p>'+tr('File JSON berisi seluruh ','The JSON file contains ')+resultCount(records.length)+

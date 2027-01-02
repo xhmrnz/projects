@@ -489,7 +489,6 @@ function createGarden(library){
  on('gardenDemo',example);
  on('gardenAdd',()=>plantForm());
  on('gardenImport',()=>file.click());
- on('gardenDataset',()=>location.hash='#dataset');
  on('gardenExport',()=>{
   try{if(!preview)download(store.exportJSON(data))}catch(e){toast(e.message)}
  });
