@@ -1,28 +1,27 @@
 1:"$Sreact.fragment"
-2:"/zodicub/_next/static/chunks/29m5a_4uzqnao.js"
-3:"/zodicub/_next/static/chunks/3rl07bxcygowy.js"
+2:"/zodicub/_next/static/chunks/1c_vl3n1_4f-5.js"
+3:"/zodicub/_next/static/chunks/2d3rmndxks-kx.js"
 4:I[59709,["$2","$3"],"default"]
 5:I[38177,["$2","$3"],"default"]
 6:I[81865,["$2","$3"],"default"]
-7:I[39756,["$2","$3"],"default"]
-8:I[37457,["$2","$3"],"default"]
-9:"/zodicub/_next/static/chunks/3r3-29nnqtppr.js"
-a:I[95167,["$2","$3","$9"],"default"]
-b:I[22016,["$2","$3","$9"],""]
-f:I[97367,["$2","$3"],"OutletBoundary"]
-10:"$Sreact.suspense"
-12:"ViewportBoundary"
-13:I[97367,["$2","$3"],"$12"]
-15:"MetadataBoundary"
-16:I[97367,["$2","$3"],"$15"]
-18:I[68027,["$2","$3"],"default",1]
-:HL["/zodicub/_next/static/chunks/187ip-l5vzcd-.css","style"]
-d:X
-e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"id":"isi","className":"about","children":[["$","$La",null,{"view":"tentang","world":"malam"}],["$","h1",null,{"children":"Bintang ini tidak ada di katalog kami"}],["$","p",null,{"className":"lead","children":"Mungkin alamatnya salah ketik."}],["$","p",null,{"children":["$","$Lb",null,{"className":"main","href":"/","children":"Kembali ke langit"}]}]]}],[["$","script","script-0",{"src":"/zodicub/_next/static/chunks/3r3-29nnqtppr.js","async":true,"nonce":"$undefined"}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
-c:[["children",{"s":"/_not-found","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$d"},"c":"$Qe"}]]
-0:{"P":null,"c":["","_not-found",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/zodicub/_next/static/chunks/187ip-l5vzcd-.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/zodicub/_next/static/chunks/29m5a_4uzqnao.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/zodicub/_next/static/chunks/3rl07bxcygowy.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"id","data-world":"malam","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){var h=document.documentElement;h.classList.add(\"js\");try{if(localStorage.getItem(\"zodicub-tenang\")===\"1\"||(localStorage.getItem(\"zodicub-tenang\")===null&&matchMedia(\"(prefers-reduced-motion: reduce)\").matches))h.classList.add(\"calm\")}catch(e){}})()"}}],["$","a",null,{"className":"skip","href":"#isi","children":"Langsung ke isi"}],["$","$L4",null,{}],["$","$L5",null,{}],["$","$L6",null,{}],["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"id":"isi","className":"about","children":[["$","$La",null,{"view":"tentang","world":"malam"}],["$","h1",null,{"children":"Bintang ini tidak ada di katalog kami"}],["$","p",null,{"className":"lead","children":"Mungkin alamatnya salah ketik."}],["$","p",null,{"children":["$","$Lb",null,{"className":"main","href":"/","children":"Kembali ke langit"}]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}],"p":false,"v":null},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/zodicub/_next/static/chunks/187ip-l5vzcd-.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"2V9S3FCifj1YHItE3wPOj"}
-d:C
-14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#1C1430"}]]
-19:I[27201,["$2","$3"],"IconMark"]
-11:null
-17:[["$","title","0",{"children":"Zodicub: dua belas hewan langit"}],["$","meta","1",{"name":"description","content":"Kenali zodiakmu dalam 20 detik, atau tersesat di dongengnya selama lima menit. Dua belas hewan 3D, cerita yang bersumber jelas, dan langit sungguhan."}],["$","meta","2",{"property":"og:title","content":"Zodicub: dua belas hewan langit"}],["$","meta","3",{"property":"og:description","content":"Kenali zodiakmu dalam 20 detik, atau tersesat di dongengnya selama lima menit. Dua belas hewan 3D, cerita yang bersumber jelas, dan langit sungguhan."}],["$","meta","4",{"property":"og:site_name","content":"Zodicub"}],["$","meta","5",{"property":"og:locale","content":"id_ID"}],["$","meta","6",{"property":"og:image","content":"https://projects.xhmrnz.me/zodicub/og.jpg"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","9",{"name":"twitter:title","content":"Zodicub: dua belas hewan langit"}],["$","meta","10",{"name":"twitter:description","content":"Kenali zodiakmu dalam 20 detik, atau tersesat di dongengnya selama lima menit. Dua belas hewan 3D, cerita yang bersumber jelas, dan langit sungguhan."}],["$","meta","11",{"name":"twitter:image","content":"https://projects.xhmrnz.me/zodicub/og.jpg"}],["$","link","12",{"rel":"icon","href":"/zodicub/icon.svg?icon.02c88f-7p2mzg.svg","sizes":"any","type":"image/svg+xml"}],["$","$L19","13",{}]]
+7:I[95167,["$2","$3"],"default"]
+8:I[22016,["$2","$3"],""]
+a:I[39756,["$2","$3"],"default"]
+b:I[37457,["$2","$3"],"default"]
+e:I[97367,["$2","$3"],"OutletBoundary"]
+f:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$2","$3"],"$11"]
+14:"MetadataBoundary"
+15:I[97367,["$2","$3"],"$14"]
+17:I[68027,[],"default",1]
+:HL["/zodicub/_next/static/chunks/1gvla7k1f04xf.css","style"]
+c:X
+d:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[null,null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":false,"v":null}}]]
+9:[["children",{"s":"/_not-found","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lb",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","_not-found",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/zodicub/_next/static/chunks/1gvla7k1f04xf.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/zodicub/_next/static/chunks/1c_vl3n1_4f-5.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/zodicub/_next/static/chunks/2d3rmndxks-kx.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"id","data-world":"malam","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{if(location.pathname===\"/zodicub/\"&&localStorage.getItem(\"zodicub-bahasa\")===\"en\")location.replace(\"/zodicub/en/\"+location.search)}catch(e){}var h=document.documentElement;h.classList.add(\"js\");try{if(localStorage.getItem(\"zodicub-tenang\")===\"1\"||(localStorage.getItem(\"zodicub-tenang\")===null&&matchMedia(\"(prefers-reduced-motion: reduce)\").matches))h.classList.add(\"calm\")}catch(e){}})()"}}],["$","a",null,{"className":"skip","href":"#isi","children":"Langsung ke isi"}],["$","$L4",null,{"lang":"id"}],["$","$L5",null,{}],["$","$L6",null,{"lang":"id"}],["$","main",null,{"id":"isi","className":"about","children":[["$","$L7",null,{"view":"tentang","world":"malam"}],["$","h1",null,{"children":"Bintang ini nggak ada di katalog kami"}],[["$","p","id",{"lang":"id","className":"lead","children":[false,"Mungkin alamatnya salah ketik."]}],["$","p","en",{"lang":"en","className":"$undefined","children":["This star is not in our catalogue. ","The address may have a typo."]}]],["$","p",null,{"className":"row","children":[["$","$L8","id",{"lang":"id","className":"main","href":"/","children":"Kembali ke langit"}],["$","$L8","en",{"lang":"en","className":"quiet","href":"/en","children":"Back to the sky"}]]}]]}]]}]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$17",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"QigxpgD1Eea6G9z2NeSXF"}
+c:C
+13:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+18:I[27201,["$2","$3"],"IconMark"]
+10:null
+16:[["$","title","0",{"children":"Bintang ini nggak ada di katalog kami · Zodicub"}],["$","link","1",{"rel":"icon","href":"/zodicub/icon.svg?icon.02c88f-7p2mzg.svg","sizes":"any","type":"image/svg+xml"}],["$","$L18","2",{}]]

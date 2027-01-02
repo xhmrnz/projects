@@ -1,6 +1,7 @@
-:HL["/zodicub/_next/static/chunks/187ip-l5vzcd-.css","style"]
+:HL["/zodicub/_next/static/chunks/1gvla7k1f04xf.css","style"]
 :HC["/",""]
-3:[["children",{"s":"__PAGE__","h":160}]]
-2:[["children",{"s":{"n":"slug","t":"d","k":"taurus","s":[]},"h":131168,"c":"$Q3"}]]
-1:[["children",{"s":"zodiak","h":262240,"c":"$Q2"}]]
-0:{"b":"2V9S3FCifj1YHItE3wPOj","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"taurus","s":[]},"h":131168,"c":"$Q4"}]]
+2:[["children",{"s":"zodiak","h":262240,"c":"$Q3"}]]
+1:[["children",{"s":"(id)","h":262256,"c":"$Q2"}]]
+0:{"b":"QigxpgD1Eea6G9z2NeSXF","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

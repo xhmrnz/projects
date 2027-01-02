@@ -1,0 +1,7 @@
+:HL["/zodicub/_next/static/chunks/1gvla7k1f04xf.css","style"]
+:HC["/",""]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"pisces","s":[]},"h":131168,"c":"$Q4"}]]
+2:[["children",{"s":"zodiac","h":262240,"c":"$Q3"}]]
+1:[["children",{"s":"en","h":262256,"c":"$Q2"}]]
+0:{"b":"QigxpgD1Eea6G9z2NeSXF","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

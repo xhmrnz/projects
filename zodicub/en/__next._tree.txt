@@ -1,0 +1,5 @@
+:HL["/zodicub/_next/static/chunks/1gvla7k1f04xf.css","style"]
+:HC["/",""]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"en","h":112,"c":"$Q2"}]]
+0:{"b":"QigxpgD1Eea6G9z2NeSXF","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
