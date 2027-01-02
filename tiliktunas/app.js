@@ -24,11 +24,22 @@ function scanDisplay(entry){
  if(entry.type==='Lokal'&&first.name==='Analisis warna'&&first.latin==='Foto pribadi'){
   return {...first,name:tr('Analisis warna','Color analysis'),latin:tr('Foto pribadi','Personal photo')};
  }
- return first;
+ return entry.type==='Pl@ntNet'?localPlant(first):first;
+}
+// Resolve names when displayed, so older scans benefit too. Stored records stay unchanged.
+function localPlant(item){
+ const [name,...others]=document.documentElement.lang==='id'?FloraNames.lookup(item.latin):[];
+ return name?{...item,name,others}:item;
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const button=(id,label,i,cls='')=>'<button class="'+cls+'" id="'+id+'">'+(icons[i]||'')+label+'</button>';
 const row=(label,value)=>'<div class="row"><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong></div>';
+// Show the scientific name once, under the common name when there is one.
+function candidateRow(item){
+ const {name,latin,score}=localPlant(item);
+ const label=name===latin?'<i>'+esc(latin)+'</i>':esc(name)+'<small><i>'+esc(latin)+'</i></small>';
+ return '<div class="row candidate"><span>'+label+'</span><strong>'+percent(score*100)+'</strong></div>';
+}
 const on=(id,handler)=>$('#'+id).onclick=handler;
 const percent=value=>Number(value).toLocaleString(uiLocale(),{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 document.querySelectorAll('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin',icons[el.dataset.i]));
@@ -102,7 +113,8 @@ on('guide',()=>modal('<h2>'+tr('Panduan pemindai','Scanner guide')+'</h2>'+
  '<h3>'+tr('9. Estimasi berat','9. Weight estimate')+'</h3><p>'+tr('Buka Kebun → Dataset berat → Estimasi berat. Pilih satu spesies dan bagian tanaman yang sama dari sedikitnya lima tanaman berbeda. Pilih Latih model untuk menguji regresi linear. Gunakan luas foto atas yang terkalibrasi dalam rentang latih. Estimasi bersifat percobaan dan tidak masuk ke catatan timbangan.','Open Garden → Weight dataset → Weight estimate. Choose one species and the same plant part from at least five distinct plants. Select Train model to test linear regression. Use a calibrated overhead area within the training range. Estimates are experimental and kept separate from measured weights.')+'</p>'+
  '<h3>'+tr('10. Proyeksi panen','10. Harvest forecast')+'</h3><p>'+tr('Gunakan lima tanggal foto atas dengan metode kalibrasi yang sama. Di profil tanaman, tetapkan target luas atau berat. Proyeksi menunjukkan kapan target mungkin tercapai. Periksa ukuran dan kondisi sebenarnya sebelum panen.','Use overhead photos from five dates with the same calibration method. In the plant profile, set an area or weight target. The forecast shows when you might reach it. Check the actual size and condition of the plant before harvesting.')+'</p>'+
  '<h3>'+tr('Riwayat pribadi','Private history')+'</h3><p>'+tr('Hasil dan pratinjau kecil disimpan di browser ini. Buka Riwayat untuk mencari hasil, mengekspor cadangan atau mengimpor kembali file JSON. Simpan cadangan di tempat pribadi.','Results and thumbnails are stored in this browser. Open History to search results, export a backup, or import a JSON file. Keep backups in a private location.')+'</p>'+
- '<a href="https://my.plantnet.org/" rel="noopener" target="_blank">'+tr('Pl@ntNet · layanan identifikasi','Pl@ntNet · Identification service')+'</a>'));
+ '<a href="https://my.plantnet.org/" rel="noopener" target="_blank">'+tr('Pl@ntNet · layanan identifikasi','Pl@ntNet · Identification service')+'</a>'+
+ tr('<br><a href="https://www.inaturalist.org/taxa" rel="noopener" target="_blank">iNaturalist · sumber nama Indonesia</a>','')));
 
 // A view owns its streams, animation and pending request until the next navigation.
 function photoView(){
@@ -413,10 +425,11 @@ function show(entry,written=true,keepPhoto=false){
  img.alt=first.name;
  tag(scanType(entry.type),first.latin);
  panel.innerHTML='<h2>'+esc(first.name)+'</h2><p><i>'+esc(first.latin)+'</i></p>'+
+  (first.others?.length?row(tr('Nama lain','Other names'),first.others.join(', ')):'')+
   (first.family?row(tr('Famili','Family'),first.family):'')+row(thumbnail?tr('Piksel hijau saat dipindai','Green pixels at scan time'):tr('Piksel hijau','Green pixels'),percent(entry.green))+
   (first.score!=null?row(tr('Skor kecocokan','Match score'),percent(first.score*100)):'')+
   (first.id?'<a href="https://www.gbif.org/species/'+encodeURIComponent(first.id)+'" target="_blank" rel="noopener">'+tr('Detail GBIF ↗','GBIF details ↗')+'</a>':'')+
-  (others.length?'<p>'+tr('Kandidat lain','Other matches')+'</p>'+others.map(o=>row(o.latin,percent(o.score*100))).join(''):'')+
+  (others.length?'<p>'+tr('Kandidat lain','Other matches')+'</p>'+others.map(candidateRow).join(''):'')+
   segmentInfo(entry.segment)+
   (written&&entry.type!=='Contoh'&&entry.segment?.measurement?'<div id="scanEstimate"></div>':'')+
   analysisButtons(thumbnail)+

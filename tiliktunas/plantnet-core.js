@@ -44,6 +44,18 @@ globalThis.FloraPlantNet=(()=>{
   }
   return '';
  }
+ // Species missing from the bundled names may still have an Indonesian name in GBIF.
+ async function findLocalName(item,clientSignal){
+  if(!item.id||FloraNames.lookup(item.latin).length)return;
+  try{
+   const signal=AbortSignal.any([clientSignal,AbortSignal.timeout(3500)]);
+   const response=await fetch(new URL('https://api.gbif.org/v1/species/'+item.id+'/vernacularNames?limit=1000'),{signal,redirect:'error'});
+   if(response.ok)item.name=FloraNames.fromGbif((await response.json())?.results,item.latin)||item.name;
+   else await response.body?.cancel();
+  }catch{
+   // Keep the name from Pl@ntNet, or the scientific name.
+  }
+ }
  function candidates(results){
   const valid=[];
   for(const item of results){
@@ -91,6 +103,7 @@ globalThis.FloraPlantNet=(()=>{
    if(!results.length)return failure('BAD_RESPONSE');
    if(results[0].score<minScore)return failure('NO_MATCH');
    if(!results[0].id)results[0].id=await findGbifId(results[0].latin,client);
+   if(lang==='id')await Promise.all(results.map(item=>findLocalName(item,client)));
    client.throwIfAborted();
    return {results};
   }catch(error){

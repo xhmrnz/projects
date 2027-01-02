@@ -109,7 +109,7 @@ function createGarden(library){
  }
  function plantForm(p,entry){
   const m=entry?.segment?.measurement;
-  const common=entry?.type==='Pl@ntNet'?entry.results[0]:null;
+  const common=entry?.type==='Pl@ntNet'?scanDisplay(entry):null;
   const every='type="number" min="0" max="365" step="1" inputmode="numeric" placeholder="'+tr('Nonaktif','Off')+'"';
   form(p?tr('Ubah profil','Edit profile'):tr('Tambah tanaman','Add plant'),
    '<div class="gardenFields">'+field('plantName',tr('Nama tanaman *','Plant name *'),p?.name??m?.field?.plantId??common?.name??'','required maxlength="60" placeholder="'+tr('Selada pot A','Lettuce in pot A')+'"')+

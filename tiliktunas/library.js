@@ -40,7 +40,7 @@ function createLibrary(){
   const term=search.value.trim().toLowerCase();
   const all=state.records.filter(row=>!savedOnly||row.saved);
   const list=all.filter(row=>(!filter.value||row.type===filter.value)&&
-   (!term||[scanDisplay(row),...row.results].some(item=>[item.name,item.latin,item.family].some(text=>text?.toLowerCase().includes(term)))));
+   (!term||[scanDisplay(row),...row.results,...row.results.map(localPlant)].some(item=>[item.name,item.latin,item.family,...(item.others||[])].some(text=>text?.toLowerCase().includes(term)))));
   $('#count').textContent=(list.length===all.length?'':list.length+tr(' dari ',' of '))+resultCount(all.length);
   if(!list.length){
    const title=all.length?tr('Tidak ada hasil yang cocok','No matching results'):savedOnly?tr('Belum ada tanaman tersimpan','No saved plants yet'):tr('Belum ada pemindaian','No scans yet');
