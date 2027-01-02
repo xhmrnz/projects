@@ -123,9 +123,12 @@ function createGarden(library){
    'plantSubmit',p?tr('Simpan perubahan','Save changes'):tr('Simpan tanaman','Save plant'),()=>{
     const plant={...p,id:p?.id||crypto.randomUUID(),name:input('plantName'),species:input('plantSpecies'),planted:input('plantDate'),
      location:input('plantLocation'),medium:input('plantMedium'),waterEvery:Number(input('waterEvery')),feedEvery:Number(input('feedEvery'))};
-    save({...data,plants:replace(data.plants,plant)});
+    // A photo without measurements needs no date or angle check, so attach it right away.
+    const attach=entry&&!m&&scans.has(entry.id)&&!data.links.some(link=>link.scanId===entry.id);
+    const taken=attach&&stamp(local(entry.id));
+    save({...data,plants:replace(data.plants,plant),links:attach?[{plantId:plant.id,scanId:entry.id,date:taken<plant.planted?plant.planted:taken,view:'other',height:false},...data.links]:data.links});
     go(plant.id,!!p);
-    if(entry&&scans.has(entry.id))linkForm(selected,null,entry.id);
+    if(entry&&!attach&&scans.has(entry.id))linkForm(selected,null,entry.id);
     else toast(p?tr('Profil tanaman diperbarui.','Plant profile updated.'):tr('Tanaman ditambahkan ke Kebun.','Plant added to Garden.'));
    });
  }
@@ -140,6 +143,23 @@ function createGarden(library){
     go('',true);
     toast(tr('Tanaman dihapus. Foto asli tetap di Riwayat.','Plant deleted. Original photos remain in History.'));
    });
+ }
+ // One tap records today's care. The full form stays available for other dates and notes.
+ function quickCare(p,logs){
+  const today=local();
+  return '<div class="careQuick">'+['water','feed'].map(type=>{
+   const done=logs.some(log=>log.type===type&&log.date===today),water=type==='water';
+   const label=done?(water?tr('Disiram hari ini','Watered today'):tr('Dipupuk hari ini','Fertilized today')):
+    water?tr('Sudah disiram','Watered'):tr('Sudah dipupuk','Fertilized');
+   return '<button type="button" data-quick="'+type+'"'+(done?' disabled':water?' class="primary"':'')+'>'+icons[done?'Check':water?'Droplets':'Leaf']+label+'</button>';
+  }).join('')+'</div>';
+ }
+ function recordCare(p,type){
+  try{
+   save({...data,care:[{id:crypto.randomUUID(),plantId:p.id,type,date:local(),note:''},...data.care]});
+   renderPlant();
+   toast(type==='water'?tr('Penyiraman hari ini dicatat.','Today’s watering recorded.'):tr('Pemupukan hari ini dicatat.','Today’s fertilizing recorded.'));
+  }catch(e){warn(e)}
  }
  function careForm(p,event,type='water'){
   form(event?tr('Ubah perawatan','Edit care record'):tr('Catat perawatan','Record care'),
@@ -300,6 +320,7 @@ function createGarden(library){
    '<div class="gardenGrid"><section class="gardenPanel gardenProfile">'+avatar(cover,'profilePhoto')+
     '<h1>'+esc(p.name)+'</h1><p>'+esc(p.species||tr('Spesies belum diisi','Species not specified'))+'</p>'+
     '<div class="gardenMeta">#'+(preview?tr('contoh','demo'):shortId(p))+' · '+count(age,'hari','day')+(harvest?tr(' saat panen',' at harvest'):tr(' sejak tanam',' since planting'))+'</div>'+
+    (preview||harvest?'':quickCare(p,logs))+
     row(tr('Tanggal tanam','Planting date'),date(p.planted))+info+
     (harvest?'<p class="weightHarvestFlag">'+icons.Check+tr('Panen akhir · ','Final harvest · ')+date(harvest.date)+' · '+weighing.grams(harvest.grams)+'</p>':
      scheduleHtml||'<p class="gardenMuted">'+tr('Atur pengingat siram dan pupuk di Ubah profil.','Set watering and fertilizing reminders in Edit profile.')+'</p>')+'</section>'+
@@ -341,6 +362,7 @@ function createGarden(library){
   on('plantEdit',()=>plantForm(selected));
   on('plantDelete',()=>deletePlant(p));
   on('careAdd',()=>careForm(p));
+  detail.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>recordCare(p,b.dataset.quick));
   on('gardenLink',()=>linkForm(p));
   if($('#growthMetric')){
    $('#gardenPhotos').insertAdjacentHTML('afterend',button('nextGardenScan',tr('Pindai tanaman ini','Scan this plant'),'Camera'));
@@ -483,5 +505,7 @@ function createGarden(library){
  }
  document.addEventListener('visibilitychange',checkToday);
  setInterval(checkToday,60000);
- return {open,fromScan,clearTarget:()=>{target=null},targetLabel:()=>target?tr('Tautkan ke tanaman','Link to plant'):tr('Buka di Kebun','Open in Garden'),linked:id=>store.read().data.links.some(link=>link.scanId===id)};
+ return {open,fromScan,clearTarget:()=>{target=null},targeted:()=>!!target,
+  targetLabel:id=>target?tr('Tautkan ke tanaman','Link to plant'):store.read().data.links.some(link=>link.scanId===id)?tr('Buka di Kebun','Open in Garden'):tr('Tambah ke Kebun','Add to Garden'),
+  linked:id=>store.read().data.links.some(link=>link.scanId===id)};
 }

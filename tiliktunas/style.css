@@ -89,6 +89,19 @@ dialog{max-height:94vh}#applyCrop{width:100%;margin-top:14px}
 .row,aside p{overflow-wrap:anywhere}
 .row strong{text-align:right}
 .candidate small{display:block;margin-top:2px}
+.verdict{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:10px 0 4px;padding:6px 12px;border-radius:20px;font-weight:700;font-size:14px;background:var(--soft,#eff6ee);color:var(--accent-text,#225737)}
+.verdict svg{width:17px;height:17px}
+.verdict.low{background:var(--warn,#fff3d7);color:var(--warn-text,#6d4200)}
+.also{margin-top:14px}
+.stored{font-size:13px;text-align:center;margin-top:12px}
+.more{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+.more>summary{font-weight:700;font-size:14px;padding:12px 0;cursor:pointer;color:var(--accent-text,#225737)}
+.steps{list-style:none;counter-reset:step;margin:18px 0 0;padding:0;display:grid;gap:16px}
+.steps li{counter-increment:step;display:grid;grid-template-columns:34px 1fr;gap:2px 12px}
+.steps li:before{content:counter(step);grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft,#eff6ee);color:var(--accent-text,#225737)}
+.steps span{color:var(--muted);line-height:1.5}
+#snap{scroll-margin-bottom:16px}
+.stage{scroll-margin-top:12px}
 .warning,#storageWarning{background:var(--warn,#fff3d7);color:var(--warn-text,#6d4200);padding:14px;border-radius:12px;margin-top:14px;font-size:14px}
 #storageWarning p{margin:0;color:inherit}
 #storageWarning button,#storageWarning a{margin:12px 0 0;width:max-content;color:inherit}
@@ -130,6 +143,9 @@ dialog{max-height:94vh}#applyCrop{width:100%;margin-top:14px}
  .photo #caption,.spatial #caption{position:absolute;right:0;bottom:44px}
  .stage.photo:not(.spatial):not(.highlighted) #caption{display:none}
  .stage:not(.full){height:clamp(270px,min(83vw,41svh),410px)}
+ /* Keep the main button on the first screen of a phone. */
+ .stage:not(.full):not(.photo):not(.spatial){height:clamp(140px,23svh,210px)}
+ .stage:not(.full):not(.photo):not(.spatial) .stageTop,.stage:not(.full):not(.photo):not(.spatial) .target{display:none}
  #entries{grid-template-columns:1fr}
  .transfer{width:100%}
  .transfer button{flex:1}

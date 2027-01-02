@@ -4,7 +4,8 @@
 @media(min-width:541px) and (max-width:680px){nav a{padding:9px 6px}nav a svg{display:none}}
 @media(max-width:540px){nav a{padding:8px 6px;font-size:12px;letter-spacing:-.2px}}
 @media(max-width:375px){nav a{padding:7px 3px;font-size:11px;gap:4px}}
-#gardenEntry{margin-top:10px;color:var(--green)}
+#gardenEntry{margin-top:10px}
+#gardenEntry:not(.primary){color:var(--green)}
 #gardenView{min-width:0;margin-top:24px}
 #gardenView:has(#gardenDetail:not([hidden])){margin-top:0}
 #gardenAdd,.gardenActions button{min-height:47px;font-size:15px}
@@ -69,6 +70,8 @@
 .gardenProfile .row{font-size:14px;padding:9px 0}
 .gardenProfile .row strong{min-width:0;overflow-wrap:anywhere}
 .gardenMuted{padding-top:12px}
+.careQuick{display:flex;gap:10px;margin:0 0 12px}
+.careQuick button{flex:1;min-height:47px;font-size:14px;padding:10px}
 .gardenSchedule{margin-top:14px;line-height:1.3;font-size:14px}
 .gardenSchedule strong{margin-left:auto;text-align:right;font-size:13px;color:var(--accent-text,#225737)}
 .gardenSchedule small{display:block;font-size:12px}

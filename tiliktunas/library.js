@@ -43,7 +43,7 @@ function createLibrary(){
    (!term||[scanDisplay(row),...row.results,...row.results.map(localPlant)].some(item=>[item.name,item.latin,item.family,...(item.others||[])].some(text=>text?.toLowerCase().includes(term)))));
   $('#count').textContent=(list.length===all.length?'':list.length+tr(' dari ',' of '))+resultCount(all.length);
   if(!list.length){
-   const title=all.length?tr('Tidak ada hasil yang cocok','No matching results'):savedOnly?tr('Belum ada tanaman tersimpan','No saved plants yet'):tr('Belum ada pemindaian','No scans yet');
+   const title=all.length?tr('Tidak ada hasil yang cocok','No matching results'):savedOnly?tr('Belum ada favorit','No favorites yet'):tr('Belum ada pemindaian','No scans yet');
    entries.innerHTML='<div class="empty">'+icons.Sprout+'<h2>'+title+'</h2>'+
     (all.length?button('reset',tr('Hapus filter','Clear filters'),'RotateCcw'):button('first',tr('Buka pemindai','Open scanner'),'ScanLine','primary'))+'</div>';
    if(all.length)on('reset',reset);
@@ -106,7 +106,7 @@ function createLibrary(){
  on('exportHistory',()=>{
   const {records}=state;
   modal('<h2>'+tr('Ekspor riwayat','Export history')+'</h2><p>'+tr('File JSON berisi seluruh ','The JSON file contains ')+resultCount(records.length)+
-   tr(' yang terbaca, termasuk pratinjau foto pribadi dan penanda Tersimpan. Jaga kerahasiaan file ini.',', including personal photo previews and bookmarks. Keep this file private.')+'</p>'+
+   tr(' yang terbaca, termasuk pratinjau foto pribadi dan penanda favorit. Jaga kerahasiaan file ini.',', including personal photo previews and favorites. Keep this file private.')+'</p>'+
    button('download',tr('Unduh cadangan','Download backup'),'Upload','primary'));
   on('download',()=>{
    dialog.close();
