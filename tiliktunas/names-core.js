@@ -99,5 +99,5 @@ Zinnia elegans|Zinia
   for(const [name,count] of votes)if(!best||count>votes.get(best))best=name;
   return best;
  }
- return Object.freeze({lookup,fromGbif});
+ return Object.freeze({lookup,fromGbif,species});
 })();

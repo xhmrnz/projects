@@ -323,7 +323,7 @@ function createGarden(library){
     (preview||harvest?'':quickCare(p,logs))+
     row(tr('Tanggal tanam','Planting date'),date(p.planted))+info+
     (harvest?'<p class="weightHarvestFlag">'+icons.Check+tr('Panen akhir · ','Final harvest · ')+date(harvest.date)+' · '+weighing.grams(harvest.grams)+'</p>':
-     scheduleHtml||'<p class="gardenMuted">'+tr('Atur pengingat siram dan pupuk di Ubah profil.','Set watering and fertilizing reminders in Edit profile.')+'</p>')+'</section>'+
+     scheduleHtml||'<p class="gardenMuted">'+tr('Atur pengingat siram dan pupuk di Ubah profil.','Set watering and fertilizing reminders in Edit profile.')+'</p>')+(harvest?'':FloraCare.html(p.species))+'</section>'+
    '<div class="gardenPanel" id="growth"></div>'+
    (harvest?'':'<section class="gardenPanel" id="harvestPlan" aria-label="'+tr('Proyeksi panen','Harvest forecast')+'"></section>')+
    '<section class="gardenPanel" id="weightPanel" aria-label="'+tr('Berat dan panen','Weight and harvest')+'"></section>'+

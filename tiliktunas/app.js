@@ -470,6 +470,7 @@ function show(entry,written=true,keepPhoto=false){
   (level==='low'?'<p class="warning">'+tr('Skor rendah. Coba foto daun atau bunga lebih dekat.','Low score. Try a closer photo of a leaf or flower.')+'</p>':'')+
   (level==='high'?'':matches)+
   (identified?gardenButton:'')+
+  (entry.type==='Contoh'||identified&&level!=='low'?FloraCare.html(first.latin):'')+
   (entry.type==='Contoh'?'<p class="note">'+tr('Contoh berlabel untuk mencoba alur. Identifikasi AI tidak dijalankan.','This is a labeled example. AI identification was skipped.')+'</p>':
    entry.type==='Lokal'?'<p class="note">'+tr('Warna dihitung dari seluruh gambar, termasuk latar. Hasil disimpan sebagai analisis lokal.','Colors are measured across the entire image, including the background. The result is saved as a local analysis.')+'</p>':
    '<p class="note">'+tr('Nama diperkirakan oleh Pl@ntNet. Cocokkan dulu ciri tanamannya, terutama sebelum dimakan atau dipakai sebagai obat.','Pl@ntNet suggested this name. Compare the plant’s features first, especially before eating it or using it as medicine.')+'</p>')+

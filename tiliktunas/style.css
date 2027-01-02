@@ -91,6 +91,15 @@ dialog{max-height:94vh}#applyCrop{width:100%;margin-top:14px}
 .candidate small{display:block;margin-top:2px}
 .verdict{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:10px 0 4px;padding:6px 12px;border-radius:20px;font-weight:700;font-size:14px;background:var(--soft,#eff6ee);color:var(--accent-text,#225737)}
 .verdict svg{width:17px;height:17px}
+.care{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.care h3{margin:0;font-size:15px}
+.care ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:10px}
+.care li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45}
+.care li svg{flex:none;width:19px;height:19px;margin-top:1px;color:var(--green)}
+.care li b{display:block;font-size:13px}
+.care .caution svg{color:var(--warn-text,#6d4200)}
+.care p{margin:0;font-size:13px}
+.care p a{display:inline;color:var(--green);font-weight:600}
 .verdict.low{background:var(--warn,#fff3d7);color:var(--warn-text,#6d4200)}
 .also{margin-top:14px}
 #favorites{padding:12px 14px;min-height:46px;font-size:15px}
